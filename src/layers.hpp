@@ -57,6 +57,9 @@ struct layer {
    // XXX need to change the way we store these things...
    mutable struct LayoutState state;
 
+  // Flag of normal layout only
+   bool is_normal_layout_only;
+
    explicit layer(nlohmann::json const &j);
 
    json to_json() const;
