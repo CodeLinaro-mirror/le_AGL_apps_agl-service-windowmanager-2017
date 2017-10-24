@@ -20,7 +20,9 @@ namespace wm {
 
 config::config() : cfg() {
    // Supply default values for these...
-   this->cfg["layers.json"] = getenv("LAYERS_JSON") ?: "/etc/windowmanager/layers.json";
+   std::string path_layers_json = getenv("AFM_APP_INSTALL_DIR") ?
+      : "/var/local/lib/afm/applications/windowmanager-service-2017/0.1";
+   this->cfg["layers.json"] = path_layers_json + std::string("/lib/layers.json");
 }
 
 }  // namespace wm
