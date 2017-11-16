@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef TMCAGLWM_CONTROLLER_HOOKS_HPP
-#define TMCAGLWM_CONTROLLER_HOOKS_HPP
+#ifndef AGLWM_CONTROLLER_HOOKS_HPP
+#define AGLWM_CONTROLLER_HOOKS_HPP
 
 #include <cstdint>
 
@@ -37,4 +37,4 @@ struct controller_hooks {
 
 }  // namespace wm
 
-#endif  // TMCAGLWM_CONTROLLER_HOOKS_HPP
+#endif  // AGLWM_CONTROLLER_HOOKS_HPP

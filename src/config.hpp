@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef TMCAGLWM_CONFIG_HPP
-#define TMCAGLWM_CONFIG_HPP
+#ifndef AGLWM_CONFIG_HPP
+#define AGLWM_CONFIG_HPP
 
 #include <experimental/optional>
 #include <map>
@@ -46,4 +46,4 @@ struct config {
 
 }  // namespace wm
 
-#endif  // TMCAGLWM_CONFIG_HPP
+#endif  // AGLWM_CONFIG_HPP

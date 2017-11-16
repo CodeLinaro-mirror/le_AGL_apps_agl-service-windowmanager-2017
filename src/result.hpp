@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef TMCAGLWM_RESULT_HPP
-#define TMCAGLWM_RESULT_HPP
+#ifndef AGLWM_RESULT_HPP
+#define AGLWM_RESULT_HPP
 
 #include <experimental/optional>
 #include <functional>
@@ -74,4 +74,4 @@ result<T> result<T>::map_err(std::function<char const *(char const *)> f) {
 
 }  // namespace wm
 
-#endif  // TMCAGLWM_RESULT_HPP
+#endif  // AGLWM_RESULT_HPP

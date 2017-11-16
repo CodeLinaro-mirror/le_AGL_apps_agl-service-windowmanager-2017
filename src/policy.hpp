@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef TMCAGLWM_POLICY_HPP
-#define TMCAGLWM_POLICY_HPP
+#ifndef AGLWM_POLICY_HPP
+#define AGLWM_POLICY_HPP
 
 #include "layout.hpp"
 #include "hmi-debug.h"
@@ -33,4 +33,4 @@ public:
 
 }  // namespace wm
 
-#endif //TMCAGLWM_POLICY_HPP
+#endif //AGLWM_POLICY_HPP

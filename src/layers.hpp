@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef TMCAGLWM_LAYERS_H
-#define TMCAGLWM_LAYERS_H
+#ifndef AGLWM_LAYERS_H
+#define AGLWM_LAYERS_H
 
 #include <json.hpp>
 
@@ -157,4 +157,4 @@ static const nlohmann::json default_layers_json = {
 };
 }  // namespace wm
 
-#endif  // TMCAGLWM_LAYERS_H
+#endif  // AGLWM_LAYERS_H

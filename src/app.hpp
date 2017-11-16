@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef TMCAGLWM_APP_HPP
-#define TMCAGLWM_APP_HPP
+#ifndef AGLWM_APP_HPP
+#define AGLWM_APP_HPP
 
 #include <json-c/json.h>
 
@@ -202,7 +202,7 @@ private:
    void surface_set_layout(int surface_id, optional<int> sub_surface_id = nullopt);
    void layout_commit();
 
-   // TMC WM Events to clients
+   //  WM Events to clients
    void emit_activated(char const *label);
    void emit_deactivated(char const *label);
    void emit_syncdraw(char const *label, char const *area);
@@ -223,4 +223,4 @@ private:
 
 }  // namespace wm
 
-#endif  // TMCAGLWM_APP_HPP
+#endif  // AGLWM_APP_HPP

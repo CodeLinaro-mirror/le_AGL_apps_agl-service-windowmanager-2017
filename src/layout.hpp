@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef TMCAGLWM_LAYOUT_HPP
-#define TMCAGLWM_LAYOUT_HPP
+#ifndef AGLWM_LAYOUT_HPP
+#define AGLWM_LAYOUT_HPP
 
 #include <cstdint>
 #include <string>
@@ -40,4 +40,4 @@ struct LayoutState {
 
 }  // namespace wm
 
-#endif  // TMCAGLWM_LAYOUT_HPP
+#endif  // AGLWM_LAYOUT_HPP
