@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef AGLWM_APP_HPP
-#define AGLWM_APP_HPP
+#ifndef AGLWM_HPP
+#define AGLWM_HPP
 
 #include <json-c/json.h>
 
@@ -223,4 +223,4 @@ private:
 
 }  // namespace wm
 
-#endif  // AGLWM_APP_HPP
+#endif  // AGLWM_HPP

@@ -15,7 +15,7 @@
  */
 
 #include <unistd.h>
-#include "app.hpp"
+#include "windowmanager.hpp"
 #include "json_helper.hpp"
 #include "util.hpp"
 #include "wayland.hpp"

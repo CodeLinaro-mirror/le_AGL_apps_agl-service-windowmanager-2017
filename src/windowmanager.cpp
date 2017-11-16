@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "app.hpp"
+#include "windowmanager.hpp"
 #include "json_helper.hpp"
 #include "layers.hpp"
 #include "layout.hpp"
