@@ -111,7 +111,7 @@ struct id_allocator {
    }
 };
 
-struct App {
+struct WindowManager {
    enum EventType {
       Event_Val_Min = 0,
 
@@ -162,13 +162,13 @@ struct App {
 
    std::map<const char *, struct afb_event> map_afb_event;
 
-   explicit App(wl::display *d);
-   ~App() = default;
+   explicit WindowManager(wl::display *d);
+   ~WindowManager() = default;
 
-   App(App const &) = delete;
-   App &operator=(App const &) = delete;
-   App(App &&) = delete;
-   App &operator=(App &&) = delete;
+   WindowManager(WindowManager const &) = delete;
+   WindowManager &operator=(WindowManager const &) = delete;
+   WindowManager(WindowManager &&) = delete;
+   WindowManager &operator=(WindowManager &&) = delete;
 
    int init();
 

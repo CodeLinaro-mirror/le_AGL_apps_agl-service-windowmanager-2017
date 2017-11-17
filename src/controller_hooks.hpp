@@ -23,10 +23,10 @@
 
 namespace wm {
 
-struct App;
+struct WindowManager;
 
 struct controller_hooks {
-   struct App *app;
+   struct WindowManager *app;
 
    void surface_created(uint32_t surface_id);
 

@@ -34,7 +34,7 @@ namespace {
 
 struct afb_instance {
    std::unique_ptr<wl::display> display;
-   wm::App app;
+   wm::WindowManager app;
 
    afb_instance() : display{new wl::display}, app{this->display.get()} {}
 

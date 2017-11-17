@@ -73,9 +73,9 @@ struct result<layer_map> load_layer_map(char const *filename) {
 
 
 /**
- * App Impl
+ * WindowManager Impl
  */
-App::App(wl::display *d)
+WindowManager::WindowManager(wl::display *d)
    : api{this},
      chooks{this},
      display{d},
@@ -101,7 +101,7 @@ App::App(wl::display *d)
    }
 }
 
-int App::init() {
+int WindowManager::init() {
    if (!this->display->ok()) {
       return -1;
    }
@@ -146,7 +146,7 @@ int App::init() {
    return init_layers();
 }
 
-int App::dispatch_events() {
+int WindowManager::dispatch_events() {
    if (this->dispatch_events() == 0) {
       return 0;
    }
@@ -162,7 +162,7 @@ int App::dispatch_events() {
    return 0;
 }
 
-int App::dispatch_pending_events() {
+int WindowManager::dispatch_pending_events() {
    if (this->pop_pending_events()) {
       this->display->dispatch_pending();
       return 0;
@@ -170,27 +170,27 @@ int App::dispatch_pending_events() {
    return -1;
 }
 
-bool App::pop_pending_events() {
+bool WindowManager::pop_pending_events() {
    bool x{true};
    return this->pending_events.compare_exchange_strong(
       x, false, std::memory_order_consume);
 }
 
-void App::set_pending_events() {
+void WindowManager::set_pending_events() {
    this->pending_events.store(true, std::memory_order_release);
 }
 
-optional<int> App::lookup_id(char const *name) {
+optional<int> WindowManager::lookup_id(char const *name) {
    return this->id_alloc.lookup(std::string(name));
 }
-optional<std::string> App::lookup_name(int id) {
+optional<std::string> WindowManager::lookup_name(int id) {
    return this->id_alloc.lookup(id);
 }
 
 /**
  * init_layers()
  */
-int App::init_layers() {
+int WindowManager::init_layers() {
    if (!this->controller) {
       HMI_ERROR("wm", "ivi_controller global not available");
       return -1;
@@ -234,7 +234,7 @@ int App::init_layers() {
    return 0;
 }
 
-void App::surface_set_layout(int surface_id, optional<int> sub_surface_id) {
+void WindowManager::surface_set_layout(int surface_id, optional<int> sub_surface_id) {
    if (!this->controller->surface_exists(surface_id)) {
       HMI_ERROR("wm", "Surface %d does not exist", surface_id);
       return;
@@ -316,12 +316,12 @@ void App::surface_set_layout(int surface_id, optional<int> sub_surface_id) {
             surface_id, layer_id, x, y, w, h);
 }
 
-void App::layout_commit() {
+void WindowManager::layout_commit() {
    this->controller->commit_changes();
    this->display->flush();
 }
 
-char const *App::api_activate_surface(char const *drawing_name, char const *drawing_area) {
+char const *WindowManager::api_activate_surface(char const *drawing_name, char const *drawing_area) {
    ST();
 
    auto const &surface_id = this->lookup_id(drawing_name);
@@ -480,7 +480,7 @@ char const *App::api_activate_surface(char const *drawing_name, char const *draw
    return nullptr;
 }
 
-char const *App::api_deactivate_surface(char const *drawing_name) {
+char const *WindowManager::api_deactivate_surface(char const *drawing_name) {
    ST();
    auto const &surface_id = this->lookup_id(drawing_name);
 
@@ -553,13 +553,13 @@ char const *App::api_deactivate_surface(char const *drawing_name) {
    return nullptr;
 }
 
-void App::enqueue_flushdraw(int surface_id) {
+void WindowManager::enqueue_flushdraw(int surface_id) {
    this->check_flushdraw(surface_id);
    HMI_DEBUG("wm", "Enqueuing EndDraw for surface_id %d", surface_id);
    this->pending_end_draw.push_back(surface_id);
 }
 
-void App::check_flushdraw(int surface_id) {
+void WindowManager::check_flushdraw(int surface_id) {
    auto i = std::find(std::begin(this->pending_end_draw),
                       std::end(this->pending_end_draw), surface_id);
    if (i != std::end(this->pending_end_draw)) {
@@ -573,7 +573,7 @@ void App::check_flushdraw(int surface_id) {
    }
 }
 
-char const *App::api_enddraw(char const *drawing_name) {
+char const *WindowManager::api_enddraw(char const *drawing_name) {
    for (unsigned i = 0, iend = this->pending_end_draw.size(); i < iend; i++) {
       auto n = this->lookup_name(this->pending_end_draw[i]);
       if (n && *n == drawing_name) {
@@ -588,12 +588,12 @@ char const *App::api_enddraw(char const *drawing_name) {
    return "No EndDraw pending for surface";
 }
 
-void App::api_ping() { this->dispatch_pending_events(); }
+void WindowManager::api_ping() { this->dispatch_pending_events(); }
 
 /**
  * proxied events
  */
-void App::surface_created(uint32_t surface_id) {
+void WindowManager::surface_created(uint32_t surface_id) {
    auto layer_id = this->layers.get_layer_id(surface_id);
    if (!layer_id) {
       HMI_DEBUG("wm", "Newly created surfce %d is not associated with any layer!",
@@ -615,7 +615,7 @@ void App::surface_created(uint32_t surface_id) {
    }*/
 }
 
-void App::surface_removed(uint32_t surface_id) {
+void WindowManager::surface_removed(uint32_t surface_id) {
    HMI_DEBUG("wm", "surface_id is %u", surface_id);
 
    // We cannot normally deactivate the main_surface, so be explicit
@@ -633,36 +633,36 @@ void App::surface_removed(uint32_t surface_id) {
    this->layers.remove_surface(surface_id);
 }
 
-void App::emit_activated(char const *label) {
+void WindowManager::emit_activated(char const *label) {
    this->api.send_event(kListEventName[Event_Active], label);
 }
 
-void App::emit_deactivated(char const *label) {
+void WindowManager::emit_deactivated(char const *label) {
    this->api.send_event(kListEventName[Event_Inactive], label);
 }
 
-void App::emit_syncdraw(char const *label, char const *area) {
+void WindowManager::emit_syncdraw(char const *label, char const *area) {
     this->api.send_event(kListEventName[Event_SyncDraw], label, area);
 }
 
-void App::emit_flushdraw(char const *label) {
+void WindowManager::emit_flushdraw(char const *label) {
    this->api.send_event(kListEventName[Event_FlushDraw], label);
 }
 
-void App::emit_visible(char const *label, bool is_visible) {
+void WindowManager::emit_visible(char const *label, bool is_visible) {
    this->api.send_event(is_visible ? kListEventName[Event_Visible] : kListEventName[Event_Invisible], label);
 }
 
-void App::emit_invisible(char const *label) {
+void WindowManager::emit_invisible(char const *label) {
    return emit_visible(label, false);
 }
 
-void App::emit_visible(char const *label) { return emit_visible(label, true); }
+void WindowManager::emit_visible(char const *label) { return emit_visible(label, true); }
 
-result<int> App::api_request_surface(char const *drawing_name) {
+result<int> WindowManager::api_request_surface(char const *drawing_name) {
    auto lid = this->layers.get_layer_id(std::string(drawing_name));
    if (!lid) {
-      // TODO: Do we need to put these applications on the App layer?
+      // TODO: Do we need to put these applications on the WindowManager layer?
       return Err<int>("Drawing name does not match any role");
    }
 
@@ -686,7 +686,7 @@ result<int> App::api_request_surface(char const *drawing_name) {
    return Err<int>("Surface already present");
 }
 
-void App::activate(int id) {
+void WindowManager::activate(int id) {
    auto ip = this->controller->sprops.find(id);
    if (ip != this->controller->sprops.end()) {
       this->controller->surfaces[id]->set_visibility(0);
@@ -699,7 +699,7 @@ void App::activate(int id) {
    }
 }
 
-void App::deactivate(int id) {
+void WindowManager::deactivate(int id) {
    auto ip = this->controller->sprops.find(id);
    if (ip != this->controller->sprops.end() && ip->second.visibility != 0) {
       this->controller->surfaces[id]->set_visibility(0);
@@ -710,12 +710,12 @@ void App::deactivate(int id) {
    }
 }
 
-void App::deactivate_main_surface() {
+void WindowManager::deactivate_main_surface() {
    this->layers.main_surface = -1;
    this->api_deactivate_surface(this->layers.main_surface_name.c_str());
 }
 
-bool App::can_split(struct LayoutState const &state, int new_id) {
+bool WindowManager::can_split(struct LayoutState const &state, int new_id) {
    if (state.main != -1 && state.main != new_id) {
       auto new_id_layer = this->layers.get_layer_id(new_id).value();
       auto current_id_layer = this->layers.get_layer_id(state.main).value();
@@ -754,7 +754,7 @@ bool App::can_split(struct LayoutState const &state, int new_id) {
    return false;
 }
 
-void App::try_layout(struct LayoutState & /*state*/,
+void WindowManager::try_layout(struct LayoutState & /*state*/,
                      struct LayoutState const &new_layout,
                      std::function<void(LayoutState const &nl)> apply) {
    if (this->policy.layout_is_valid(new_layout)) {
