@@ -34,25 +34,14 @@ set(TARGETS_WM windowmanager-service)
 add_library(${TARGETS_WM} MODULE
    main.cpp
    wayland.cpp
-   wayland.hpp
    util.cpp
-   util.hpp
    layout.cpp
-   layout.hpp
    ${IVI_CON_PROTO}
    json_helper.cpp
-   json_helper.hpp
-   windowmanager.hpp windowmanager.cpp
+   windowmanager.cpp
    afb_binding_api.cpp
-   result.hpp
-   afb_binding_api.hpp
-   afb_binding_glue.inl
    layers.cpp
-   layers.hpp
-   controller_hooks.hpp
-   config.cpp
-   config.hpp
-   policy.hpp)
+   config.cpp)
 
 target_include_directories(${TARGETS_WM}
     PRIVATE
