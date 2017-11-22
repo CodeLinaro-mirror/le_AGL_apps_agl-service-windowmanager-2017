@@ -870,7 +870,9 @@ void WindowManager::surfaceCallbackFunction_non_static(t_ilm_surface surface,
         if (surface == WINDOWMANAGER_HOMESCREEN_MAIN_SURFACE_ID) {
             // TODO: create layer for homescreen and add surface to it
         } else if(surface >= XDG_SURFACE_BEGIN && surface <= XDG_SURFACE_END){
-            // Ignore the surface
+            // FIXME: Maybe this is needed but I have compile error
+            //ilm_surfaceSetType(surface, ILM_SURFACETYPE_DESKTOP);
+            ilm_commitChanges();
         }
         else {
             // Other application
