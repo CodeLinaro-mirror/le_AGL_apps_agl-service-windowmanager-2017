@@ -36,6 +36,10 @@
 #include <regex>
 #include <thread>
 
+#define WINDOWMANAGER_SURFACE_ID_SHIFT 22
+#define WINDOWMANAGER_HOMESCREEN_MAIN_SURFACE_ID (1 << WINDOWMANAGER_SURFACE_ID_SHIFT)
+#define XDG_SURFACE_BEGIN 666
+#define XDG_SURFACE_END 999 // Temporary
 
 namespace wm {
 
@@ -760,6 +764,120 @@ void WindowManager::try_layout(struct LayoutState & /*state*/,
    if (this->policy.layout_is_valid(new_layout)) {
       apply(new_layout);
    }
+}
+
+void* WindowManager::myThis = 0;
+
+int WindowManager::_init() {
+	ilmErrorTypes err = ilm_init();
+    t_ilm_uint numberOfScreen;
+    t_ilm_uint* pscreenIDs;
+	if(ILM_SUCCESS != err)
+	{
+		HMI_ERROR("wm", "initialize ilm error : %d", err);
+		exit(-1);
+	}
+	// initialize layout
+	// TODO: At the moment, full screen is only supported. So we need to support other layout from the layout configuration
+	t_ilm_uint screen_width, screen_height;
+    // TODO: the user can determine the default screen from configuration.
+
+    err = ilm_getScreenIDs(&numberOfScreen, &pscreenIDs);
+    if(ILM_SUCCESS != err)
+	{
+		HMI_ERROR("wm", "can't get screen info : %d", err);
+		exit(-1);
+	}
+
+    for(unsigned int i = 0; i < numberOfScreen ; i++){
+        err = ilm_getScreenResolution(pscreenIDs[i], &screen_width, &screen_height);
+        if(ILM_SUCCESS != err){
+            break;
+        }
+        // TODO: create screen objects
+    }
+    err = ilm_registerNotification(WindowManager::notificationFunc_static, this);
+    if(ILM_SUCCESS != err){
+        return -1;
+    }
+    return 0;
+}
+
+void WindowManager::notificationFunc_static(ilmObjectType object,
+                                            t_ilm_uint id,
+                                            t_ilm_bool created,
+                                            void*)
+{
+    static_cast<WindowManager*>(wm::WindowManager::myThis)->notificationFunc_non_static(object, id, created);
+}
+
+void WindowManager::notificationFunc_non_static(ilmObjectType object,
+                                    t_ilm_uint id,
+                                    t_ilm_bool created)
+{
+    HMI_DEBUG("wm", "-=[notificationFunc_non_static]=-");
+    HMI_DEBUG("wm", "Notification from weston!");
+    if (ILM_SURFACE == object)
+    {
+        if (created)
+        {
+            if (WINDOWMANAGER_HOMESCREEN_MAIN_SURFACE_ID == id)
+            {
+                // TODO: Add Homescreen surface to HomeScreen layer
+                //ilm_surfaceAddNotification(id, surfaceCallbackFunction_static);
+                ilm_commitChanges();
+            }
+            else
+            {
+                //addSurface(id);
+            }
+        }
+        else
+        {
+            HMI_DEBUG("wm", "Surface destroyed, ID: %d", id);
+        }
+    }
+    if (ILM_LAYER == object)
+    {
+    }
+}
+
+void WindowManager::surfaceCallbackFunction_non_static(t_ilm_surface surface,
+                                    struct ilmSurfaceProperties* surfaceProperties,
+                                    t_ilm_notification_mask mask)
+{
+    pid_t pid = surfaceProperties->creatorPid;
+    HMI_DEBUG("wm","-=[surfaceCallbackFunction_non_static]=-");
+    HMI_DEBUG("wm","surfaceCallbackFunction_non_static changes for surface %d", surface);
+    if (ILM_NOTIFICATION_VISIBILITY & mask)
+    {
+        HMI_DEBUG("wm","ILM_NOTIFICATION_VISIBILITY");
+        // TODO: send visible event
+        //surfaceVisibilityChanged(surface, surfaceProperties->visibility);
+        //updateScreen();
+    }
+    if (ILM_NOTIFICATION_CONTENT_REMOVED & mask)
+    {
+        HMI_DEBUG("wm","ILM_NOTIFICATION_CONTENT_REMOVED");
+        // TODO: This means application rundown. so we need to remove layer
+    }
+    if (ILM_NOTIFICATION_CONFIGURED & mask){
+        HMI_DEBUG("wm","ILM_NOTIFICATION_CONFIGURED");
+        HMI_DEBUG("wm","  surfaceProperties %d", surface);
+        HMI_DEBUG("wm","    surfaceProperties.origSourceWidth: %d", surfaceProperties->origSourceWidth);
+        HMI_DEBUG("wm","    surfaceProperties.origSourceHeight: %d", surfaceProperties->origSourceHeight);
+
+        if (surface == WINDOWMANAGER_HOMESCREEN_MAIN_SURFACE_ID) {
+            // TODO: create layer for homescreen and add surface to it
+        } else if(surface >= XDG_SURFACE_BEGIN && surface <= XDG_SURFACE_END){
+            // Ignore the surface
+        }
+        else {
+            // Other application
+            // TODO: implementation
+        }
+        //updateScreen();
+    }
 }
 
 /**

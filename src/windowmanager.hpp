@@ -35,6 +35,9 @@
 #include "wayland.hpp"
 #include "hmi-debug.h"
 
+// To support XDG, move to ilm API
+#include <ilm/ilm_control.h>
+
 namespace wl {
 struct display;
 }
@@ -171,6 +174,24 @@ struct WindowManager {
    WindowManager &operator=(WindowManager &&) = delete;
 
    int init();
+   int _init(); // for support xdg-shell and old world
+    void notificationFunc_non_static(ilmObjectType object,
+                                        t_ilm_uint id,
+                                        t_ilm_bool created);
+    static void notificationFunc_static(ilmObjectType object,
+                                        t_ilm_uint id,
+                                        t_ilm_bool created,
+                                        void* user_data);
+
+
+    // for surface notifications
+    void surfaceCallbackFunction_non_static(t_ilm_surface surface,
+                                        struct ilmSurfaceProperties* surfaceProperties,
+                                        t_ilm_notification_mask mask);
+    static void surfaceCallbackFunction_static(t_ilm_surface surface,
+                                        struct ilmSurfaceProperties* surfaceProperties,
+                                        t_ilm_notification_mask mask);
+    static void* myThis;
 
    int dispatch_events();
    int dispatch_pending_events();
