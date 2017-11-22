@@ -22,6 +22,10 @@
 #include "util.hpp"
 #include "hmi-debug.h"
 
+#define DEFAULT_OPACITY 1.0
+
+using namespace std;
+
 namespace wm {
 
 using json = nlohmann::json;
@@ -160,6 +164,40 @@ json layer_map::to_json() const {
       j.push_back(i.second.to_json());
    }
    return j;
+}
+
+_layer::_layer(){ 
+}
+
+_layer::~_layer(){
+   // TODO: remove layer id and surface id from ilm management. This means application end own process. 
+}
+
+void _layer::create(unsigned int layer_id, const string& role, int width, int height){
+    this->id = layer_id;
+    this->role = role;
+    // TODO: layer size should be configured by configuration. For now, temporary value is set to compile.
+    t_ilm_uint x,y;
+    // TODO: bind createSessionID
+    //this->sessionID = createSessionID(layer_id, role);
+    HMI_DEBUG("wm", "", sessionID);
+    ilm_layerCreateWithDimension(&this->id, width, height);
+    ilm_commitChanges();
+    ilm_layerSetSourceRectangle(this->id,x,y,width,height);
+    ilm_layerSetDestinationRectangle(this->id, x,y,width, height);
+    ilm_commitChanges();
+    ilm_layerSetOpacity(this->id, DEFAULT_OPACITY);
+    ilm_layerSetVisibility(this->id, ILM_TRUE);
+    ilm_commitChanges();
+}
+
+const unsigned char* _layer::getSessionID(){
+    return sessionID;
+}
+
+bool _layer::addSurfaces(){
+    // TODO: implement
+    return true;
 }
 
 }  // namespace wm

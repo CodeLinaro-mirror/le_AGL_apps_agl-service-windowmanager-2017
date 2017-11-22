@@ -22,10 +22,14 @@
 #include <regex>
 #include <set>
 #include <string>
+#include <vector>
 
 #include "layout.hpp"
 #include "result.hpp"
 #include "wayland.hpp"
+
+// To support XDG, move to ilm API
+#include <ilm/ilm_control.h>
 
 namespace wm {
 
@@ -155,6 +159,25 @@ static const nlohmann::json default_layers_json = {
       }
    }}
 };
+
+struct _layer {
+    t_ilm_layer id = -1;
+    std::string role;
+    t_ilm_display attached_screen;
+    std::vector<t_ilm_surface> surface_list; // This may be deprecated because the surface list is in ilm
+    // Method
+    _layer();
+    ~_layer();
+    const unsigned char* getSessionID();
+    void create(unsigned int layer_id, const std::string& role, int width, int height);
+    // TODO: implement create from config such like
+    // void create(unsigned int layer_id, config config);
+    bool addSurfaces();
+    // TODO: need to change rectangle size dynamically
+private:
+    unsigned char* sessionID;
+};
+
 }  // namespace wm
 
 #endif  // AGLWM_LAYERS_H
