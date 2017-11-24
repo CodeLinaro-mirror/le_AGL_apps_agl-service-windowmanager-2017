@@ -7,7 +7,7 @@
  *
  *      http://www.apache.org/licenses/LICENSE-2.0
  *
- * Unless required by applicable law or agreed to in writing, software
+ * Unless required by wmgrlicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
@@ -34,9 +34,9 @@ namespace {
 
 struct afb_instance {
    std::unique_ptr<wl::display> display;
-   wm::WindowManager app;
+   wm::WindowManager wmgr;
 
-   afb_instance() : display{new wl::display}, app{this->display.get()} {}
+   afb_instance() : display{new wl::display}, wmgr{this->display.get()} {}
 
    int init();
 };
@@ -44,7 +44,7 @@ struct afb_instance {
 struct afb_instance *g_afb_instance;
 
 int afb_instance::init() {
-   return this->app.init();
+   return this->wmgr.init();
 }
 
 int display_event_callback(sd_event_source *evs, int /*fd*/, uint32_t events,
@@ -61,8 +61,8 @@ int display_event_callback(sd_event_source *evs, int /*fd*/, uint32_t events,
    if ((events & EPOLLIN) != 0u) {
       {
          STN(display_read_events);
-         g_afb_instance->app.display->read_events();
-         g_afb_instance->app.set_pending_events();
+         g_afb_instance->wmgr.display->read_events();
+         g_afb_instance->wmgr.set_pending_events();
       }
       {
          // We want do dispatch pending wayland events from within
@@ -164,7 +164,7 @@ void binding_api::send_event(char const *evname, char const *label) {
    json_object *j = json_object_new_object();
    json_object_object_add(j, kKeyDrawingName, json_object_new_string(label));
 
-   int ret = afb_event_push(g_afb_instance->app.map_afb_event[evname], j);
+   int ret = afb_event_push(g_afb_instance->wmgr.map_afb_event[evname], j);
    if (ret != 0) {
       HMI_DEBUG("wm", "afb_event_push failed: %m");
    }
@@ -177,7 +177,7 @@ void binding_api::send_event(char const *evname, char const *label, char const *
    json_object_object_add(j, kKeyDrawingName, json_object_new_string(label));
    json_object_object_add(j, kKeyDrawingArea, json_object_new_string(area));
 
-   int ret = afb_event_push(g_afb_instance->app.map_afb_event[evname], j);
+   int ret = afb_event_push(g_afb_instance->wmgr.map_afb_event[evname], j);
    if (ret != 0) {
       HMI_DEBUG("wm", "afb_event_push failed: %m");
    }

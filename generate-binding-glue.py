@@ -9,7 +9,7 @@
 #
 #      http://www.apache.org/licenses/LICENSE-2.0
 #
-# Unless required by applicable law or agreed to in writing, software
+# Unless required by wmgrlicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
@@ -39,8 +39,8 @@ def emit_func_impl(api, f):
         p('      return;')
         p('   }')
         p('   int event_type = json_object_get_int(j);')
-        p('   const char *event_name = g_afb_instance->app.kListEventName[event_type];')
-        p('   struct afb_event event = g_afb_instance->app.map_afb_event[event_name];')
+        p('   const char *event_name = g_afb_instance->wmgr.kListEventName[event_type];')
+        p('   struct afb_event event = g_afb_instance->wmgr.map_afb_event[event_name];')
         p('   int ret = afb_req_subscribe(req, event);')
         p('   if (ret) {',
           '      afb_req_fail(req, "failed", "Error: afb_req_subscribe()");',
@@ -110,7 +110,7 @@ def emit_afb_api(api):
     p('struct WindowManager;', '')
     p('struct binding_api {')
     p('   typedef wm::result<json_object *> result_type;')
-    p('   struct wm::WindowManager *app;')
+    p('   struct wm::WindowManager *wmgr;')
     p('   void send_event(char const *evname, char const *label);')
     p('   void send_event(char const *evname, char const *label, char const *area);')
     for f in api['functions']:
@@ -123,7 +123,7 @@ def emit_afb_api(api):
 # by the actual API call
 API = {
         'name': 'windowmanager',
-        'api': 'g_afb_instance->app.api.', # where are our API functions
+        'api': 'g_afb_instance->wmgr.api.', # where are our API functions
         'functions': [
             {
                 'name': 'requestsurface',
