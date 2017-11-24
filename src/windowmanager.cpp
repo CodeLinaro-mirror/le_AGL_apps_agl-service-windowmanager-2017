@@ -16,8 +16,6 @@
 
 #include "windowmanager.hpp"
 #include "json_helper.hpp"
-#include "layers.hpp"
-#include "layout.hpp"
 #include "util.hpp"
 #include "wayland.hpp"
 
