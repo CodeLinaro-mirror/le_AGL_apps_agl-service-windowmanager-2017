@@ -15,7 +15,6 @@
  */
 
 #include "windowmanager.hpp"
-#include "json_helper.hpp"
 #include "util.hpp"
 #include "wayland.hpp"
 
@@ -30,7 +29,6 @@
 #include <bits/signum.h>
 #include <csignal>
 #include <fstream>
-#include <json.hpp>
 #include <regex>
 #include <thread>
 

@@ -111,7 +111,6 @@ struct layer_map {
       this->surfaces.erase(surface_id);
    }
 
-   json to_json() const;
 };
 
 struct result<struct layer_map> to_layer_map(nlohmann::json const &j);

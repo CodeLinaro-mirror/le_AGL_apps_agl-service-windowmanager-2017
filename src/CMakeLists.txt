@@ -37,7 +37,6 @@ add_library(${TARGETS_WM} MODULE
    util.cpp
    layout.cpp
    ${IVI_CON_PROTO}
-   json_helper.cpp
    windowmanager.cpp
    afb_binding_api.cpp
    afb_binding_api.hpp

@@ -17,7 +17,6 @@
 #include <algorithm>
 #include <regex>
 
-#include "json_helper.hpp"
 #include "layers.hpp"
 #include "util.hpp"
 #include "hmi-debug.h"
@@ -156,14 +155,6 @@ json layer::to_json() const {
       {"name", this->name},         {"role", this->role},
       {"layer_id", this->layer_id}, {"area", r},
    };
-}
-
-json layer_map::to_json() const {
-   json j{};
-   for (auto const &i : this->mapping) {
-      j.push_back(i.second.to_json());
-   }
-   return j;
 }
 
 _layer::_layer(){ 

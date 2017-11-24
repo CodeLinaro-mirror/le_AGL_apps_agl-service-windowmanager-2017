@@ -15,8 +15,6 @@
  */
 
 #include "windowmanager.hpp"
-#include "json_helper.hpp"
-
 #include <csignal>
 
 #include <json.hpp>
@@ -77,20 +75,23 @@ binding_api::result_type binding_api::list_drawing_names() {
 
 binding_api::result_type binding_api::debug_layers() {
    HMI_DEBUG("wm", "%s", __func__);
-   return Ok(json_tokener_parse(this->wmgr->layers.to_json().dump().c_str()));
+   // return Ok(json_tokener_parse(this->wmgr->layers.to_json().dump().c_str()));
+   return Ok(json_object_new_object());;
 }
 
 binding_api::result_type binding_api::debug_surfaces() {
    HMI_DEBUG("wm", "%s", __func__);
-   return Ok(to_json(this->wmgr->controller->sprops));
+   // return Ok(to_json(this->wmgr->controller->sprops));
+   return Ok(json_object_new_object());;
 }
 
 binding_api::result_type binding_api::debug_status() {
    HMI_DEBUG("wm", "%s", __func__);
    json_object *jr = json_object_new_object();
-   json_object_object_add(jr, "surfaces",
-                          to_json(this->wmgr->controller->sprops));
-   json_object_object_add(jr, "layers", to_json(this->wmgr->controller->lprops));
+   /* json_object_object_add(jr, "surfaces",
+                         to_json(this->wmgr->controller->sprops));
+   json_object_object_add(jr, "layers", to_json(this->wmgr->controller->lprops));*/
+
    return Ok(jr);
 }
 
