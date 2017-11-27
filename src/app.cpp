@@ -607,10 +607,10 @@ void App::surface_created(uint32_t surface_id) {
 
       this->layers.add_surface(surface_id, *layer_id);
       // set the main_surface[_name] here and now
-      if (!this->layers.main_surface_name.empty() &&
-          this->layers.main_surface_name == XDG_DRAWING_NAME) {
-         this->layers.main_surface = surface_id;
-         HMI_DEBUG("wm", "Set main_surface id to %u", surface_id);
+      if (this->layers.main_surface_name.empty()) {
+        this->layers.main_surface_name == XDG_DRAWING_NAME;
+        this->layers.main_surface = surface_id;
+        HMI_DEBUG("wm", "Set main_surface id to %u", surface_id);
       }
    }
 
@@ -619,13 +619,15 @@ void App::surface_created(uint32_t surface_id) {
    this->controller->layers[*layer_id]->add_surface(
       this->controller->surfaces[surface_id].get());
 
-   // activate the main_surface right away
-   /*if (surface_id == static_cast<unsigned>(this->layers.main_surface)) {
-      HMI_DEBUG("wm", "Activating main_surface (%d)", surface_id);
+    if(this->layers.main_surface_name == XDG_DRAWING_NAME) {
+    // activate the main_surface right away
+        if (surface_id == static_cast<unsigned>(this->layers.main_surface)) {
+            HMI_DEBUG("wm", "Activating main_surface (%d)", surface_id);
 
-      this->api_activate_surface(
-         this->lookup_name(surface_id).value_or("unknown-name").c_str());
-   }*/
+            this->api_activate_surface(
+                this->lookup_name(surface_id).value_or("unknown-name").c_str());
+        }
+    }
 }
 
 void App::surface_removed(uint32_t surface_id) {
