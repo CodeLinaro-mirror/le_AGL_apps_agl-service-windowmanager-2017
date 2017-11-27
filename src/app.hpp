@@ -35,6 +35,8 @@
 #include "wayland.hpp"
 #include "hmi-debug.h"
 
+#define XDG_DRAWING_NAME "XDG"
+
 namespace wl {
 struct display;
 }

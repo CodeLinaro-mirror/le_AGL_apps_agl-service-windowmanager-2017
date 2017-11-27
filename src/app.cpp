@@ -596,9 +596,22 @@ void App::api_ping() { this->dispatch_pending_events(); }
 void App::surface_created(uint32_t surface_id) {
    auto layer_id = this->layers.get_layer_id(surface_id);
    if (!layer_id) {
-      HMI_DEBUG("wm", "Newly created surfce %d is not associated with any layer!",
+      HMI_DEBUG("wm", "Newly created surface %d is not associated with any layer! Must be a XDG apps",
                surface_id);
-      return;
+      auto layer_id = this->layers.get_layer_id(XDG_DRAWING_NAME);
+      if(!layer_id)
+      {
+          HMI_DEBUG("wm", "No role found for that XDG App");
+          return;
+      }
+
+      this->layers.add_surface(surface_id, *layer_id);
+      // set the main_surface[_name] here and now
+      if (!this->layers.main_surface_name.empty() &&
+          this->layers.main_surface_name == XDG_DRAWING_NAME) {
+         this->layers.main_surface = surface_id;
+         HMI_DEBUG("wm", "Set main_surface id to %u", surface_id);
+      }
    }
 
    HMI_DEBUG("wm", "surface_id is %u, layer_id is %u", surface_id, *layer_id);
