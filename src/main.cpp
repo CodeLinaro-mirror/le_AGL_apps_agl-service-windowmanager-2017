@@ -155,7 +155,7 @@ int binding_init() noexcept {
 
 }  // namespace
 
-#include "afb_binding_glue.inl"
+#include "afb_binding_verbs.inl"
 
 namespace wm {
 void binding_api::send_event(char const *evname, char const *label) {
