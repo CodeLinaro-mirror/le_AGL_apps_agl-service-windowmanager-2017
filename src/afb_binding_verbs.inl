@@ -85,8 +85,6 @@ void windowmanager_deactivatesurface(afb_req req) noexcept {
 
    try {
    // BEGIN impl
-   json_object *jreq = afb_req_json(req);
-
    const char* a_drawing_name = afb_req_value(req, "drawing_name");
    if(!a_drawing_name){
        afb_req_fail(req, "failed", "Need char const* argument drawing_name");
@@ -120,8 +118,6 @@ void windowmanager_enddraw(afb_req req) noexcept {
 
    try {
    // BEGIN impl
-   json_object *jreq = afb_req_json(req);
-
    const char* a_drawing_name = afb_req_value(req, "drawing_name");
    if(!a_drawing_name){
        afb_req_fail(req, "failed", "Need char const* argument drawing_name");
@@ -157,6 +153,7 @@ void windowmanager_wm_subscribe(afb_req req) noexcept {
    // BEGIN impl
    json_object *jreq = afb_req_json(req);
    json_object *j = nullptr;
+   
    if (! json_object_object_get_ex(jreq, "event", &j)) {
       afb_req_fail(req, "failed", "Need char const* argument event");
       return;
