@@ -13,14 +13,11 @@ void windowmanager_requestsurface(afb_req req) noexcept {
 
    try {
    // BEGIN impl
-   json_object *jreq = afb_req_json(req);
-
-   json_object *j_drawing_name = nullptr;
-   if (! json_object_object_get_ex(jreq, "drawing_name", &j_drawing_name)) {
-      afb_req_fail(req, "failed", "Need char const* argument drawing_name");
-      return;
+   const char* a_drawing_name = afb_req_value(req, "drawing_name");
+   if(!a_drawing_name){
+       afb_req_fail(req, "failed", "Need char const* argument drawing_name");
+       return;
    }
-   char const* a_drawing_name = json_object_get_string(j_drawing_name);
 
    auto ret = g_afb_instance->app.api.requestsurface(a_drawing_name);
    if (ret.is_err()) {
@@ -49,21 +46,17 @@ void windowmanager_activatesurface(afb_req req) noexcept {
 
    try {
    // BEGIN impl
-   json_object *jreq = afb_req_json(req);
-
-   json_object *j_drawing_name = nullptr;
-   if (! json_object_object_get_ex(jreq, "drawing_name", &j_drawing_name)) {
-      afb_req_fail(req, "failed", "Need char const* argument drawing_name");
-      return;
+   const char* a_drawing_name = afb_req_value(req, "drawing_name");
+   if(!a_drawing_name){
+       afb_req_fail(req, "failed", "Need char const* argument drawing_name");
+       return;
    }
-   char const* a_drawing_name = json_object_get_string(j_drawing_name);
 
-   json_object *j_drawing_area = nullptr;
-   if (! json_object_object_get_ex(jreq, "drawing_area", &j_drawing_area)) {
-      afb_req_fail(req, "failed", "Need char const* argument drawing_area");
-      return;
+   const char* a_drawing_area = afb_req_value(req, "drawing_area");
+   if(!a_drawing_area){
+       afb_req_fail(req, "failed", "Need char const* argument drawing_area");
+       return;
    }
-   char const* a_drawing_area = json_object_get_string(j_drawing_area);
 
    auto ret = g_afb_instance->app.api.activatesurface(a_drawing_name, a_drawing_area);
    if (ret.is_err()) {
@@ -94,12 +87,11 @@ void windowmanager_deactivatesurface(afb_req req) noexcept {
    // BEGIN impl
    json_object *jreq = afb_req_json(req);
 
-   json_object *j_drawing_name = nullptr;
-   if (! json_object_object_get_ex(jreq, "drawing_name", &j_drawing_name)) {
-      afb_req_fail(req, "failed", "Need char const* argument drawing_name");
-      return;
+   const char* a_drawing_name = afb_req_value(req, "drawing_name");
+   if(!a_drawing_name){
+       afb_req_fail(req, "failed", "Need char const* argument drawing_name");
+       return;
    }
-   char const* a_drawing_name = json_object_get_string(j_drawing_name);
 
    auto ret = g_afb_instance->app.api.deactivatesurface(a_drawing_name);
    if (ret.is_err()) {
@@ -130,12 +122,11 @@ void windowmanager_enddraw(afb_req req) noexcept {
    // BEGIN impl
    json_object *jreq = afb_req_json(req);
 
-   json_object *j_drawing_name = nullptr;
-   if (! json_object_object_get_ex(jreq, "drawing_name", &j_drawing_name)) {
-      afb_req_fail(req, "failed", "Need char const* argument drawing_name");
-      return;
+   const char* a_drawing_name = afb_req_value(req, "drawing_name");
+   if(!a_drawing_name){
+       afb_req_fail(req, "failed", "Need char const* argument drawing_name");
+       return;
    }
-   char const* a_drawing_name = json_object_get_string(j_drawing_name);
 
    auto ret = g_afb_instance->app.api.enddraw(a_drawing_name);
    if (ret.is_err()) {
