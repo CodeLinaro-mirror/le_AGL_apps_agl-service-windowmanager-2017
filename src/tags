@@ -1,0 +1,393 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_PROGRAM_AUTHOR	Darren Hiebert	/dhiebert@users.sourceforge.net/
+!_TAG_PROGRAM_NAME	Exuberant Ctags	//
+!_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
+!_TAG_PROGRAM_VERSION	5.9~svn20110310	//
+ATTR_FORMAT	util.hpp	36;"	d
+ATTR_FORMAT	util.hpp	40;"	d
+ATTR_NORETURN	util.hpp	38;"	d
+ATTR_NORETURN	util.hpp	41;"	d
+App	app.cpp	/^App::App(wl::display *d)$/;"	f	class:wm::App
+App	app.hpp	/^struct App {$/;"	s	namespace:wm
+CONCAT	util.hpp	33;"	d
+CONCAT_	util.hpp	32;"	d
+Err	result.hpp	/^struct result<T> Err(char const *e) {$/;"	f	namespace:wm
+EventType	app.hpp	/^   enum EventType {$/;"	g	struct:wm::App
+Event_Active	app.hpp	/^      Event_Active = Event_Val_Min,$/;"	e	enum:wm::App::EventType
+Event_FlushDraw	app.hpp	/^      Event_FlushDraw,$/;"	e	enum:wm::App::EventType
+Event_Inactive	app.hpp	/^      Event_Inactive,$/;"	e	enum:wm::App::EventType
+Event_Invisible	app.hpp	/^      Event_Invisible,$/;"	e	enum:wm::App::EventType
+Event_SyncDraw	app.hpp	/^      Event_SyncDraw,$/;"	e	enum:wm::App::EventType
+Event_Val_Max	app.hpp	/^      Event_Val_Max = Event_FlushDraw,$/;"	e	enum:wm::App::EventType
+Event_Val_Min	app.hpp	/^      Event_Val_Min = 0,$/;"	e	enum:wm::App::EventType
+Event_Visible	app.hpp	/^      Event_Visible,$/;"	e	enum:wm::App::EventType
+LayoutState	layout.hpp	/^struct LayoutState {$/;"	s	namespace:wm
+Ok	result.hpp	/^struct result<T> Ok(T t) {$/;"	f	namespace:wm
+Policy	policy.hpp	/^class Policy {$/;"	c	namespace:wm
+ST	util.hpp	72;"	d
+ST	util.hpp	75;"	d
+STN	util.hpp	73;"	d
+STN	util.hpp	77;"	d
+ScopeTrace	util.cpp	/^ScopeTrace::ScopeTrace(char const *func) : f(func) {$/;"	f	class:ScopeTrace
+ScopeTrace	util.hpp	/^struct ScopeTrace {$/;"	s
+TMCAGLWM_APP_HPP	app.hpp	18;"	d
+TMCAGLWM_CONFIG_HPP	config.hpp	18;"	d
+TMCAGLWM_CONTROLLER_HOOKS_HPP	controller_hooks.hpp	18;"	d
+TMCAGLWM_JSON_HELPER_HPP	json_helper.hpp	18;"	d
+TMCAGLWM_LAYERS_H	layers.hpp	18;"	d
+TMCAGLWM_LAYOUT_HPP	layout.hpp	18;"	d
+TMCAGLWM_POLICY_HPP	policy.hpp	18;"	d
+TMCAGLWM_RESULT_HPP	result.hpp	18;"	d
+WM_UTIL_HPP	util.hpp	18;"	d
+WM_WAYLAND_HPP	wayland.hpp	18;"	d
+activate	app.cpp	/^void App::activate(int id) {$/;"	f	class:wm::App
+activatesurface	afb_binding_api.cpp	/^binding_api::result_type binding_api::activatesurface($/;"	f	class:wm::binding_api
+add_global_handler	wayland.cpp	/^void registry::add_global_handler(char const *iface, binder bind) {$/;"	f	class:wl::registry
+add_global_handler	wayland.hpp	/^   inline void add_global_handler(char const *iface, registry::binder bind) {$/;"	f	struct:wl::display
+add_layer	wayland.cpp	/^void screen::add_layer(layer *l) {$/;"	f	class:compositor::screen
+add_proxy_to_id_mapping	wayland.cpp	/^void controller::add_proxy_to_id_mapping(struct ivi_controller_layer *p,$/;"	f	class:compositor::controller
+add_proxy_to_id_mapping	wayland.cpp	/^void controller::add_proxy_to_id_mapping(struct ivi_controller_surface *p,$/;"	f	class:compositor::controller
+add_proxy_to_id_mapping	wayland.cpp	/^void controller::add_proxy_to_id_mapping(struct wl_output *p, uint32_t id) {$/;"	f	class:compositor::controller
+add_surface	layers.hpp	/^   void add_surface(int surface_id, int layer_id) {$/;"	f	struct:wm::layer_map
+add_surface	wayland.cpp	/^void layer::add_surface(struct surface *surface) {$/;"	f	class:compositor::layer
+afbBindingV2	main.cpp	/^extern "C" const struct afb_binding_v2 afbBindingV2 = {$/;"	v	typeref:struct:afb_binding_v2
+afb_instance	main.cpp	/^   afb_instance() : display{new wl::display}, app{this->display.get()} {}$/;"	f	struct:__anon2::afb_instance
+afb_instance	main.cpp	/^struct afb_instance {$/;"	s	namespace:__anon2	file:
+api	app.hpp	/^   struct binding_api api;$/;"	m	struct:wm::App	typeref:struct:wm::App::binding_api
+api_activate_surface	app.cpp	/^char const *App::api_activate_surface(char const *drawing_name, char const *drawing_area) {$/;"	f	class:wm::App
+api_deactivate_surface	app.cpp	/^char const *App::api_deactivate_surface(char const *drawing_name) {$/;"	f	class:wm::App
+api_enddraw	app.cpp	/^char const *App::api_enddraw(char const *drawing_name) {$/;"	f	class:wm::App
+api_ping	app.cpp	/^void App::api_ping() { this->dispatch_pending_events(); }$/;"	f	class:wm::App
+api_request_surface	app.cpp	/^char const *App::api_request_surface(char const *drawing_name,$/;"	f	class:wm::App
+api_request_surface	app.cpp	/^result<int> App::api_request_surface(char const *drawing_name) {$/;"	f	class:wm::App
+app	controller_hooks.hpp	/^   struct App *app;$/;"	m	struct:wm::controller_hooks	typeref:struct:wm::controller_hooks::App
+app	main.cpp	/^   wm::App app;$/;"	m	struct:__anon2::afb_instance	file:
+binder	wayland.hpp	/^   typedef std::function<void(struct wl_registry *, uint32_t, uint32_t)> binder;$/;"	t	struct:wl::registry
+binding_init_	main.cpp	/^int binding_init_() {$/;"	f	namespace:__anon2
+bindings	wayland.hpp	/^   std::unordered_map<std::string, binder> bindings;$/;"	m	struct:wl::registry
+can_split	app.cpp	/^bool App::can_split(struct LayoutState const &state, int new_id) {$/;"	f	class:wm::App
+cfg	config.hpp	/^   map cfg;$/;"	m	struct:wm::config
+check_flushdraw	app.cpp	/^void App::check_flushdraw(int surface_id) {$/;"	f	class:wm::App
+chooks	app.hpp	/^   struct controller_hooks chooks;$/;"	m	struct:wm::App	typeref:struct:wm::App::controller_hooks
+chooks	wayland.hpp	/^   wm::controller_hooks *chooks;$/;"	m	struct:compositor::controller
+clear	wayland.cpp	/^void screen::clear() { ivi_controller_screen_clear(this->proxy.get()); }$/;"	f	class:compositor::screen
+clear_surfaces	wayland.cpp	/^void layer::clear_surfaces() {$/;"	f	class:compositor::layer
+commit_changes	wayland.hpp	/^   void commit_changes() const {$/;"	f	struct:compositor::controller
+compositor	app.hpp	/^namespace compositor {$/;"	n
+compositor	wayland.cpp	/^namespace compositor {$/;"	n	file:
+compositor	wayland.hpp	/^namespace compositor {$/;"	n
+config	app.hpp	/^   struct config config;$/;"	m	struct:wm::App	typeref:struct:wm::App::config
+config	config.cpp	/^config::config() : cfg() {$/;"	f	class:wm::config
+config	config.hpp	/^struct config {$/;"	s	namespace:wm
+controller	app.hpp	/^   std::unique_ptr<struct compositor::controller> controller;$/;"	m	struct:wm::App
+controller	wayland.cpp	/^controller::controller(struct wl_registry *r, uint32_t name, uint32_t version)$/;"	f	class:compositor::controller
+controller	wayland.hpp	/^struct controller : public wayland_proxy<struct ivi_controller> {$/;"	s	namespace:compositor
+controller_child	wayland.hpp	/^   controller_child(struct controller *c, uint32_t i) : parent(c), id(i) {}$/;"	f	struct:compositor::controller_child
+controller_child	wayland.hpp	/^struct controller_child {$/;"	s	namespace:compositor
+controller_error	wayland.cpp	/^void controller::controller_error(int32_t object_id, int32_t object_type,$/;"	f	class:compositor::controller
+controller_error	wayland.cpp	/^void controller_error(void *data, struct ivi_controller * \/*ivi_controller*\/,$/;"	f	namespace:compositor::__anon5
+controller_hooks	controller_hooks.hpp	/^struct controller_hooks {$/;"	s	namespace:wm
+controller_layer	wayland.cpp	/^void controller::controller_layer(uint32_t id) {$/;"	f	class:compositor::controller
+controller_layer	wayland.cpp	/^void controller_layer(void *data, struct ivi_controller * \/*ivi_controller*\/,$/;"	f	namespace:compositor::__anon5
+controller_screen	wayland.cpp	/^void controller::controller_screen(uint32_t id,$/;"	f	class:compositor::controller
+controller_screen	wayland.cpp	/^void controller_screen(void *data, struct ivi_controller * \/*ivi_controller*\/,$/;"	f	namespace:compositor::__anon5
+controller_surface	wayland.cpp	/^void controller::controller_surface(uint32_t id) {$/;"	f	class:compositor::controller
+controller_surface	wayland.cpp	/^void controller_surface(void *data, struct ivi_controller * \/*ivi_controller*\/,$/;"	f	namespace:compositor::__anon5
+d	wayland.hpp	/^   std::unique_ptr<struct wl_display, void (*)(struct wl_display *)> d;$/;"	m	struct:wl::display
+deactivate	app.cpp	/^void App::deactivate(int id) {$/;"	f	class:wm::App
+deactivate_main_surface	app.cpp	/^void App::deactivate_main_surface() {$/;"	f	class:wm::App
+deactivatesurface	afb_binding_api.cpp	/^binding_api::result_type binding_api::deactivatesurface(char const* drawing_name) {$/;"	f	class:wm::binding_api
+debug_layers	afb_binding_api.cpp	/^binding_api::result_type binding_api::debug_layers() {$/;"	f	class:wm::binding_api
+debug_status	afb_binding_api.cpp	/^binding_api::result_type binding_api::debug_status() {$/;"	f	class:wm::binding_api
+debug_surfaces	afb_binding_api.cpp	/^binding_api::result_type binding_api::debug_surfaces() {$/;"	f	class:wm::binding_api
+debug_terminate	afb_binding_api.cpp	/^binding_api::result_type binding_api::debug_terminate() {$/;"	f	class:wm::binding_api
+default_layers_json	layers.hpp	/^static const nlohmann::json default_layers_json = {$/;"	m	namespace:wm
+destroy	wayland.cpp	/^void surface::destroy(int32_t destroy_scene_object) {$/;"	f	class:compositor::surface
+dispatch	wayland.cpp	/^int display::dispatch() { return wl_display_dispatch(this->d.get()); }$/;"	f	class:wl::display
+dispatch_events	app.cpp	/^int App::dispatch_events() {$/;"	f	class:wm::App
+dispatch_pending	wayland.cpp	/^int display::dispatch_pending() { return wl_display_dispatch_pending(this->d.get()); }$/;"	f	class:wl::display
+dispatch_pending_events	app.cpp	/^int App::dispatch_pending_events() {$/;"	f	class:wm::App
+display	app.hpp	/^   struct wl::display *display;$/;"	m	struct:wm::App	typeref:struct:wm::App::display
+display	main.cpp	/^   std::unique_ptr<wl::display> display;$/;"	m	struct:__anon2::afb_instance	file:
+display	wayland.cpp	/^display::display()$/;"	f	class:wl::display
+display	wayland.hpp	/^struct display {$/;"	s	namespace:wl
+display_event_callback	main.cpp	/^int display_event_callback(sd_event_source *evs, int \/*fd*\/, uint32_t events,$/;"	f	namespace:__anon2
+done	wayland.cpp	/^void output::done() {$/;"	f	class:wl::output
+dst_rect	wayland.hpp	/^   struct rect dst_rect;$/;"	m	struct:compositor::surface_properties	typeref:struct:compositor::surface_properties::rect
+e	result.hpp	/^   char const *e;$/;"	m	struct:wm::result
+emit_activated	app.cpp	/^void App::emit_activated(char const *label) {$/;"	f	class:wm::App
+emit_deactivated	app.cpp	/^void App::emit_deactivated(char const *label) {$/;"	f	class:wm::App
+emit_flushdraw	app.cpp	/^void App::emit_flushdraw(char const *label) {$/;"	f	class:wm::App
+emit_invisible	app.cpp	/^void App::emit_invisible(char const *label) {$/;"	f	class:wm::App
+emit_syncdraw	app.cpp	/^void App::emit_syncdraw(char const *label, char const *area) {$/;"	f	class:wm::App
+emit_visible	app.cpp	/^void App::emit_visible(char const *label) { return emit_visible(label, true); }$/;"	f	class:wm::App
+emit_visible	app.cpp	/^void App::emit_visible(char const *label, bool is_visible) {$/;"	f	class:wm::App
+enddraw	afb_binding_api.cpp	/^binding_api::result_type binding_api::enddraw(char const* drawing_name) {$/;"	f	class:wm::binding_api
+enqueue_flushdraw	app.cpp	/^void App::enqueue_flushdraw(int surface_id) {$/;"	f	class:wm::App
+err	result.hpp	/^   optional<char const *> err() const {$/;"	f	struct:wm::result
+fatal	util.hpp	47;"	d
+fatal	util.hpp	55;"	d
+file_to_json	app.cpp	/^result<json> file_to_json(char const *filename) {$/;"	f	namespace:wm::__anon1
+flush	wayland.cpp	/^void display::flush() { wl_display_flush(this->d.get()); }$/;"	f	class:wl::display
+full_rect	wayland.hpp	/^static const constexpr rect full_rect = rect{-1, -1, 0, 0};$/;"	m	namespace:compositor
+g_afb_instance	main.cpp	/^struct afb_instance *g_afb_instance;$/;"	m	namespace:__anon2	typeref:struct:__anon2::afb_instance	file:
+generate_id	app.hpp	/^   unsigned generate_id(std::string const &name) {$/;"	f	struct:wm::id_allocator
+geometry	wayland.cpp	/^void output::geometry(int32_t x, int32_t y, int32_t pw, int32_t ph,$/;"	f	class:wl::output
+get_error	wayland.cpp	/^int display::get_error() { return wl_display_get_error(this->d.get()); }$/;"	f	class:wl::display
+get_fd	wayland.cpp	/^int display::get_fd() const { return wl_display_get_fd(this->d.get()); }$/;"	f	class:wl::display
+get_int	config.hpp	/^   optional<int> get_int(char const *s) {$/;"	f	struct:wm::config
+get_layer	layers.hpp	/^   optional<struct layer> get_layer(int layer_id) {$/;"	f	struct:wm::layer_map
+get_layer_id	layers.cpp	/^optional<int> layer_map::get_layer_id(int surface_id) {$/;"	f	class:wm::layer_map
+get_layer_id	layers.cpp	/^optional<int> layer_map::get_layer_id(std::string const &role) {$/;"	f	class:wm::layer_map
+get_layers_count	layers.hpp	/^   layers_type::size_type get_layers_count() const {$/;"	f	struct:wm::layer_map
+get_layout_state	layers.hpp	/^   optional<struct LayoutState*> get_layout_state(int surface_id) {$/;"	f	struct:wm::layer_map
+get_string	config.hpp	/^   optional<std::string> get_string(char const *s) {$/;"	f	struct:wm::config
+global	wayland.cpp	/^void registry::global(uint32_t name, char const *iface, uint32_t v) {$/;"	f	class:wl::registry
+global_remove	wayland.cpp	/^void registry::global_remove(uint32_t \/*name*\/) {}$/;"	f	class:wl::registry
+h	wayland.hpp	/^   int32_t w, h;$/;"	m	struct:compositor::rect
+h	wayland.hpp	/^   uint32_t w, h;$/;"	m	struct:compositor::size
+id	wayland.hpp	/^   uint32_t id;  \/\/ let's just save an ID here too$/;"	m	struct:compositor::surface_properties
+id	wayland.hpp	/^   uint32_t id;$/;"	m	struct:compositor::controller_child
+id2name	app.hpp	/^   std::unordered_map<unsigned, std::string> id2name;$/;"	m	struct:wm::id_allocator
+id_alloc	app.hpp	/^   struct id_allocator id_alloc;$/;"	m	struct:wm::App	typeref:struct:wm::App::id_allocator
+id_allocator	app.hpp	/^struct id_allocator {$/;"	s	namespace:wm
+indent	util.cpp	/^thread_local int ScopeTrace::indent = 0;$/;"	m	class:ScopeTrace	file:
+indent	util.hpp	/^   thread_local static int indent;$/;"	m	struct:ScopeTrace
+init	app.cpp	/^int App::init() {$/;"	f	class:wm::App
+init	main.cpp	/^int afb_instance::init() {$/;"	f	class:__anon2::afb_instance
+init_layers	app.cpp	/^int App::init_layers() {$/;"	f	class:wm::App
+is_configured	wayland.hpp	/^   bool is_configured;$/;"	m	struct:compositor::controller
+is_err	result.hpp	/^   bool is_err() const { return this->e != nullptr; }$/;"	f	struct:wm::result
+is_normal_layout_only	layers.hpp	/^   bool is_normal_layout_only;$/;"	m	struct:wm::layer
+is_ok	result.hpp	/^   bool is_ok() const { return this->t != nullopt; }$/;"	f	struct:wm::result
+kKeyDrawingArea	app.hpp	/^static const char *kKeyDrawingArea = "drawing_area";$/;"	m	namespace:wm
+kKeyDrawingName	app.hpp	/^static const char *kKeyDrawingName = "drawing_name";$/;"	m	namespace:wm
+kNameAreaFull	app.hpp	/^static const char *kNameAreaFull = "full";$/;"	m	namespace:wm
+kNameAreaMain	app.hpp	/^static const char *kNameAreaMain = "main";$/;"	m	namespace:wm
+kNameAreaSub	app.hpp	/^static const char *kNameAreaSub = "sub";$/;"	m	namespace:wm
+kNameLayoutNormal	app.hpp	/^static const char *kNameLayoutNormal = "normal";$/;"	m	namespace:wm
+kNameLayoutSplit	app.hpp	/^static const char *kNameLayoutSplit = "split";$/;"	m	namespace:wm
+layer	layers.cpp	/^layer::layer(nlohmann::json const &j) {$/;"	f	class:wm::layer
+layer	layers.hpp	/^struct layer {$/;"	s	namespace:wm
+layer	wayland.cpp	/^layer::layer(uint32_t i, int32_t w, int32_t h, struct controller *c)$/;"	f	class:compositor::layer
+layer	wayland.cpp	/^layer::layer(uint32_t i, struct controller *c) : layer(i, 0, 0, c) {}$/;"	f	class:compositor::layer
+layer	wayland.hpp	/^struct layer : public wayland_proxy<struct ivi_controller_layer>,$/;"	s	namespace:compositor
+layer_configuration	wayland.cpp	/^void controller::layer_configuration(struct layer *l, int32_t width,$/;"	f	class:compositor::controller
+layer_configuration	wayland.cpp	/^void layer_configuration(void *data,$/;"	f	namespace:compositor::__anon6
+layer_create	wayland.cpp	/^void controller::layer_create(uint32_t id, int32_t w, int32_t h) {$/;"	f	class:compositor::controller
+layer_destination_rectangle	wayland.cpp	/^void controller::layer_destination_rectangle(struct layer *l, int32_t x,$/;"	f	class:compositor::controller
+layer_destination_rectangle	wayland.cpp	/^void layer_destination_rectangle($/;"	f	namespace:compositor::__anon6
+layer_destroyed	wayland.cpp	/^void controller::layer_destroyed(struct layer *l) {$/;"	f	class:compositor::controller
+layer_destroyed	wayland.cpp	/^void layer_destroyed(void *data,$/;"	f	namespace:compositor::__anon6
+layer_exists	wayland.hpp	/^   bool layer_exists(uint32_t id) const {$/;"	f	struct:compositor::controller
+layer_id	layers.hpp	/^   int layer_id = -1;$/;"	m	struct:wm::layer
+layer_listener	wayland.cpp	/^constexpr struct ivi_controller_layer_listener layer_listener = {$/;"	m	namespace:compositor::__anon6	typeref:struct:compositor::__anon6::ivi_controller_layer_listener	file:
+layer_map	layers.hpp	/^struct layer_map {$/;"	s	namespace:wm
+layer_map_type	wayland.hpp	/^      layer_map_type;$/;"	t	struct:compositor::controller
+layer_opacity	wayland.cpp	/^void controller::layer_opacity(struct layer *l, float opacity) {$/;"	f	class:compositor::controller
+layer_opacity	wayland.cpp	/^void layer_opacity(void *data,$/;"	f	namespace:compositor::__anon6
+layer_orientation	wayland.cpp	/^void controller::layer_orientation(struct layer *l, int32_t orientation) {$/;"	f	class:compositor::controller
+layer_orientation	wayland.cpp	/^void layer_orientation(void *data,$/;"	f	namespace:compositor::__anon6
+layer_proxy_to_id	wayland.hpp	/^   proxy_to_id_map_type layer_proxy_to_id;$/;"	m	struct:compositor::controller
+layer_screen	wayland.cpp	/^void controller::layer_screen(struct layer *l, struct wl_output *screen) {$/;"	f	class:compositor::controller
+layer_screen	wayland.cpp	/^void layer_screen(void *data,$/;"	f	namespace:compositor::__anon6
+layer_source_rectangle	wayland.cpp	/^void controller::layer_source_rectangle(struct layer *l, int32_t x, int32_t y,$/;"	f	class:compositor::controller
+layer_source_rectangle	wayland.cpp	/^void layer_source_rectangle($/;"	f	namespace:compositor::__anon6
+layer_visibility	wayland.cpp	/^void controller::layer_visibility(struct layer *l, int32_t visibility) {$/;"	f	class:compositor::controller
+layer_visibility	wayland.cpp	/^void layer_visibility(void *data,$/;"	f	namespace:compositor::__anon6
+layers	app.hpp	/^   layer_map layers;$/;"	m	struct:wm::App
+layers	layers.hpp	/^   layers_type layers;    \/\/ the actual layer IDs we have$/;"	m	struct:wm::layer_map
+layers	wayland.hpp	/^   layer_map_type layers;$/;"	m	struct:compositor::controller
+layout_commit	app.cpp	/^void App::layout_commit() {$/;"	f	class:wm::App
+layout_is_valid	policy.hpp	/^   bool layout_is_valid(LayoutState const & \/* layout *\/) {$/;"	f	class:wm::Policy
+layouts	layers.hpp	/^   std::vector<struct split_layout> layouts;$/;"	m	struct:wm::layer
+list_drawing_names	afb_binding_api.cpp	/^binding_api::result_type binding_api::list_drawing_names() {$/;"	f	class:wm::binding_api
+listener	wayland.cpp	/^constexpr struct ivi_controller_listener listener = {$/;"	m	namespace:compositor::__anon5	typeref:struct:compositor::__anon5::ivi_controller_listener	file:
+load_layer_map	app.cpp	/^struct result<layer_map> load_layer_map(char const *filename) {$/;"	f	namespace:wm::__anon1
+logdebug	util.hpp	63;"	d
+logdebug	util.hpp	65;"	d
+logdebug	util.hpp	68;"	d
+logerror	util.hpp	46;"	d
+logerror	util.hpp	54;"	d
+lognotice	util.hpp	45;"	d
+lognotice	util.hpp	53;"	d
+lookup	app.hpp	/^   optional<std::string> lookup(unsigned id) const {$/;"	f	struct:wm::id_allocator
+lookup	app.hpp	/^   optional<unsigned> lookup(std::string const &name) const {$/;"	f	struct:wm::id_allocator
+lookup_id	app.cpp	/^optional<int> App::lookup_id(char const *name) {$/;"	f	class:wm::App
+lookup_name	app.cpp	/^optional<std::string> App::lookup_name(int id) {$/;"	f	class:wm::App
+lprops	wayland.hpp	/^   props_map lprops;$/;"	m	struct:compositor::controller
+main_match	layers.hpp	/^   std::string main_match;$/;"	m	struct:wm::split_layout
+main_surface	layers.hpp	/^   int main_surface;$/;"	m	struct:wm::layer_map
+main_surface_name	layers.hpp	/^   std::string main_surface_name;$/;"	m	struct:wm::layer_map
+map	config.hpp	/^   typedef std::map<std::string, std::string> map;$/;"	t	struct:wm::config
+map_afb_event	app.hpp	/^   std::map<const char *, struct afb_event> map_afb_event;$/;"	m	struct:wm::App
+map_err	result.hpp	/^result<T> result<T>::map_err(std::function<char const *(char const *)> f) {$/;"	f	class:wm::result
+mode	wayland.cpp	/^void output::mode(uint32_t flags, int32_t w, int32_t h, int32_t r) {$/;"	f	class:wl::output
+name	layers.hpp	/^   std::string name;$/;"	m	struct:wm::split_layout
+name2id	app.hpp	/^   std::unordered_map<std::string, unsigned> name2id;$/;"	m	struct:wm::id_allocator
+next	app.hpp	/^   unsigned next = 1;$/;"	m	struct:wm::id_allocator
+ok	result.hpp	/^   optional<T> const &ok() const { return this->t; }$/;"	f	struct:wm::result
+ok	wayland.cpp	/^bool display::ok() const { return d && wl_display_get_error(d.get()) == 0; }$/;"	f	class:wl::display
+opacity	wayland.hpp	/^   float opacity;$/;"	m	struct:compositor::surface_properties
+operator !=	layout.hpp	/^   bool operator!=(const LayoutState &b) const {$/;"	f	struct:wm::LayoutState
+operator =	util.hpp	/^   unique_fd &operator=(unique_fd &&o) {$/;"	f	struct:unique_fd
+operator ==	layout.hpp	/^   bool operator==(const LayoutState &b) const {$/;"	f	struct:wm::LayoutState
+operator ==	wayland.hpp	/^inline bool operator==(struct rect a, struct rect b) {$/;"	f	namespace:compositor
+operator T	result.hpp	/^   operator T() { return this->unwrap(); }$/;"	f	struct:wm::result
+operator int	util.hpp	/^   operator int() const { return fd; }$/;"	f	struct:unique_fd
+orientation	wayland.hpp	/^   int32_t orientation;$/;"	m	struct:compositor::surface_properties
+output	wayland.cpp	/^output::output(struct wl_registry *r, uint32_t name, uint32_t v)$/;"	f	class:wl::output
+output	wayland.hpp	/^struct output : wayland_proxy<struct wl_output> {$/;"	s	namespace:wl
+output_done	wayland.cpp	/^void output_done(void *data, struct wl_output * \/*wl_output*\/) {$/;"	f	namespace:wl::__anon4
+output_geometry	wayland.cpp	/^void output_geometry(void *data, struct wl_output * \/*wl_output*\/, int32_t x,$/;"	f	namespace:wl::__anon4
+output_listener	wayland.cpp	/^constexpr struct wl_output_listener output_listener = {$/;"	m	namespace:wl::__anon4	typeref:struct:wl::__anon4::wl_output_listener	file:
+output_mode	wayland.cpp	/^void output_mode(void *data, struct wl_output * \/*wl_output*\/, uint32_t flags,$/;"	f	namespace:wl::__anon4
+output_scale	wayland.cpp	/^void output_scale(void *data, struct wl_output * \/*wl_output*\/,$/;"	f	namespace:wl::__anon4
+output_size	wayland.hpp	/^   size output_size;$/;"	m	struct:compositor::controller
+outputs	app.hpp	/^   std::vector<std::unique_ptr<struct wl::output>> outputs;$/;"	m	struct:wm::App
+parent	wayland.hpp	/^   struct controller *parent;$/;"	m	struct:compositor::controller_child	typeref:struct:compositor::controller_child::controller
+pending_end_draw	app.hpp	/^   std::vector<int> pending_end_draw;$/;"	m	struct:wm::App
+pending_events	app.hpp	/^   std::atomic<bool> pending_events;$/;"	m	struct:wm::App
+ping	afb_binding_api.cpp	/^binding_api::result_type binding_api::ping() {$/;"	f	class:wm::binding_api
+policy	app.hpp	/^   Policy policy;$/;"	m	struct:wm::App
+pop_pending_events	app.cpp	/^bool App::pop_pending_events() {$/;"	f	class:wm::App
+props_map	wayland.hpp	/^   typedef std::unordered_map<uint32_t, struct surface_properties> props_map;$/;"	t	struct:compositor::controller
+proxy	wayland.hpp	/^   std::unique_ptr<ProxyT, std::function<void(ProxyT *)>> proxy;$/;"	m	struct:wayland_proxy
+proxy_to_id_map_type	wayland.hpp	/^   typedef std::unordered_map<uintptr_t, uint32_t> proxy_to_id_map_type;$/;"	t	struct:compositor::controller
+r	wayland.hpp	/^   struct registry r;$/;"	m	struct:wl::display	typeref:struct:wl::display::registry
+read_events	wayland.cpp	/^int display::read_events() {$/;"	f	class:wl::display
+rect	layers.hpp	/^   compositor::rect rect;$/;"	m	struct:wm::layer
+rect	wayland.hpp	/^struct rect {$/;"	s	namespace:compositor
+register_name_id	app.hpp	/^   void register_name_id(std::string const &name, unsigned sid) {$/;"	f	struct:wm::id_allocator
+registry	wayland.cpp	/^registry::registry(struct wl_display *d)$/;"	f	class:wl::registry
+registry	wayland.hpp	/^struct registry : public wayland_proxy<struct wl_registry> {$/;"	s	namespace:wl
+registry_global	wayland.cpp	/^void registry_global(void *data, struct wl_registry * \/*r*\/, uint32_t name,$/;"	f	namespace:wl::__anon3
+registry_global_remove	wayland.cpp	/^void registry_global_remove(void *data, struct wl_registry * \/*r*\/,$/;"	f	namespace:wl::__anon3
+registry_listener	wayland.cpp	/^constexpr struct wl_registry_listener registry_listener = {$/;"	m	namespace:wl::__anon3	typeref:struct:wl::__anon3::wl_registry_listener	file:
+remove_id	app.hpp	/^   void remove_id(std::string const &name) {$/;"	f	struct:wm::id_allocator
+remove_id	app.hpp	/^   void remove_id(unsigned id) {$/;"	f	struct:wm::id_allocator
+remove_proxy_to_id_mapping	wayland.cpp	/^void controller::remove_proxy_to_id_mapping(struct ivi_controller_layer *p) {$/;"	f	class:compositor::controller
+remove_proxy_to_id_mapping	wayland.cpp	/^void controller::remove_proxy_to_id_mapping(struct ivi_controller_surface *p) {$/;"	f	class:compositor::controller
+remove_proxy_to_id_mapping	wayland.cpp	/^void controller::remove_proxy_to_id_mapping(struct wl_output *p) {$/;"	f	class:compositor::controller
+remove_surface	layers.hpp	/^   void remove_surface(int surface_id) {$/;"	f	struct:wm::layer_map
+remove_surface	wayland.cpp	/^void layer::remove_surface(struct surface *surface) {$/;"	f	class:compositor::layer
+requestsurface	afb_binding_api.cpp	/^binding_api::result_type binding_api::requestsurface($/;"	f	class:wm::binding_api
+requestsurfacexdg	afb_binding_api.cpp	/^binding_api::result_type binding_api::requestsurfacexdg($/;"	f	class:wm::binding_api
+result	result.hpp	/^struct result {$/;"	s	namespace:wm
+role	layers.hpp	/^   std::string role;$/;"	m	struct:wm::layer
+roles	layers.hpp	/^   role_to_layer_map roles;$/;"	m	struct:wm::layer_map
+roundtrip	wayland.cpp	/^void display::roundtrip() { wl_display_roundtrip(this->d.get()); }$/;"	f	class:wl::display
+scale	wayland.cpp	/^void output::scale(int32_t factor) {$/;"	f	class:wl::output
+screen	wayland.cpp	/^screen::screen(uint32_t i, struct controller *c,$/;"	f	class:compositor::screen
+screen	wayland.hpp	/^struct screen : public wayland_proxy<struct ivi_controller_screen>,$/;"	s	namespace:compositor
+screen_map_type	wayland.hpp	/^      screen_map_type;$/;"	t	struct:compositor::controller
+screen_proxy_to_id	wayland.hpp	/^   proxy_to_id_map_type screen_proxy_to_id;$/;"	m	struct:compositor::controller
+screens	wayland.hpp	/^   screen_map_type screens;$/;"	m	struct:compositor::controller
+screenshot	wayland.cpp	/^void layer::screenshot(const char *filename) {$/;"	f	class:compositor::layer
+screenshot	wayland.cpp	/^void surface::screenshot(const char *filename) {$/;"	f	class:compositor::surface
+send_event	main.cpp	/^void binding_api::send_event(char const *evname, char const *label) {$/;"	f	class:wm::binding_api
+send_event	main.cpp	/^void binding_api::send_event(char const *evname, char const *label, char const *area) {$/;"	f	class:wm::binding_api
+send_stats	wayland.cpp	/^void surface::send_stats() {$/;"	f	class:compositor::surface
+set_configuration	wayland.cpp	/^void layer::set_configuration(int32_t width, int32_t height) {$/;"	f	class:compositor::layer
+set_configuration	wayland.cpp	/^void surface::set_configuration(int32_t width, int32_t height) {$/;"	f	class:compositor::surface
+set_destination_rectangle	wayland.cpp	/^void layer::set_destination_rectangle(int32_t x, int32_t y, int32_t width,$/;"	f	class:compositor::layer
+set_destination_rectangle	wayland.cpp	/^void surface::set_destination_rectangle(int32_t x, int32_t y, int32_t width,$/;"	f	class:compositor::surface
+set_opacity	wayland.cpp	/^void layer::set_opacity(wl_fixed_t opacity) {$/;"	f	class:compositor::layer
+set_opacity	wayland.cpp	/^void surface::set_opacity(wl_fixed_t opacity) {$/;"	f	class:compositor::surface
+set_orientation	wayland.cpp	/^void layer::set_orientation(int32_t orientation) {$/;"	f	class:compositor::layer
+set_orientation	wayland.cpp	/^void surface::set_orientation(int32_t orientation) {$/;"	f	class:compositor::surface
+set_pending_events	app.cpp	/^void App::set_pending_events() {$/;"	f	class:wm::App
+set_render_order	wayland.cpp	/^void layer::set_render_order(std::vector<uint32_t> const &ro) {$/;"	f	class:compositor::layer
+set_render_order	wayland.cpp	/^void screen::set_render_order(std::vector<uint32_t> const &ro) {$/;"	f	class:compositor::screen
+set_source_rectangle	wayland.cpp	/^void layer::set_source_rectangle(int32_t x, int32_t y, int32_t width,$/;"	f	class:compositor::layer
+set_source_rectangle	wayland.cpp	/^void surface::set_source_rectangle(int32_t x, int32_t y, int32_t width,$/;"	f	class:compositor::surface
+set_visibility	wayland.cpp	/^void layer::set_visibility(uint32_t visibility) {$/;"	f	class:compositor::layer
+set_visibility	wayland.cpp	/^void surface::set_visibility(uint32_t visibility) {$/;"	f	class:compositor::surface
+size	wayland.hpp	/^   struct size size;$/;"	m	struct:compositor::surface_properties	typeref:struct:compositor::surface_properties::size
+size	wayland.hpp	/^struct size {$/;"	s	namespace:compositor
+split_layout	layers.hpp	/^struct split_layout {$/;"	s	namespace:wm
+sprops	wayland.hpp	/^   props_map sprops;$/;"	m	struct:compositor::controller
+src_rect	wayland.hpp	/^   struct rect src_rect;$/;"	m	struct:compositor::surface_properties	typeref:struct:compositor::surface_properties::rect
+state	layers.hpp	/^   mutable struct LayoutState state;$/;"	m	struct:wm::layer	typeref:struct:wm::layer::LayoutState
+sub_match	layers.hpp	/^   std::string sub_match;$/;"	m	struct:wm::split_layout
+surface	wayland.cpp	/^surface::surface(uint32_t i, struct controller *c)$/;"	f	class:compositor::surface
+surface	wayland.hpp	/^struct surface : public wayland_proxy<struct ivi_controller_surface>,$/;"	s	namespace:compositor
+surface_configuration	wayland.cpp	/^void controller::surface_configuration(struct surface *s, int32_t width,$/;"	f	class:compositor::controller
+surface_configuration	wayland.cpp	/^void surface_configuration($/;"	f	namespace:compositor::__anon7
+surface_content	wayland.cpp	/^void controller::surface_content(struct surface *s, int32_t content_state) {$/;"	f	class:compositor::controller
+surface_content	wayland.cpp	/^void surface_content(void *data,$/;"	f	namespace:compositor::__anon7
+surface_create	wayland.cpp	/^void controller::surface_create(uint32_t id) {$/;"	f	class:compositor::controller
+surface_created	app.cpp	/^void App::surface_created(uint32_t surface_id) {$/;"	f	class:wm::App
+surface_created	app.cpp	/^void controller_hooks::surface_created(uint32_t surface_id) {$/;"	f	class:wm::controller_hooks
+surface_destination_rectangle	app.cpp	/^void controller_hooks::surface_destination_rectangle(uint32_t \/*surface_id*\/,$/;"	f	class:wm::controller_hooks
+surface_destination_rectangle	wayland.cpp	/^void controller::surface_destination_rectangle(struct surface *s, int32_t x,$/;"	f	class:compositor::controller
+surface_destination_rectangle	wayland.cpp	/^void surface_destination_rectangle($/;"	f	namespace:compositor::__anon7
+surface_destroyed	wayland.cpp	/^void controller::surface_destroyed(struct surface *s) {$/;"	f	class:compositor::controller
+surface_destroyed	wayland.cpp	/^void surface_destroyed($/;"	f	namespace:compositor::__anon7
+surface_exists	wayland.hpp	/^   bool surface_exists(uint32_t id) const {$/;"	f	struct:compositor::controller
+surface_layer	wayland.cpp	/^void controller::surface_layer(struct surface * s,$/;"	f	class:compositor::controller
+surface_layer	wayland.cpp	/^void surface_layer(void *data,$/;"	f	namespace:compositor::__anon7
+surface_listener	wayland.cpp	/^constexpr struct ivi_controller_surface_listener surface_listener = {$/;"	m	namespace:compositor::__anon7	typeref:struct:compositor::__anon7::ivi_controller_surface_listener	file:
+surface_map_type	wayland.hpp	/^      surface_map_type;$/;"	t	struct:compositor::controller
+surface_opacity	wayland.cpp	/^void controller::surface_opacity(struct surface *s, float opacity) {$/;"	f	class:compositor::controller
+surface_opacity	wayland.cpp	/^void surface_opacity(void *data,$/;"	f	namespace:compositor::__anon7
+surface_orientation	wayland.cpp	/^void controller::surface_orientation(struct surface *s, int32_t orientation) {$/;"	f	class:compositor::controller
+surface_orientation	wayland.cpp	/^void surface_orientation($/;"	f	namespace:compositor::__anon7
+surface_pixelformat	wayland.cpp	/^void controller::surface_pixelformat(struct surface * s,$/;"	f	class:compositor::controller
+surface_pixelformat	wayland.cpp	/^void surface_pixelformat($/;"	f	namespace:compositor::__anon7
+surface_properties	wayland.hpp	/^struct surface_properties {$/;"	s	namespace:compositor
+surface_proxy_to_id	wayland.hpp	/^   proxy_to_id_map_type surface_proxy_to_id;$/;"	m	struct:compositor::controller
+surface_removed	app.cpp	/^void App::surface_removed(uint32_t surface_id) {$/;"	f	class:wm::App
+surface_removed	app.cpp	/^void controller_hooks::surface_removed(uint32_t surface_id) {$/;"	f	class:wm::controller_hooks
+surface_set_layout	app.cpp	/^void App::surface_set_layout(int surface_id, optional<int> sub_surface_id) {$/;"	f	class:wm::App
+surface_source_rectangle	wayland.cpp	/^void controller::surface_source_rectangle(struct surface *s, int32_t x,$/;"	f	class:compositor::controller
+surface_source_rectangle	wayland.cpp	/^void surface_source_rectangle($/;"	f	namespace:compositor::__anon7
+surface_stats	wayland.cpp	/^void controller::surface_stats(struct surface *s, uint32_t redraw_count,$/;"	f	class:compositor::controller
+surface_stats	wayland.cpp	/^void surface_stats(void *data,$/;"	f	namespace:compositor::__anon7
+surface_visibility	app.cpp	/^void controller_hooks::surface_visibility(uint32_t \/*surface_id*\/,$/;"	f	class:wm::controller_hooks
+surface_visibility	wayland.cpp	/^void controller::surface_visibility(struct surface *s, int32_t visibility) {$/;"	f	class:compositor::controller
+surface_visibility	wayland.cpp	/^void surface_visibility($/;"	f	namespace:compositor::__anon7
+surfaces	layers.hpp	/^   addsurf_layer_map surfaces;  \/\/ additional surfaces on layers$/;"	m	struct:wm::layer_map
+surfaces	wayland.hpp	/^   surface_map_type surfaces;$/;"	m	struct:compositor::controller
+t	result.hpp	/^   optional<T> t;$/;"	m	struct:wm::result
+to_json	json_helper.cpp	/^json_object *to_json(compositor::controller::props_map const &s) {$/;"	f
+to_json	json_helper.cpp	/^json_object *to_json(compositor::screen const *s) {$/;"	f
+to_json	json_helper.cpp	/^json_object *to_json(compositor::surface_properties const &s) {$/;"	f
+to_json	json_helper.cpp	/^json_object *to_json(std::vector<uint32_t> const &v) {$/;"	f
+to_json	layers.cpp	/^json layer::to_json() const {$/;"	f	class:wm::layer
+to_json	layers.cpp	/^json layer_map::to_json() const {$/;"	f	class:wm::layer_map
+to_json_	json_helper.cpp	/^json_object *to_json_(T const &s) {$/;"	f
+to_layer_map	layers.cpp	/^struct result<struct layer_map> to_layer_map(nlohmann::json const &j) {$/;"	f	namespace:wm
+try_layout	app.cpp	/^void App::try_layout(struct LayoutState & \/*state*\/,$/;"	f	class:wm::App
+unique_fd	util.hpp	/^   explicit unique_fd(int f) : fd{f} {}$/;"	f	struct:unique_fd
+unique_fd	util.hpp	/^   unique_fd(unique_fd &&o) : fd(o.fd) { o.fd = -1; }$/;"	f	struct:unique_fd
+unique_fd	util.hpp	/^struct unique_fd {$/;"	s
+unwrap	result.hpp	/^   T unwrap() {$/;"	f	struct:wm::result
+unwrap_err	result.hpp	/^   char const *unwrap_err() { return this->e; }$/;"	f	struct:wm::result
+visibility	wayland.hpp	/^   int32_t visibility;$/;"	m	struct:compositor::surface_properties
+w	wayland.hpp	/^   int32_t w, h;$/;"	m	struct:compositor::rect
+w	wayland.hpp	/^   uint32_t w, h;$/;"	m	struct:compositor::size
+wayland_proxy	wayland.hpp	/^   wayland_proxy(void *p)$/;"	f	struct:wayland_proxy
+wayland_proxy	wayland.hpp	/^   wayland_proxy(void *p, std::function<void(ProxyT *)> &&p_del)$/;"	f	struct:wayland_proxy
+wayland_proxy	wayland.hpp	/^struct wayland_proxy {$/;"	s
+wl	app.hpp	/^namespace wl {$/;"	n
+wl	wayland.cpp	/^namespace wl {$/;"	n	file:
+wl	wayland.hpp	/^namespace wl {$/;"	n
+wm	afb_binding_api.cpp	/^namespace wm {$/;"	n	file:
+wm	app.cpp	/^namespace wm {$/;"	n	file:
+wm	app.hpp	/^namespace wm {$/;"	n
+wm	config.cpp	/^namespace wm {$/;"	n	file:
+wm	config.hpp	/^namespace wm {$/;"	n
+wm	controller_hooks.hpp	/^namespace wm {$/;"	n
+wm	layers.cpp	/^namespace wm {$/;"	n	file:
+wm	layers.hpp	/^namespace wm {$/;"	n
+wm	layout.hpp	/^namespace wm {$/;"	n
+wm	main.cpp	/^namespace wm {$/;"	n	file:
+wm	policy.hpp	/^namespace wm {$/;"	n
+wm	result.hpp	/^namespace wm {$/;"	n
+x	wayland.hpp	/^   int32_t x, y;$/;"	m	struct:compositor::rect
+y	wayland.hpp	/^   int32_t x, y;$/;"	m	struct:compositor::rect
+~ScopeTrace	util.cpp	/^ScopeTrace::~ScopeTrace() { fprintf(stderr, "%lu %*s%s <--\\n", pthread_self(), 2 * --indent, "", this->f); }$/;"	f	class:ScopeTrace
+~controller_child	wayland.hpp	/^   virtual ~controller_child() {}$/;"	f	struct:compositor::controller_child
+~unique_fd	util.cpp	/^unique_fd::~unique_fd() {$/;"	f	class:unique_fd

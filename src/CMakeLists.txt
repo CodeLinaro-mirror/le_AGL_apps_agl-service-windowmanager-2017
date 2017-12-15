@@ -40,7 +40,6 @@ add_library(${TARGETS_WM} MODULE
    afb_binding_api.cpp
    result.hpp
    afb_binding_api.hpp
-   afb_binding_verbs.inl
    layers.cpp
    layers.hpp
    controller_hooks.hpp
