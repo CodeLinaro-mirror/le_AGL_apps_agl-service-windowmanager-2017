@@ -629,6 +629,12 @@ void controller::surface_configuration(struct surface *s, int32_t width,
             width, height);
    this->sprops[s->id].size = size{uint32_t(width), uint32_t(height)};
    is_configured = true;
+
+#if 1 // @@@@@
+   HMI_DEBUG("wm", "@@@@@ Change visibility of surface %d", s->id);
+   this->surfaces[s->id]->set_visibility(1);
+   this->commit_changes();
+#endif
 }
 
 void controller::surface_orientation(struct surface *s, int32_t orientation) {
