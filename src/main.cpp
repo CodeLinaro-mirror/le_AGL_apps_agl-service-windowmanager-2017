@@ -33,6 +33,14 @@ extern "C" {
 #include <systemd/sd-event.h>
 }
 
+typedef struct wmClient{
+    std::string name;
+    uint32_t layerID;
+    wmClient(const char* appName){
+        name = appName;
+    }
+} wmClient;
+
 struct afb_instance {
    std::unique_ptr<wl::display> display;
    wm::App app;
@@ -42,7 +50,7 @@ struct afb_instance {
    int init();
 };
 
-struct afb_instance *g_afb_instance;
+static struct afb_instance *g_afb_instance;
 
 int afb_instance::init() {
    return this->app.init();
@@ -151,6 +159,25 @@ int binding_init() noexcept {
    return -1;
 }
 
+static bool checkFirstReq(afb_req req){
+    wmClient* ctxt = (wmClient*)afb_req_context_get(req);
+    return (ctxt) ? false : true;
+}
+
+static void removeApp(void* data){
+    wmClient* ctxt = (wmClient*)data;
+//    HMI_DEBUG("wm","remove app %s", ctxt->name.c_str());
+    HMI_DEBUG("wm","remove app %s", ctxt->name.c_str());
+    // Lookup surfaceID and remove it because App is dead.
+    auto surfaceID = g_afb_instance->app.id_alloc.lookup(ctxt->name.c_str());
+    if(surfaceID){
+        g_afb_instance->app.id_alloc.remove_id(*surfaceID);
+        g_afb_instance->app.layers.remove_surface(*surfaceID);
+        HMI_DEBUG("wm", "delete surfaceID %d", *surfaceID);
+    }
+    // ToDo: Remove a layer associate with ctxt and surfaces in the layer
+    delete ctxt;
+}
 /********************** VERBS ***********************/
 
 std::mutex binding_m;
@@ -166,19 +193,51 @@ void windowmanager_requestsurface(afb_req req) noexcept {
    }
 
    try {
-   
    const char* a_drawing_name = afb_req_value(req, "drawing_name");
    if(!a_drawing_name){
        afb_req_fail(req, "failed", "Need char const* argument drawing_name");
        return;
    }
 
+   /* Create Security Context */
+   bool isFirstReq = checkFirstReq(req);
+   if(!isFirstReq){
+       // check name to forbidden applications assuming somebody's name
+       /* WARNING: Application must not request surface as different name.
+                   I will refactor WM to one app for one layer.
+                   After that app can request multi surfaces.
+       */
+       wmClient* ctxt = (wmClient*)afb_req_context_get(req);
+       HMI_DEBUG("wm", "You're %s.", ctxt->name.c_str());
+       if(ctxt->name != std::string(a_drawing_name)){
+           afb_req_fail_f(req, "failed", "Dont request with other name: %s for now", a_drawing_name);
+           HMI_DEBUG("wm", "Don't request with other name: %s for now", a_drawing_name);
+           return;
+       }
+   }
+   
+
    auto ret = g_afb_instance->app.api_request_surface(a_drawing_name);
+
+   if(isFirstReq){
+       //createLayerID(this, req);
+       wmClient* ctxt = new wmClient(a_drawing_name);
+       HMI_DEBUG("wm", "create session for %s", ctxt->name.c_str());
+       ctxt->layerID = -1;
+       afb_req_session_set_LOA(req, 1);
+       afb_req_context_set(req, ctxt, removeApp);
+   }
+   else{
+       HMI_DEBUG("wm", "session already created for %s", a_drawing_name);       
+       /* TODO: We have to contain surfaces for one app into one layer
+                for an application which has multi surfaces.
+       */
+   }
+
    if (ret.is_err()) {
       afb_req_fail(req, "failed", ret.unwrap_err());
       return;
    }
-
    afb_req_success(req, json_object_new_int(ret.unwrap()), "success");
    
    } catch (std::exception &e) {
