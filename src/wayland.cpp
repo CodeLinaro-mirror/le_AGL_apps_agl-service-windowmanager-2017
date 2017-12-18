@@ -16,6 +16,7 @@
 
 #include <utility>
 
+#include "app.hpp"
 #include "util.hpp"
 #include "wayland.hpp"
 #include "hmi-debug.h"
@@ -628,13 +629,19 @@ void controller::surface_configuration(struct surface *s, int32_t width,
    HMI_DEBUG("wm", "compositor::surface %s @ %d w %i h %i", __func__, s->id,
             width, height);
    this->sprops[s->id].size = size{uint32_t(width), uint32_t(height)};
-   is_configured = true;
+   this->is_configured = true;
 
-#if 1 // @@@@@
-   HMI_DEBUG("wm", "@@@@@ Change visibility of surface %d", s->id);
-   this->surfaces[s->id]->set_visibility(1);
-   this->commit_changes();
-#endif
+   // If it has been called endDraw already, it is activated.
+   if (this->is_once_end_drawn[s->id] && !(this->is_once_configured[s->id])) {
+      auto drawing_name = this->chooks->app->lookup_name(s->id);
+      if (drawing_name) {
+         HMI_DEBUG("wm", "Activate from surface_configuration() id:%d", s->id);
+         this->chooks->app->activate(s->id);
+         this->chooks->app->layout_commit();
+         this->chooks->app->emit_flushdraw(drawing_name->c_str());
+      }
+   }
+   this->is_once_configured[s->id] = true;
 }
 
 void controller::surface_orientation(struct surface *s, int32_t orientation) {

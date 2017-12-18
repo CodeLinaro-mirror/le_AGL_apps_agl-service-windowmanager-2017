@@ -256,6 +256,9 @@ struct controller : public wayland_proxy<struct ivi_controller> {
 
    bool is_configured;
 
+   std::unordered_map<uint32_t, bool> is_once_configured;
+   std::unordered_map<uint32_t, bool> is_once_end_drawn;
+
    void add_proxy_to_id_mapping(struct ivi_controller_surface *p, uint32_t id);
    void remove_proxy_to_id_mapping(struct ivi_controller_surface *p);
    void add_proxy_to_id_mapping(struct ivi_controller_layer *p, uint32_t id);
