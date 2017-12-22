@@ -16,7 +16,9 @@
 
 #include <utility>
 
+// FOR CES DEMO >>>
 #include "app.hpp"
+// <<< FOR CES DEMO
 #include "util.hpp"
 #include "wayland.hpp"
 #include "hmi-debug.h"
@@ -631,17 +633,19 @@ void controller::surface_configuration(struct surface *s, int32_t width,
    this->sprops[s->id].size = size{uint32_t(width), uint32_t(height)};
    this->is_configured = true;
 
-   // If it has been called endDraw already, it is activated.
-   if (this->is_once_end_drawn[s->id] && !(this->is_once_configured[s->id])) {
-      auto drawing_name = this->chooks->app->lookup_name(s->id);
-      if (drawing_name) {
-         HMI_DEBUG("wm", "Activate from surface_configuration() id:%d", s->id);
-         this->chooks->app->activate(s->id);
-         this->chooks->app->layout_commit();
-         this->chooks->app->emit_flushdraw(drawing_name->c_str());
+   // FOR CES DEMO >>>
+   auto drawing_name = this->chooks->app->lookup_name(s->id);
+   if (0 == strcmp(drawing_name->c_str(), "VideoPlayer")) {
+      // When surface_configuration is called in first time,
+      // and if then endDraw has been called already, endDraw is called once more.
+      if (this->is_once_end_drawn[s->id] && !(this->is_once_configured[s->id])) {
+         this->is_once_configured[s->id] = true;
+
+         HMI_DEBUG("wm", "Call endDraw from surface_configuration() id:%d", s->id);
+         this->chooks->app->api_enddraw(drawing_name->c_str());
       }
    }
-   this->is_once_configured[s->id] = true;
+   // <<< FOR CES DEMO
 }
 
 void controller::surface_orientation(struct surface *s, int32_t orientation) {

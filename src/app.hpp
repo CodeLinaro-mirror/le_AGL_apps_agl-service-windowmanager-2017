@@ -197,11 +197,10 @@ struct App {
    void surface_created(uint32_t surface_id);
    void surface_removed(uint32_t surface_id);
 
-   // These function is public for activating in compositor::controller
+   // FOR CES DEMO >>>
+   // This function is public for calling endDraw in compositor::controller
    optional<std::string> lookup_name(int id);
-   void layout_commit();
-   void activate(int id);
-   void emit_flushdraw(char const *label);
+   // <<< FOR CES DEMO
 private:
    optional<int> lookup_id(char const *name);
 
@@ -213,15 +212,18 @@ private:
    int init_layers();
 
    void surface_set_layout(int surface_id, optional<int> sub_surface_id = nullopt);
+   void layout_commit();
 
    // TMC WM Events to clients
    void emit_activated(char const *label);
    void emit_deactivated(char const *label);
    void emit_syncdraw(char const *label, char const *area);
+   void emit_flushdraw(char const *label);
    void emit_visible(char const *label, bool is_visible);
    void emit_invisible(char const *label);
    void emit_visible(char const *label);
 
+   void activate(int id);
    void deactivate(int id);
    void deactivate_main_surface();
 

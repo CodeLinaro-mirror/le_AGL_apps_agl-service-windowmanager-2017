@@ -577,17 +577,29 @@ char const *App::api_enddraw(char const *drawing_name) {
    for (unsigned i = 0, iend = this->pending_end_draw.size(); i < iend; i++) {
       auto n = this->lookup_name(this->pending_end_draw[i]);
       if (n && *n == drawing_name) {
-         std::swap(this->pending_end_draw[i], this->pending_end_draw[iend - 1]);
-         this->pending_end_draw.resize(iend - 1);
+         // FOR CES DEMO >>>
+         if (0 == strcmp(drawing_name, "VideoPlayer")) {
+            // If it has not been configured yet, it is not activated here.
+            if (this->controller->is_once_configured[this->pending_end_draw[i]]) {
+               std::swap(this->pending_end_draw[i], this->pending_end_draw[iend - 1]);
+               this->pending_end_draw.resize(iend - 1);
 
-         // If it has not been configured yet, it is not activated here.
-         if (this->controller->is_once_configured[this->pending_end_draw[i]]) {
-            HMI_DEBUG("wm", "Activate from api_enddraw() id:%d", this->pending_end_draw[i]);
+               HMI_DEBUG("wm", "Activate from api_enddraw() id:%d", this->pending_end_draw[i]);
+               this->activate(this->pending_end_draw[i]);
+               this->layout_commit();
+               this->emit_flushdraw(drawing_name);
+            }
+            this->controller->is_once_end_drawn[this->pending_end_draw[i]] = true;
+         }
+         // <<< FOR CES DEMO
+         else {
+            std::swap(this->pending_end_draw[i], this->pending_end_draw[iend - 1]);
+            this->pending_end_draw.resize(iend - 1);
+
             this->activate(this->pending_end_draw[i]);
             this->layout_commit();
             this->emit_flushdraw(drawing_name);
          }
-         this->controller->is_once_end_drawn[this->pending_end_draw[i]] = true;
 
          return nullptr;
       }
@@ -613,9 +625,11 @@ void App::surface_created(uint32_t surface_id) {
    this->controller->layers[*layer_id]->add_surface(
       this->controller->surfaces[surface_id].get());
 
+   // FOR CES DEMO >>>
    // Initialize flag
    this->controller->is_once_end_drawn[surface_id] = false;
    this->controller->is_once_configured[surface_id] = false;
+   // <<< FOR CES DEMO
 
    // activate the main_surface right away
    /*if (surface_id == static_cast<unsigned>(this->layers.main_surface)) {
@@ -643,9 +657,11 @@ void App::surface_removed(uint32_t surface_id) {
    this->id_alloc.remove_id(surface_id);
    this->layers.remove_surface(surface_id);
 
+   // FOR CES DEMO >>>
    // Clear flag
    this->controller->is_once_end_drawn[surface_id] = false;
    this->controller->is_once_configured[surface_id] = false;
+   // <<< FOR CES DEMO
 }
 
 void App::emit_activated(char const *label) {
@@ -733,7 +749,9 @@ char const *App::api_request_surface(char const *drawing_name,
 
 void App::activate(int id) {
    auto ip = this->controller->sprops.find(id);
-   if (ip != this->controller->sprops.end() && ip->second.visibility != 1) {
+   if (ip != this->controller->sprops.end()) {
+      this->controller->surfaces[id]->set_visibility(0);
+      this->layout_commit();
       this->controller->surfaces[id]->set_visibility(1);
       char const *label =
          this->lookup_name(id).value_or("unknown-name").c_str();
