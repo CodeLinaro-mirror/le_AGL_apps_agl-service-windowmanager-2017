@@ -211,41 +211,9 @@ void surface_destination_rectangle(
    s->parent->surface_destination_rectangle(s, x, y, width, height);
 }
 
-void surface_configuration(
-   void *data, struct ivi_wm * /*ivi_wm*/, uint32_t surface_id,
-   int32_t width, int32_t height) {
-   auto s = static_cast<struct surface *>(data);
-   s->parent->surface_configuration(s, width, height);
-}
-
-#if 0 // @@@@@
-// TODO: unused
-void surface_orientation(
-   void *data, struct ivi_wm * /*ivi_wm*/,
-   int32_t orientation) {
-   auto s = static_cast<struct surface *>(data);
-   s->parent->surface_orientation(s, orientation);
-}
-
-// TODO: unused
-void surface_pixelformat(
-   void *data, struct ivi_wm * /*ivi_wm*/,
-   int32_t pixelformat) {
-   auto s = static_cast<struct surface *>(data);
-   s->parent->surface_pixelformat(s, pixelformat);
-}
-#endif
-
-void surface_layer(void *data, struct ivi_wm * /*ivi_wm*/,
-                   uint32_t layer_id, uint32_t surface_id) {
-   auto s = static_cast<struct surface *>(data);
-   s->parent->surface_layer(s, layer_id, surface_id);
-}
-
-void surface_stats(void *data, struct ivi_wm * /*ivi_wm*/,
-                   uint32_t surface_id, uint32_t frame_count, uint32_t pid) {
-   auto s = static_cast<struct surface *>(data);
-   s->parent->surface_stats(s, surface_id, frame_count, pid);
+void surface_created(void *data, struct ivi_wm * /*ivi_wm*/,
+                        uint32_t id_surface) {
+   static_cast<struct controller *>(data)->surface_created(id_surface);
 }
 
 void surface_destroyed(
@@ -254,16 +222,24 @@ void surface_destroyed(
    s->parent->surface_destroyed(s, surface_id);
 }
 
-
-#if 0 // @@@@@
-// TODO: unused
-void surface_content(void *data,
-                     struct ivi_wm * /*ivi_wm*/,
-                     int32_t content_state) {
-   auto s = static_cast<struct surface *>(data);
-   s->parent->surface_content(s, content_state);
+void surface_error(void *data, struct ivi_wm * /*ivi_wm*/, uint32_t object_id,
+                      uint32_t error_code, const char *error_text) {
+   static_cast<struct controller *>(data)->surface_error(
+      object_id, error_code, error_text);
 }
-#endif
+
+void surface_size(
+   void *data, struct ivi_wm * /*ivi_wm*/, uint32_t surface_id,
+   int32_t width, int32_t height) {
+   auto s = static_cast<struct surface *>(data);
+   s->parent->surface_size(s, width, height);
+}
+
+void surface_stats(void *data, struct ivi_wm * /*ivi_wm*/,
+                   uint32_t surface_id, uint32_t frame_count, uint32_t pid) {
+   auto s = static_cast<struct surface *>(data);
+   s->parent->surface_stats(s, surface_id, frame_count, pid);
+}
 
 void layer_visibility(void *data, struct ivi_wm * /*ivi_wm*/,
                       uint32_t layer_id, int32_t visibility) {
@@ -291,51 +267,26 @@ void layer_destination_rectangle(
    l->parent->layer_destination_rectangle(l, layer_id, x, y, width, height);
 }
 
-#if 0 // @@@@@
-  // TODO: unused
-void layer_configuration(void *data,
-                         struct ivi_wm * /*ivi_wm*/,
-                         int32_t width, int32_t height) {
-   auto l = static_cast<struct layer *>(data);
-   l->parent->layer_configuration(l, width, height);
+void layer_created(void *data, struct ivi_wm * /*ivi_wm*/,
+                      uint32_t id_layer) {
+   static_cast<struct controller *>(data)->layer_created(id_layer);
 }
-
-  // TODO: unused
-void layer_orientation(void *data,
-                       struct ivi_wm * /*ivi_wm*/,
-                       int32_t orientation) {
-   auto l = static_cast<struct layer *>(data);
-   l->parent->layer_orientation(l, orientation);
-}
-
-  // TODO: unused
-void layer_screen(void *data,
-                  struct ivi_wm * /*ivi_wm*/,
-                  struct wl_output *screen) {
-   auto l = static_cast<struct layer *>(data);
-   l->parent->layer_screen(l, screen);
-}
-#endif
 
 void layer_destroyed(void *data, struct ivi_wm * /*ivi_wm*/, uint32_t layer_id) {
    auto l = static_cast<struct layer *>(data);
    l->parent->layer_destroyed(l, layer_id);
 }
 
-void controller_layer(void *data, struct ivi_wm * /*ivi_wm*/,
-                      uint32_t id_layer) {
-   static_cast<struct controller *>(data)->controller_layer(id_layer);
-}
-
-void controller_surface(void *data, struct ivi_wm * /*ivi_wm*/,
-                        uint32_t id_surface) {
-   static_cast<struct controller *>(data)->controller_surface(id_surface);
-}
-
-void controller_error(void *data, struct ivi_wm * /*ivi_wm*/, uint32_t object_id, 
+void layer_error(void *data, struct ivi_wm * /*ivi_wm*/, uint32_t object_id,
                       uint32_t error_code, const char *error_text) {
-   static_cast<struct controller *>(data)->controller_error(
+   static_cast<struct controller *>(data)->layer_error(
       object_id, error_code, error_text);
+}
+
+void layer_surface_added(void *data, struct ivi_wm * /*ivi_wm*/,
+                   uint32_t layer_id, uint32_t surface_id) {
+   auto s = static_cast<struct surface *>(data);
+   s->parent->layer_surface_added(s, layer_id, surface_id);
 }
 
 constexpr struct ivi_wm_listener listener = {
@@ -343,36 +294,35 @@ constexpr struct ivi_wm_listener listener = {
    surface_opacity,               layer_opacity,
    surface_source_rectangle,      layer_source_rectangle,
    surface_destination_rectangle, layer_destination_rectangle,
-   controller_surface,            controller_layer,
+   surface_created,               layer_created,
    surface_destroyed,             layer_destroyed,
-   controller_error,              controller_error,
-   surface_configuration,
+   surface_error,                 layer_error,
+   surface_size,
    surface_stats,
-   surface_layer,
+   layer_surface_added,
 };
 
 void screen_id(void *data, struct ivi_wm_screen *ivi_wm_screen, uint32_t id) {
-   HMI_DEBUG("wm", "@@@@@ CALLED !!!");
    static_cast<struct screen *>(data)->screen_id((struct screen *)data, id);
 }
 
 void layer_added(void *data,
                     struct ivi_wm_screen *ivi_wm_screen,
                     uint32_t layer_id) {
-   HMI_DEBUG("wm", "@@@@@ CALLED !!! layer_id:%d", layer_id);
+   HMI_DEBUG("wm", "added layer_id:%d", layer_id);
 }
 
 void connector_name(void *data,
                     struct ivi_wm_screen *ivi_wm_screen,
                     const char *process_name) {
-   HMI_DEBUG("wm", "@@@@@ CALLED !!! process_name:%s", process_name);
+   HMI_DEBUG("wm", "process_name:%s", process_name);
 }
 
 void screen_error(void *data,
                   struct ivi_wm_screen *ivi_wm_screen,
                   uint32_t error,
                   const char *message) {
-   HMI_DEBUG("wm", "@@@@@ CALLED !!! error:%d message:%s", error, message);
+   HMI_DEBUG("wm", "screen error:%d message:%s", error, message);
 }
 
 constexpr struct ivi_wm_screen_listener screen_listener = {
@@ -387,36 +337,14 @@ constexpr struct ivi_wm_screen_listener screen_listener = {
  * surface
  */
 surface::surface(uint32_t i, struct controller *c)
-   : 
-#if 0 // @@@@@
-     wayland_proxy(ivi_controller_surface_create(c->proxy.get(), i),
-                   [c, i](ivi_controller_surface *s) {
-                      HMI_DEBUG("wm", "~surface surface %i @ %p", i, s);
-                      c->remove_proxy_to_id_mapping(s);
-                      ivi_controller_surface_destroy(s, 1);
-                   }),
-#endif
-     controller_child(c, i) {
+   : controller_child(c, i) {
    this->parent->add_proxy_to_sid_mapping(this->parent->proxy.get(), i);
-#if 0 // @@@@@
-   ivi_controller_surface_add_listener(this->proxy.get(), &surface_listener,
-                                       this);
-#endif
-   // TODO: nop???
-   HMI_DEBUG("wm", "@@@@@ CALLED !!!");
 }
 
 void surface::set_visibility(uint32_t visibility) {
-   HMI_DEBUG("wm", "@@@@@ CALLED !!! id:%d v:%d", this->id, visibility);
+   HMI_DEBUG("wm", "compositor::surface id:%d v:%d", this->id, visibility);
    ivi_wm_set_surface_visibility(this->parent->proxy.get(), this->id, visibility);
 }
-
-#if 0 // @@@@@
-// TODO: unused
-void surface::set_opacity(wl_fixed_t opacity) {
-   ivi_wm_set_surface_opacity(this->parent->proxy.get(), this->id, opacity);
-}
-#endif
 
 void surface::set_source_rectangle(int32_t x, int32_t y,
                                    int32_t width, int32_t height) {
@@ -430,73 +358,15 @@ void surface::set_destination_rectangle(int32_t x, int32_t y,
                                             x, y, width, height);
 }
 
-void surface::set_configuration(int32_t width, int32_t height) {
-  HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-  // TODO: There is no substitute function
-   ivi_controller_surface_set_configuration(this->proxy.get(), width, height);
-#endif
-}
-
-// TODO: unused
-void surface::set_orientation(int32_t orientation) {
-  HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-  // TODO: There is no substitute function
-   ivi_controller_surface_set_orientation(this->proxy.get(), orientation);
-#endif
-}
-
-// TODO: unused
-void surface::screenshot(const char *filename) {
-  HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-  // TODO: There is no substitute function
-   ivi_controller_surface_screenshot(this->proxy.get(), filename);
-#endif
-}
-
-// TODO: unused
-void surface::send_stats() {
-  HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-  // TODO: There is no substitute function
-   ivi_controller_surface_send_stats(this->proxy.get());
-#endif
-}
-
-// TODO: unused
-void surface::destroy(int32_t destroy_scene_object) {
-  HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-  // TODO: There is no substitute function
-   ivi_controller_surface_destroy(this->proxy.get(), destroy_scene_object);
-#endif
-}
 
 /**
- * layerr
+ * layer
  */
 layer::layer(uint32_t i, struct controller *c) : layer(i, 0, 0, c) {}
 
 layer::layer(uint32_t i, int32_t w, int32_t h, struct controller *c)
-   : 
-#if 0 // @@@@@
-     wayland_proxy(ivi_wm_create_layout_layer(c->proxy.get(), i, w, h),
-                   [c, i](ivi_wm *l) {
-                      HMI_DEBUG("wm", "~layer layer %i @ %p", i, l);
-                      c->remove_proxy_to_id_mapping(l);
-
-                      // TODO: Correct???
-                      ivi_wm_destroy_layout_layer(this->proxy.get(), i);
-                   }),
-#endif
-     controller_child(c, i) {
+   : controller_child(c, i) {
    this->parent->add_proxy_to_lid_mapping(this->parent->proxy.get(), i);
-#if 0 // @@@@@
-   ivi_controller_layer_add_listener(this->proxy.get(), &layer_listener, this);
-#endif
-   HMI_DEBUG("wm", "@@@@@ CALLED !!!");
    ivi_wm_create_layout_layer(c->proxy.get(), i, w, h);
 }
 
@@ -504,56 +374,10 @@ void layer::set_visibility(uint32_t visibility) {
    ivi_wm_set_layer_visibility(this->parent->proxy.get(), this->id, visibility);
 }
 
-#if 0 // @@@@@
-// TODO: unused
-void layer::set_opacity(wl_fixed_t opacity) {
-   ivi_wm_set_layer_opacity(this->parent->proxy.get(), this->id, opacity);
-}
-
-// TODO: unused
-void layer::set_source_rectangle(int32_t x, int32_t y,
-                                 int32_t width, int32_t height) {
-   ivi_wm_set_layer_source_rectangle(this->parent->proxy.get(), this->id,
-                                     x, y, width, height);
-}
-#endif
-
 void layer::set_destination_rectangle(int32_t x, int32_t y,
                                       int32_t width, int32_t height) {
    ivi_wm_set_layer_destination_rectangle(this->parent->proxy.get(), this->id,
                                           x, y, width, height);
-}
-
-void layer::set_configuration(int32_t width, int32_t height) {
-   HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-   // TODO: There is no substitute function
-   ivi_controller_layer_set_configuration(this->proxy.get(), width, height);
-#endif
-}
-
-void layer::set_orientation(int32_t orientation) {
-   HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-   // TODO: There is no substitute function
-   ivi_controller_layer_set_orientation(this->proxy.get(), orientation);
-#endif
-}
-
-void layer::screenshot(const char *filename) {
-   HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-   // TODO: There is no substitute function
-   ivi_controller_layer_screenshot(this->proxy.get(), filename);
-#endif
-}
-
-void layer::clear_surfaces() {
-   HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-   // TODO: There is no substitute function
-   ivi_controller_layer_clear_surfaces(this->proxy.get());
-#endif
 }
 
 void layer::add_surface(uint32_t surface_id) {
@@ -564,20 +388,36 @@ void layer::remove_surface(uint32_t surface_id) {
    ivi_wm_layer_remove_surface(this->parent->proxy.get(), this->id, surface_id);
 }
 
-#if 0 // @@@@@
-// TODO: unused
-void layer::set_render_order(std::vector<uint32_t> const &ro) {
-   struct wl_array wlro {
-      .size = ro.size() * sizeof(ro[0]), .alloc = ro.capacity() * sizeof(ro[0]),
-      .data = const_cast<void *>(static_cast<void const *>(ro.data()))
-   };
-   HMI_DEBUG("wm", "@@@@@ CALLED !!!");
-#if 0 // @@@@@
-   // TODO: There is no substitute function
-   ivi_controller_layer_set_render_order(this->proxy.get(), &wlro);
-#endif
+
+/**
+ * screen
+ */
+screen::screen(uint32_t i, struct controller *c, struct wl_output *o)
+   : wayland_proxy(ivi_wm_create_screen(c->proxy.get(), o)),
+     controller_child(c, i) {
+   HMI_DEBUG("wm", "compositor::screen @ %p id %u o %p", this->proxy.get(), i, o);
+
+   // Add listener for screen
+   ivi_wm_screen_add_listener(this->proxy.get(), &screen_listener, this);
 }
-#endif
+
+void screen::clear() { ivi_wm_screen_clear(this->proxy.get()); }
+
+void screen::screen_id(struct screen *screen, uint32_t id) {
+   HMI_DEBUG("wm", "compositor::screen @ %p screen %u (%x) @ %p", this->proxy.get(),
+            id, id, screen);
+   this->id = id;
+   this->parent->screens[id] = screen;
+}
+
+void screen::set_render_order(std::vector<uint32_t> const &ro) {
+  std::size_t i;
+   for (i = 0; i < ro.size(); i++) {
+      HMI_DEBUG("wm", "compositor::screen @ %p add layer %u", this->proxy.get(), ro[i]);
+      ivi_wm_screen_add_layer(this->proxy.get(), ro[i]);
+   }
+}
+
 
 /**
  * controller
@@ -596,52 +436,36 @@ void controller::layer_create(uint32_t id, int32_t w, int32_t h) {
 void controller::surface_create(uint32_t id) {
    this->surfaces[id] = std::make_unique<struct surface>(id, this);
 
-   // set source reactangle, even if we should not need to set it.
-   this->surfaces[id]->set_source_rectangle(0, 0, this->output_size.w, this->output_size.h);
-
-   // Set surface type
-   ivi_wm_set_surface_type(this->proxy.get(), id, IVI_WM_SURFACE_TYPE_DESKTOP);
-
-   // Flush display
-   this->display->flush();
-}
-
-void controller::screen_create(struct wl_output *output) {
-   // TODO: screen id is 0 temporarily
-   this->screen = std::make_unique<struct screen>(0, this, output);
-}
-
-void controller::controller_layer(uint32_t id) {
-   HMI_DEBUG("wm", "compositor::controller @ %p layer %u (%x)", this->proxy.get(), id, id);
-   if (this->layers.find(id) != this->layers.end()) {
-      HMI_DEBUG("wm", "WindowManager has created layer %u (%x) already", id, id);
-   } else {
-      auto &l = this->layers[id] = std::make_unique<struct layer>(id, this);
-      l->clear_surfaces();
-   }
-}
-
-void controller::controller_surface(uint32_t id) {
-   HMI_DEBUG("wm", "compositor::controller @ %p surface %u (%x)", this->proxy.get(), id,
-            id);
-   if (this->surfaces.find(id) == this->surfaces.end()) {
-      this->surfaces[id] = std::make_unique<struct surface>(id, this);
-      this->chooks->surface_created(id);
-
-      // set source reactangle, even if we should not need to set it.
-      this->surfaces[id]->set_source_rectangle(0, 0, this->output_size.w, this->output_size.h);
-
-      HMI_DEBUG("wm", "@@@@@ surface id:%d type:%d", id, IVI_WM_SURFACE_TYPE_DESKTOP);
-
-      // Set surface type
+   // TODO: If Clipping is necessary, this process should be modified.
+   {
+      // Set surface type:IVI_WM_SURFACE_TYPE_DESKTOP)
+      // for resizing wayland surface when switching from split to full surface.
       ivi_wm_set_surface_type(this->proxy.get(), id, IVI_WM_SURFACE_TYPE_DESKTOP);
+
+      // Set source reactangle even if we should not need to set it
+      // for enable setting for destination region.
+      this->surfaces[id]->set_source_rectangle(0, 0, this->output_size.w, this->output_size.h);
 
       // Flush display
       this->display->flush();
    }
 }
 
-void controller::controller_error(uint32_t object_id,
+void controller::screen_create(struct wl_output *output) {
+   // TODO: screen id is 0 (WM manages one screen for now)
+   this->screen = std::make_unique<struct screen>(0, this, output);
+}
+
+void controller::layer_created(uint32_t id) {
+   HMI_DEBUG("wm", "compositor::controller @ %p layer %u (%x)", this->proxy.get(), id, id);
+   if (this->layers.find(id) != this->layers.end()) {
+      HMI_DEBUG("wm", "WindowManager has created layer %u (%x) already", id, id);
+   } else {
+      this->layers[id] = std::make_unique<struct layer>(id, this);
+   }
+}
+
+void controller::layer_error(uint32_t object_id,
                                   uint32_t error_code, const char *error_text) {
    HMI_DEBUG("wm", "compositor::controller @ %p error o %d c %d text %s",
             this->proxy.get(), object_id, error_code, error_text);
@@ -677,26 +501,14 @@ void controller::surface_destination_rectangle(struct surface *s, int32_t x,
    this->chooks->surface_destination_rectangle(s->id, x, y, width, height);
 }
 
-void controller::surface_configuration(struct surface *s, int32_t width,
+void controller::surface_size(struct surface *s, int32_t width,
                                        int32_t height) {
    HMI_DEBUG("wm", "compositor::surface %s @ %d w %i h %i", __func__, s->id,
             width, height);
    this->sprops[s->id].size = size{uint32_t(width), uint32_t(height)};
 }
 
-void controller::surface_orientation(struct surface *s, int32_t orientation) {
-   HMI_DEBUG("wm", "compositor::surface %s @ %d o %i", __func__, s->id,
-            orientation);
-   this->sprops[s->id].orientation = orientation;
-}
-
-void controller::surface_pixelformat(struct surface * s,
-                                     int32_t pixelformat) {
-   HMI_DEBUG("wm", "compositor::surface %s @ %d f %i", __func__, s->id,
-            pixelformat);
-}
-
-void controller::surface_layer(struct surface * s,
+void controller::layer_surface_added(struct surface * s,
                                uint32_t layer_id, uint32_t surface_id) {
    HMI_DEBUG("wm", "compositor::surface %s @ %d l %u",
              __func__, layer_id, surface_id);
@@ -708,6 +520,29 @@ void controller::surface_stats(struct surface *s, uint32_t surface_id,
              __func__, surface_id, frame_count, pid);
 }
 
+void controller::surface_created(uint32_t id) {
+   HMI_DEBUG("wm", "compositor::controller @ %p surface %u (%x)", this->proxy.get(), id,
+            id);
+   if (this->surfaces.find(id) == this->surfaces.end()) {
+      this->surfaces[id] = std::make_unique<struct surface>(id, this);
+      this->chooks->surface_created(id);
+
+      // TODO: If Clipping is necessary, this process should be modified.
+      {
+         // Set surface type:IVI_WM_SURFACE_TYPE_DESKTOP)
+         // for resizing wayland surface when switching from split to full surface.
+         ivi_wm_set_surface_type(this->proxy.get(), id, IVI_WM_SURFACE_TYPE_DESKTOP);
+
+         // Set source reactangle even if we should not need to set it
+         // for enable setting for destination region.
+         this->surfaces[id]->set_source_rectangle(0, 0, this->output_size.w, this->output_size.h);
+
+         // Flush display
+         this->display->flush();
+      }
+   }
+}
+
 void controller::surface_destroyed(struct surface *s, uint32_t surface_id) {
    HMI_DEBUG("wm", "compositor::surface %s @ %d", __func__, surface_id);
    this->chooks->surface_removed(surface_id);
@@ -715,18 +550,11 @@ void controller::surface_destroyed(struct surface *s, uint32_t surface_id) {
    this->surfaces.erase(surface_id);
 }
 
-#if 0 // @@@@@
-// TODO: unused
-void controller::surface_content(struct surface *s, int32_t content_state) {
-   HMI_DEBUG("wm", "compositor::surface %s @ %d s %i", __func__, s->id,
-            content_state);
-   if (content_state == IVI_CONTROLLER_SURFACE_CONTENT_STATE_CONTENT_REMOVED) {
-      this->chooks->surface_removed(s->id);
-      this->sprops.erase(s->id);
-      this->surfaces.erase(s->id);
-   }
+void controller::surface_error(uint32_t object_id,
+                                  uint32_t error_code, const char *error_text) {
+   HMI_DEBUG("wm", "compositor::controller @ %p error o %d c %d text %s",
+            this->proxy.get(), object_id, error_code, error_text);
 }
-#endif
 
 void controller::layer_visibility(struct layer *l, uint32_t layer_id, int32_t visibility) {
    HMI_DEBUG("wm", "compositor::layer %s @ %d v %i", __func__, layer_id, visibility);
@@ -809,50 +637,6 @@ void controller::add_proxy_to_id_mapping(struct wl_output *p, uint32_t id) {
 void controller::remove_proxy_to_id_mapping(struct wl_output *p) {
    HMI_DEBUG("wm", "Remove screen proxy mapping for %p", p);
    this->screen_proxy_to_id.erase(uintptr_t(p));
-}
-
-/**
- * screen
- */
-screen::screen(uint32_t i, struct controller *c, struct wl_output *o)
-   : wayland_proxy(ivi_wm_create_screen(c->proxy.get(), o)),
-     controller_child(c, i) {
-   HMI_DEBUG("wm", "compositor::screen @ %p id %u o %p", this->proxy.get(), i, o);
-
-   // Add listener for screen
-   ivi_wm_screen_add_listener(this->proxy.get(), &screen_listener, this);
-}
-
-void screen::clear() { ivi_wm_screen_clear(this->proxy.get()); }
-
-void screen::screen_id(struct screen *screen, uint32_t id) {
-   HMI_DEBUG("wm", "compositor::screen @ %p screen %u (%x) @ %p", this->proxy.get(),
-            id, id, screen);
-   this->id = id;
-   this->parent->screens[id] = screen;
-}
-
-#if 0 // @@@@@
-// TODO: unused
-void screen::add_layer(layer *l) {
-   ivi_wm_screen_add_layer(this->proxy.get(), l->id);
-}
-#endif
-
-void screen::set_render_order(std::vector<uint32_t> const &ro) {
-#if 0 // @@@@@
-   struct wl_array wlro {
-      .size = ro.size() * sizeof(ro[0]), .alloc = ro.capacity() * sizeof(ro[0]),
-      .data = const_cast<void *>(static_cast<void const *>(ro.data()))
-   };
-
-   ivi_controller_screen_set_render_order(this->proxy.get(), &wlro);
-#else
-   int i;
-   for (i = 0; i < ro.size(); i++) {
-      ivi_wm_screen_add_layer(this->proxy.get(), ro[i]);
-   }
-#endif
 }
 
 }  // namespace compositor

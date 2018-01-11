@@ -157,33 +157,23 @@ struct surface_properties {
 /**
  * @struct surface
  */
-struct surface : /*public wayland_proxy<struct ivi_controller_surface>,*/
-                 controller_child {
+struct surface : controller_child {
    surface(surface const &) = delete;
    surface &operator=(surface const &) = delete;
    surface(uint32_t i, struct controller *c);
 
    // Requests
    void set_visibility(uint32_t visibility);
-#if 0 // @@@@@
-   void set_opacity(wl_fixed_t opacity);
-#endif
    void set_source_rectangle(int32_t x, int32_t y,
                              int32_t width, int32_t height);
    void set_destination_rectangle(int32_t x, int32_t y,
                                   int32_t width, int32_t height);
-   void set_configuration(int32_t width, int32_t height);
-   void set_orientation(int32_t orientation);
-   void screenshot(const char *filename);
-   void send_stats();
-   void destroy(int32_t destroy_scene_object);
 };
 
 /**
  * @struct layer
  */
-struct layer : /*public wayland_proxy<struct ivi_controller_layer>,*/
-               controller_child {
+struct layer : controller_child {
    layer(layer const &) = delete;
    layer &operator=(layer const &) = delete;
    layer(uint32_t i, struct controller *c);
@@ -191,22 +181,10 @@ struct layer : /*public wayland_proxy<struct ivi_controller_layer>,*/
 
    // Requests
    void set_visibility(uint32_t visibility);
-#if 0 // @@@@@
-   void set_opacity(wl_fixed_t opacity);
-   void set_source_rectangle(int32_t x, int32_t y,
-                             int32_t width, int32_t height);
-#endif
    void set_destination_rectangle(int32_t x, int32_t y,
                                   int32_t width, int32_t height);
-   void set_configuration(int32_t width, int32_t height);
-   void set_orientation(int32_t orientation);
-   void screenshot(const char *filename);
-   void clear_surfaces();
    void add_surface(uint32_t surface_id);
    void remove_surface(uint32_t surface_id);
-#if 0 // @@@@@
-   void set_render_order(std::vector<uint32_t> const &ro);
-#endif
 };
 
 /**
@@ -220,9 +198,6 @@ struct screen : public wayland_proxy<struct ivi_wm_screen>,
 
    void clear();
    void screen_id(struct screen *screen, uint32_t id);
-#if 0 // @@@@@
-   void add_layer(layer *l);
-#endif
    void set_render_order(std::vector<uint32_t> const &ro);
 };
 
@@ -237,15 +212,7 @@ struct controller : public wayland_proxy<struct ivi_wm> {
       surface_map_type;
    typedef std::unordered_map<uint32_t, std::unique_ptr<struct layer>>
       layer_map_type;
-
-#if 0 // @@@@@
-   typedef std::unordered_map<uint32_t, std::unique_ptr<struct screen>>
-      screen_map_type;
-#else
-   typedef std::unordered_map<uint32_t, struct screen *>
-      screen_map_type;
-#endif
-
+   typedef std::unordered_map<uint32_t, struct screen *> screen_map_type;
    typedef std::unordered_map<uint32_t, struct surface_properties> props_map;
 
    // HACK:
@@ -302,40 +269,35 @@ struct controller : public wayland_proxy<struct ivi_wm> {
    void screen_create(struct wl_output *output);
 
    // Events
-   // controller
-   void controller_screen(uint32_t id, struct ivi_wm_screen *screen);
-   void controller_layer(uint32_t id);
-   void controller_surface(uint32_t id);
-   void controller_error(uint32_t object_id,
-                         uint32_t error_code, char const *error_text);
-
-   // surface
    void surface_visibility(struct surface *s, int32_t visibility);
    void surface_opacity(struct surface *s, float opacity);
    void surface_source_rectangle(struct surface *s, int32_t x, int32_t y,
                                  int32_t width, int32_t height);
    void surface_destination_rectangle(struct surface *s, int32_t x, int32_t y,
                                       int32_t width, int32_t height);
-   void surface_configuration(struct surface *s, int32_t width, int32_t height);
-   void surface_orientation(struct surface *s, int32_t orientation);
-   void surface_pixelformat(struct surface *s, int32_t pixelformat);
-   void surface_layer(struct surface *s, uint32_t layer_id, uint32_t surface_id);
+   void surface_created(uint32_t id);
+   void surface_destroyed(struct surface *s, uint32_t surface_id);
+   void surface_error(uint32_t object_id,
+                      uint32_t error_code, char const *error_text);
+   void surface_size(struct surface *s, int32_t width, int32_t height);
    void surface_stats(struct surface *s, uint32_t surface_id,
                       uint32_t frame_count, uint32_t pid);
-   void surface_destroyed(struct surface *s, uint32_t surface_id);
-   void surface_content(struct surface *s, int32_t content_state);
 
-   // layer
    void layer_visibility(struct layer *l, uint32_t layer_id,int32_t visibility);
    void layer_opacity(struct layer *l, uint32_t layer_id,float opacity);
    void layer_source_rectangle(struct layer *l, uint32_t layer_id,int32_t x, int32_t y,
                                int32_t width, int32_t height);
    void layer_destination_rectangle(struct layer *l, uint32_t layer_id,int32_t x, int32_t y,
                                     int32_t width, int32_t height);
+   void layer_created(uint32_t id);
+   void layer_destroyed(struct layer *l, uint32_t layer_id);
+   void layer_error(uint32_t object_id,
+                    uint32_t error_code, char const *error_text);
    void layer_configuration(struct layer *l, int32_t width, int32_t height);
    void layer_orientation(struct layer *l, int32_t orientation);
    void layer_screen(struct layer *l, struct wl_output *screen);
-   void layer_destroyed(struct layer *l, uint32_t layer_id);
+
+   void layer_surface_added(struct surface *s, uint32_t layer_id, uint32_t surface_id);
 };
 }  // namespace compositor
 
