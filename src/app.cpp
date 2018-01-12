@@ -38,8 +38,6 @@
 
 namespace wm {
 
-namespace {
-
 using nlohmann::json;
 
 result<json> file_to_json(char const *filename) {
@@ -67,9 +65,6 @@ struct result<layer_map> load_layer_map(char const *filename) {
 
    return to_layer_map(jids);
 }
-
-}  // namespace
-
 
 /**
  * App Impl
@@ -134,7 +129,7 @@ int App::init() {
                this->outputs.back()->proxy.get())));
 
          // Create screen
-         this->controller->screen_create(this->outputs.back()->proxy.get());
+         this->controller->create_screen(this->outputs.back()->proxy.get());
 
          // Set display to controller
          this->controller->display = this->display;
@@ -148,22 +143,6 @@ int App::init() {
    this->display->roundtrip();
 
    return init_layers();
-}
-
-int App::dispatch_events() {
-   if (this->dispatch_pending_events() == 0) {
-      return 0;
-   }
-
-   int ret = this->display->dispatch();
-   if (ret == -1) {
-      HMI_ERROR("wm", "wl_display_dipatch() returned error %d",
-               this->display->get_error());
-      return -1;
-   }
-   this->display->flush();
-
-   return 0;
 }
 
 int App::dispatch_pending_events() {

@@ -61,8 +61,8 @@ struct registry : public wayland_proxy<struct wl_registry> {
    void add_global_handler(char const *iface, binder bind);
 
    // Events
-   void global(uint32_t name, char const *iface, uint32_t v);
-   void global_remove(uint32_t name);
+   void global_created(uint32_t name, char const *iface, uint32_t v);
+   void global_removable(uint32_t name);
 };
 
 /**
@@ -93,7 +93,7 @@ struct display {
 /**
  * @struct output
  */
-struct output : wayland_proxy<struct wl_output> {
+struct output : public wayland_proxy<struct wl_output> {
    int width{};
    int height{};
    int refresh{};
@@ -157,7 +157,7 @@ struct surface_properties {
 /**
  * @struct surface
  */
-struct surface : controller_child {
+struct surface : public controller_child {
    surface(surface const &) = delete;
    surface &operator=(surface const &) = delete;
    surface(uint32_t i, struct controller *c);
@@ -173,7 +173,7 @@ struct surface : controller_child {
 /**
  * @struct layer
  */
-struct layer : controller_child {
+struct layer : public controller_child {
    layer(layer const &) = delete;
    layer &operator=(layer const &) = delete;
    layer(uint32_t i, struct controller *c);
@@ -191,13 +191,13 @@ struct layer : controller_child {
  * @struct screen
  */
 struct screen : public wayland_proxy<struct ivi_wm_screen>,
-                controller_child {
+                public controller_child {
    screen(screen const &) = delete;
    screen &operator=(screen const &) = delete;
    screen(uint32_t i, struct controller *c, struct wl_output *o);
 
    void clear();
-   void screen_id(struct screen *screen, uint32_t id);
+   void screen_created(struct screen *screen, uint32_t id);
    void set_render_order(std::vector<uint32_t> const &ro);
 };
 
@@ -266,38 +266,38 @@ struct controller : public wayland_proxy<struct ivi_wm> {
    }
    void layer_create(uint32_t id, int32_t w, int32_t h);
    void surface_create(uint32_t id);
-   void screen_create(struct wl_output *output);
+   void create_screen(struct wl_output *output);
 
    // Events
-   void surface_visibility(struct surface *s, int32_t visibility);
-   void surface_opacity(struct surface *s, float opacity);
-   void surface_source_rectangle(struct surface *s, int32_t x, int32_t y,
+   void surface_visibility_changed(struct surface *s, int32_t visibility);
+   void surface_opacity_changed(struct surface *s, float opacity);
+   void surface_source_rectangle_changed(struct surface *s, int32_t x, int32_t y,
                                  int32_t width, int32_t height);
-   void surface_destination_rectangle(struct surface *s, int32_t x, int32_t y,
+   void surface_destination_rectangle_changed(struct surface *s, int32_t x, int32_t y,
                                       int32_t width, int32_t height);
    void surface_created(uint32_t id);
    void surface_destroyed(struct surface *s, uint32_t surface_id);
-   void surface_error(uint32_t object_id,
+   void surface_error_detected(uint32_t object_id,
                       uint32_t error_code, char const *error_text);
-   void surface_size(struct surface *s, int32_t width, int32_t height);
-   void surface_stats(struct surface *s, uint32_t surface_id,
+   void surface_size_changed(struct surface *s, int32_t width, int32_t height);
+   void surface_stats_received(struct surface *s, uint32_t surface_id,
                       uint32_t frame_count, uint32_t pid);
+   void surface_added_to_layer(struct surface *s, uint32_t layer_id, uint32_t surface_id);
 
-   void layer_visibility(struct layer *l, uint32_t layer_id,int32_t visibility);
-   void layer_opacity(struct layer *l, uint32_t layer_id,float opacity);
-   void layer_source_rectangle(struct layer *l, uint32_t layer_id,int32_t x, int32_t y,
+   void layer_visibility_changed(struct layer *l, uint32_t layer_id,int32_t visibility);
+   void layer_opacity_changed(struct layer *l, uint32_t layer_id,float opacity);
+   void layer_source_rectangle_changed(struct layer *l, uint32_t layer_id,int32_t x, int32_t y,
                                int32_t width, int32_t height);
-   void layer_destination_rectangle(struct layer *l, uint32_t layer_id,int32_t x, int32_t y,
+   void layer_destination_rectangle_changed(struct layer *l, uint32_t layer_id,int32_t x, int32_t y,
                                     int32_t width, int32_t height);
    void layer_created(uint32_t id);
    void layer_destroyed(struct layer *l, uint32_t layer_id);
-   void layer_error(uint32_t object_id,
+   void layer_error_detected(uint32_t object_id,
                     uint32_t error_code, char const *error_text);
    void layer_configuration(struct layer *l, int32_t width, int32_t height);
    void layer_orientation(struct layer *l, int32_t orientation);
    void layer_screen(struct layer *l, struct wl_output *screen);
 
-   void layer_surface_added(struct surface *s, uint32_t layer_id, uint32_t surface_id);
 };
 }  // namespace compositor
 
