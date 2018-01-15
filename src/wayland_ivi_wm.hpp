@@ -62,7 +62,7 @@ struct registry : public wayland_proxy<struct wl_registry> {
 
    // Events
    void global_created(uint32_t name, char const *iface, uint32_t v);
-   void global_removable(uint32_t name);
+   void global_removed(uint32_t name);
 };
 
 /**

@@ -75,13 +75,13 @@ void registry_global_created(void *data, struct wl_registry * /*r*/, uint32_t na
    static_cast<struct registry *>(data)->global_created(name, iface, v);
 }
 
-void registry_global_removable(void *data, struct wl_registry * /*r*/,
+void registry_global_removed(void *data, struct wl_registry * /*r*/,
                             uint32_t name) {
-   static_cast<struct registry *>(data)->global_removable(name);
+   static_cast<struct registry *>(data)->global_removed(name);
 }
 
 constexpr struct wl_registry_listener registry_listener = {
-   registry_global_created, registry_global_removable};
+   registry_global_created, registry_global_removed};
 
 registry::registry(struct wl_display *d)
    : wayland_proxy(d == nullptr ? nullptr : wl_display_get_registry(d)) {
@@ -103,7 +103,7 @@ void registry::global_created(uint32_t name, char const *iface, uint32_t v) {
             iface, v);
 }
 
-void registry::global_removable(uint32_t /*name*/) {}
+void registry::global_removed(uint32_t /*name*/) {}
 
 /**
  * output
