@@ -19,7 +19,7 @@
 #include "layers.hpp"
 #include "layout.hpp"
 #include "util.hpp"
-#include "wayland.hpp"
+#include "wayland_ivi_wm.hpp"
 
 #include <cstdio>
 #include <memory>
