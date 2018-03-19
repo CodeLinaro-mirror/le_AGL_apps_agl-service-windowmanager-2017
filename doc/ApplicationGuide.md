@@ -48,7 +48,7 @@ multiple layers and with different layer layouts.
 Intended audience
 -----------------
 
-This documentation is intended for developers and system integrators who
+This document is intended for developers and system integrators who
 need to know, how the window manager works and how it is to be used.
 
 <div id="Scope\ of\ this\ Document"></div>
@@ -62,10 +62,10 @@ implementation details, concepts of operation, configuration and usage.
 
 It does not include
 
--   documentation of the underlying architecture, see
+-   document of the underlying architecture, see
     [HMI-Framework](https://wiki.automotivelinux.org/hmiframework).
 
--   documentation of the AGL application framework and its technologies,
+-   document of the AGL application framework and its technologies,
     see [AGL Application
     Framework](https://wiki.automotivelinux.org/agl-distro/app-framework).
 
@@ -148,6 +148,9 @@ Note, that the window manager will use default configuration unless this configu
 
 A sample configuration is provided with the window manager
 implementation, this sample is installed to ${AFM_APP_INSTALL_DIR}/etc/layers.json.
+
+Note:
+Currently, window manager doesn't block the application displaying because "Fallback" is set by default. If the "Fallback" is not set in layers.json, window manager blocks the application displaying. In such a situation, you have to add your role(application name) at "role" in layers.json.
 
 <div id="Configuration\ Items"></div>
 
@@ -389,15 +392,15 @@ The implementation is loosely split across the following source files:
     dispatcher and some globals to be used (as context for the afb calls
     we receive).
 
--   `app.cpp` / `app.hpp`: This is the main application
+-   `app.cpp` / `app.hpp`: This is the main window manager
     logic implementation.
 
 -   `config.cpp` / `config.hpp`: Very simple configuration
     item interface.
 
 -   `controller_hooks.hpp`: hook functions called by the wayland
-    controller to call into the App instance. Only a very limited number
-    of events are passed to the Application, which allowed the usage of
+    controller to call into the window manager instance. Only a very limited number
+    of events are passed to the window manager, which allowed the usage of
     such a simple interface.
 
 -   `json_helper.cpp` / `json_helper.hpp`: Smaller json related
@@ -405,7 +408,7 @@ The implementation is loosely split across the following source files:
 
 -   `layers.cpp` / `layers.hpp`: Actually hold all the data from
     layers.json configuration, do some transformations and service the
-    App implementation.
+    window manager implementation.
 
 -   `layout.cpp` / `layout.hpp`: Very simple layout state for the
     implementation of split layouts and tracking of the
@@ -432,7 +435,7 @@ The implementation is loosely split across the following source files:
 Sequence
 ===============
 
-To understand the sequence between application and window manager, refer to the [spec documentation](https://wiki.automotivelinux.org/windowmanager).
+To understand the sequence between application and window manager, refer to the [spec document](https://wiki.automotivelinux.org/windowmanager).
 
 
 <div id="Binding\ API"></div>
