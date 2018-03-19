@@ -328,7 +328,7 @@ Build dependencies are as follows:
 
 -   wayland-ivi-extension &gt;= 2.0.2 (until eel, wayland-ivi-extension &gt;= 1.13)
 
--   cmake &gt;= 3.6.1
+-   cmake &gt;= 2.8
 
 <div id="Supported environment"></div>
 
