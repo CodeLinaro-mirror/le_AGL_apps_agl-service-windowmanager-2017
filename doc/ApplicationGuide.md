@@ -1,8 +1,8 @@
 **Window Manager Application Guide**
 ====
-<div align="right">Revision: 0.21Final</div>
+<div align="right">Revision: 0.5</div>
 <div align="right">TOYOTA MOTOR CORPORATION</div>
-<div align="right">27th/Feb/2018</div>
+<div align="right">20th/Mar/2018</div>
 
 * * *
 <div id="Table\ of\ content"></div>
@@ -40,7 +40,7 @@ Table of content
 Introduction
 ============
 
-This WindowManager implements simple layout switching of applications on
+This window manager implements simple layout switching of applications on
 multiple layers and with different layer layouts.
 
 <div id="Intended\ audience"></div>
@@ -144,7 +144,7 @@ Configuration
 
 The window manager is configured with the *layers.json* configuration
 file, by default it is searched in `${AFM_APP_INSTALL_DIR}/etc/layers.json`.
-Note, that the WM will use default configuration unless this configuration is found.
+Note, that the window manager will use default configuration unless this configuration is found.
 
 A sample configuration is provided with the window manager
 implementation, this sample is installed to ${AFM_APP_INSTALL_DIR}/etc/layers.json.
@@ -237,7 +237,7 @@ layer, this is mostly useful for the main\_surface or HomeScreen layer.
 coordinates `x` and `y` as well as its dimensions `width` and `height`.
 
 The dimensions can be specified relative to the screen dimensions. For
-this negative values for width and height mus be used.
+this negative values for width and height must be used.
 
 For example, a full-screen surface can have the following `rect`
 definition:
@@ -470,7 +470,7 @@ This is the public interface of the class `LibWindowmanager`.
 
         int init(int port, char const *token);
 
-        // WM API
+        // Window manager API
         int requestSurface(json_object *object);
         int requestSurfaceXDG(json_object *object);
         int activateSurface(json_object *object);
@@ -512,7 +512,7 @@ logged to help debugging the issue.
 ### requestSurfaceXDG(json_object *object)
 
 **args: `{ 'kKeyDrawingName': 'application name', 'kKeyIviId': 'ivi id' }`**
-This method is mainly intended for *xdglauncher* that controls xdg application such like chromium.
+This method is mainly intended for *xdglauncher* that controls xdg application such as chromium.
 It will return `surface id` xdglauncher uses, and
 `-errno` on failure. Additionally, on the standard error, messages are
 logged to help debugging the issue.
@@ -635,7 +635,7 @@ Usage
 ### Initialization of LibWindowmanager
 
 Before usage of the LibWindowmanager, the method `init()` must be
-called once, it will return `-errno` in case of en error and log
+called once, it will return `-errno` in case of an error and log
 diagnostic messages to stderr.
 
 ### Request a surface
