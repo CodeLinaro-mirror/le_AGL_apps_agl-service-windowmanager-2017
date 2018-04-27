@@ -1,0 +1,68 @@
+{
+    "apps": [
+        {
+            "name": "HomeScreen",
+            "role": "homescreen"
+        },
+        {
+            "name": "Music",
+            "role": "music"
+        },
+        {
+            "name": "MediaPlayer",
+            "role": "music"
+        },
+        {
+            "name": "Video",
+            "role": "video"
+        },
+        {
+            "name": "VideoPlayer",
+            "role": "video"
+        },
+        {
+            "name": "WebBrowser",
+            "role": "browser"
+        },
+        {
+            "name": "Radio",
+            "role": "radio"
+        },
+        {
+            "name": "Phone",
+            "role": "phone"
+        },
+        {
+            "name": "Navigation",
+            "role": "map"
+        },
+        {
+            "name": "HVAC",
+            "role": "hvac"
+        },
+        {
+            "name": "Settings",
+            "role": "settings"
+        },
+        {
+            "name": "Dashboard",
+            "role": "dashboard"
+        },
+        {
+            "name": "POI",
+            "role": "poi"
+        },
+        {
+            "name": "Mixer",
+            "role": "mixer"
+        },
+        {
+            "name": "Splitable1",
+            "role": "splitable1"
+        },
+        {
+            "name": "Splitable2",
+            "role": "splitable2"
+        }
+    ]
+}

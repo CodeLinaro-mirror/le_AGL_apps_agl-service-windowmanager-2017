@@ -1,0 +1,44 @@
+{
+    "roles":[
+    {
+        "category": "homescreen",
+        "role": "homescreen",
+        "area": "full",
+    },
+    {
+        "category": "map",
+        "role": "map",
+        "area": "full | normal | split.main",
+    },
+    {
+        "category": "general",
+        "role": "poi | music | video | browser | sdl | settings | mixer | radio | hvac | dashboard | debug",
+        "area": "normal",
+    },
+    {
+        "category": "phone",
+        "role": "phone",
+        "area": "normal",
+    },
+    {
+        "category": "splitable",
+        "role": "splitable1 | splitable2",
+        "area": "normal | split.main | split.sub",
+    },
+    {
+        "category": "popup",
+        "role": "popup",
+        "area": "on_screen",
+    },
+    {
+        "category": "system_alert",
+        "role": "system_alert",
+        "area": "on_screen",
+    },
+    {
+        "category": "tbt",
+        "role": "tbt",
+        "area": "hud",
+    }
+    ]
+}

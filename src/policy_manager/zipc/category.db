@@ -1,0 +1,32 @@
+{
+    "categories":[
+    {
+        "name": "homescreen",
+        "role": "homescreen"
+    },
+    {
+        "name": "map",
+        "role": "map"
+    },
+    {
+        "name": "general",
+        "role": "poi | music | radio | video | browser | sdl | phone | settings | mixer | hvac | dashboard | fallback"
+    },
+    {
+        "name": "pop_up",
+        "role": "incoming_call"
+    },
+    {
+        "name": "system_alert",
+        "role": "system_alert"
+    },
+    {
+        "name": "tbt",
+        "role": "tbt"
+    },
+    {
+        "name": "splitable",
+        "role": "test_splitable1 | test_splitable2"
+    }
+    ]
+}
