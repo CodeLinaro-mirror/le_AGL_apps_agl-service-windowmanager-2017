@@ -2,13 +2,18 @@
     "roles":[
     {
         "category": "homescreen",
-        "role": "homescreen",
-        "area": "full",
+        "role": "homescreen | "software_keyboard",
+        "area": "full | software_keyboard",
+    },
+    {
+        "category": "restriction",
+        "role": "restriction.video_hide_on_driving",
+        "area": "normal | restriction.split.main | restriction.split.sub",
     },
     {
         "category": "map",
         "role": "map",
-        "area": "full | normal | split.main",
+        "area": "normal | split.main",
     },
     {
         "category": "general",

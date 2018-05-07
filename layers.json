@@ -29,6 +29,20 @@
          "comment": "Range of IDs that will always be placed on layer 1001, negative rect values are interpreted as output_size.dimension - $value"
       },
       {
+        "role": "SoftwareKeyboard",
+        "name": "UpperHomeScreen",
+        "layer_id": 1002,
+        "area": { "type": "rect", "rect": { "x": 0, "y": 760, "width": -1, "height": 400 } },
+        "comment": "UpperHomeScreen is the part of HomeScreen"
+      },
+      {
+        "role": "Restriction",
+        "name": "Restriction",
+        "layer_id": 1003,
+        "area": { "type": "rect", "rect": { "x": 0, "y": 760, "width": -1, "height": 400 } },
+        "comment": "UpperHomeScreen is the part of HomeScreen"
+      },
+      {
          "role": "^OnScreen.*",
          "name": "popups",
          "layer_id": 9999,

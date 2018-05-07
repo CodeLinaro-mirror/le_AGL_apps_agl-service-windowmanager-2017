@@ -1,17 +1,7 @@
 {
     "layouts": [
         {
-            "name": "pu",
-            "layer": "on_screen",
-            "areas": [
-                {
-                    "name": "pop_up",
-                    "role": "incomming_call"
-                }
-            ]
-        },
-        {
-            "name": "sa",
+            "name": "system_alert",
             "layer": "on_screen",
             "areas": [
                 {
@@ -21,79 +11,49 @@
             ]
         },
         {
-            "name": "m1",
-            "layer": "apps",
+            "name": "restriction",
+            "layer": "restriction",
             "areas": [
                 {
-                    "name": "normal",
-                    "role": "map"
+                    "name": "restriction",
+                    "role": "restriction.video_hide_on_driving"
                 }
             ]
         },
         {
-            "name": "m2",
+            "name": "upper_homescreen",
+            "layer": "upper_homescreen",
+            "areas": [
+                {
+                    "name": "software_keyboard",
+                    "role": "software_keyboard"
+                }
+            ]
+        },
+        {
+            "name": "applications",
             "layer": "apps",
             "areas": [
                 {
-                    "name": "split.main",
+                    "name": "normal",
                     "role": "map"
                 },
                 {
-                    "name": "split.sub",
-                    "category": "splitable"
-                }
-            ]
-        },
-        {
-            "name": "mf",
-            "layer": "apps",
-            "areas": [
+                    "name": "normal",
+                    "role": "map"
+                },
                 {
-                    "name": "full",
+                    "name": "normal",
                     "role": "map"
                 }
             ]
         },
         {
-            "name": "s1",
-            "layer": "apps",
+            "name": "lower_homescreen",
+            "layer": "lower_homescreen",
             "areas": [
                 {
-                    "name": "normal",
-                    "category": "splitable"
-                }
-            ]
-        },
-        {
-            "name": "s2",
-            "layer": "apps",
-            "areas": [
-                {
-                    "name": "split.main",
-                    "category": "splitable"
-                },
-                {
-                    "name": "split.sub",
-                    "category": "splitable"
-                }
-            ]
-        },
-        {
-            "name": "g",
-            "layer": "apps",
-            "areas": [
-                {
-                    "name": "normal",
-                    "category": "general"
-                }
-            ]
-        },
-        {
-            "name": "hs",
-            "layer": "homescreen",
-            "areas": [
-                {
-                    "name": "full",
+                    "name": "fullscreen",
                     "role": "homescreen"
                 }
             ]
@@ -110,10 +70,37 @@
             }
         },
         {
-            "name": "split.main",
+            "name": "restriction.full",
             "rect": {
                 "x": 0,
                 "y": 218,
+                "w": 1080,
+                "h": 1488
+            }
+        },
+        {
+            "name": "restriction.split.main",
+            "rect": {
+                "x": 0,
+                "y": 218,
+                "w": 1080,
+                "h": 744
+            }
+        },
+        {
+            "name": "restriction.split.sub",
+            "rect": {
+                "x": 0,
+                "y": 218,
+                "w": 1080,
+                "h": 1488
+            }
+        },
+        {
+            "name": "split.main",
+            "rect": {
+                "x": 0,
+                "y": 962,
                 "w": 1080,
                 "h": 744
             }
@@ -128,7 +115,7 @@
             }
         },
         {
-            "name": "full",
+            "name": "fullscreen",
             "rect": {
                 "x": 0,
                 "y": 0,
@@ -143,6 +130,15 @@
                 "y": 640,
                 "w": 1080,
                 "h": 640
+            }
+        },
+        {
+            "name": "software_keyboard",
+            "rect": {
+                "x": 0,
+                "y": 1162,
+                "w": 1080,
+                "h": 544
             }
         },
         {
