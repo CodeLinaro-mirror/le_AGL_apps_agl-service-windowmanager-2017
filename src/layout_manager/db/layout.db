@@ -115,7 +115,7 @@
             "areas": [
                 {
                     "name": "restriction.normal",
-                    "role": "restriction.video_hide_on_driving"
+                    "role": "restriction"
                 }
             ]
         },
@@ -125,7 +125,7 @@
             "areas": [
                 {
                     "name": "restriction.split.main",
-                    "role": "restriction.video_hide_on_driving"
+                    "role": "restriction"
                 }
             ]
         },
@@ -135,13 +135,13 @@
             "areas": [
                 {
                     "name": "restriction.split.sub",
-                    "role": "restriction.video_hide_on_driving"
+                    "role": "restriction"
                 }
             ]
         },
         {
-            "name": "upper_homescreen",
-            "layer": "upper_homescreen",
+            "name": "software_keyboard",
+            "layer": "near_homescreen",
             "areas": [
                 {
                     "name": "software_keyboard",
@@ -184,8 +184,8 @@
             ]
         },
         {
-            "name": "lower_homescreen",
-            "layer": "lower_homescreen",
+            "name": "far_homescreen",
+            "layer": "far_homescreen",
             "areas": [
                 {
                     "name": "fullscreen",

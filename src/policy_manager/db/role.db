@@ -7,7 +7,7 @@
     },
     {
         "category": "restriction",
-        "role": "restriction.video_hide_on_driving",
+        "role": "restriction",
         "area": "normal | restriction.split.main | restriction.split.sub",
     },
     {
