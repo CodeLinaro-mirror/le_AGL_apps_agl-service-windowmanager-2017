@@ -94,7 +94,7 @@
             "layer": "homescreen",
             "areas": [
                 {
-                    "name": "",
+                    "name": "fullscreen",
                     "role": "homescreen"
                 }
             ]
@@ -197,12 +197,48 @@
     "areas": [
         "description": "The area is in the layer. The layout attaches areas to the layer"
         {
+            "name": "fullscreen",
+            "rect": {
+                "x": 0,
+                "y": 0,
+                "w": 1080,
+                "h": 1920
+            }
+        },
+        {
             "name": "normal",
             "rect": {
                 "x": 0,
                 "y": 218,
                 "w": 1080,
                 "h": 1488
+            }
+        },
+        {
+            "name": "split.main",
+            "rect": {
+                "x": 0,
+                "y": 218,
+                "w": 1080,
+                "h": 744
+            }
+        },
+        {
+            "name": "split.sub",
+            "rect": {
+                "x": 0,
+                "y": 962,
+                "w": 1080,
+                "h": 744
+            }
+        },
+        {
+            "name": "software_keyboard",
+            "rect": {
+                "x": 0,
+                "y": 962,
+                "w": 1080,
+                "h": 744
             }
         },
         {
@@ -233,48 +269,12 @@
             }
         },
         {
-            "name": "split.main",
-            "rect": {
-                "x": 0,
-                "y": 962,
-                "w": 1080,
-                "h": 744
-            }
-        },
-        {
-            "name": "split.sub",
-            "rect": {
-                "x": 0,
-                "y": 962,
-                "w": 1080,
-                "h": 744
-            }
-        },
-        {
-            "name": "fullscreen",
-            "rect": {
-                "x": 0,
-                "y": 0,
-                "w": 1080,
-                "h": 1920
-            }
-        },
-        {
             "name": "pop_up",
             "rect": {
                 "x": 0,
                 "y": 640,
                 "w": 1080,
                 "h": 640
-            }
-        },
-        {
-            "name": "software_keyboard",
-            "rect": {
-                "x": 0,
-                "y": 1162,
-                "w": 1080,
-                "h": 544
             }
         },
         {
