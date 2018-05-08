@@ -17,7 +17,7 @@
     },
     {
         "category": "general",
-        "role": "poi | music | video | browser | sdl | settings | mixer | radio | hvac | dashboard | debug",
+        "role": "launcher | poi | music | video | browser | sdl | settings | mixer | radio | hvac | dashboard | debug",
         "area": "normal",
     },
     {
