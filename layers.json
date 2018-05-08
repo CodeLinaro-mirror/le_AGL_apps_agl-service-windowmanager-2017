@@ -39,8 +39,8 @@
         "role": "Restriction",
         "name": "Restriction",
         "layer_id": 1003,
-        "area": { "type": "rect", "rect": { "x": 0, "y": 760, "width": -1, "height": 400 } },
-        "comment": "UpperHomeScreen is the part of HomeScreen"
+        "area": { "type": "rect", "rect": { "x": 0, "y": 218, "width": -1, "height": -433 } },
+        "comment": "This layer is for restriction notification. This is used by restriction role"
       },
       {
          "role": "^OnScreen.*",
