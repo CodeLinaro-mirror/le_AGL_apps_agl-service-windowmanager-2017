@@ -24,13 +24,15 @@
 #define STM_FALSE 0
 
 // Event number
-#define STM_EVT_NO_ACTIVATE      0x01
-#define STM_EVT_NO_DEACTIVATE    0x02
-#define STM_EVT_NO_CAR_STOP      0x03
-#define STM_EVT_NO_CAR_RUN       0x04
-#define STM_EVT_NO_TIMER_EXPIRED 0x05
-#define STM_EVT_NO_LAMP_OFF      0x06
-#define STM_EVT_NO_LAMP_ON       0x07
+#define STM_EVT_NO_ACTIVATE          0x01
+#define STM_EVT_NO_DEACTIVATE        0x02
+#define STM_EVT_NO_PARKING_BRAKE_OFF 0x03
+#define STM_EVT_NO_PARKING_BRAKE_ON  0x04
+#define STM_EVT_NO_CAR_STOP          0x05
+#define STM_EVT_NO_CAR_RUN           0x06
+#define STM_EVT_NO_TIMER_EXPIRED     0x07
+#define STM_EVT_NO_LAMP_OFF          0x08
+#define STM_EVT_NO_LAMP_ON           0x09
 
 // Category number
 #define STM_CTG_NO_HOMESCREEN   0x0100
@@ -52,7 +54,17 @@
 #define STM_MSK_CTG_NO 0x00FF00
 #define STM_MSK_ARA_NO 0xFF0000
 
+// Number of events, categories and areas
+#define STM_NUM_EVT 9
+#define STM_NUM_CTG 6
+#define STM_NUM_ARA 5
+
 // Enum for state
+enum stm_parking_brake_state_ {
+    gStmParkingBrakeStateNoOff = 0,
+    gStmParkingBrakeStateNoOn
+};
+
 enum stm_car_state_ {
     gStmCarStateNoStop = 0,
     gStmCarStateNoRun
@@ -77,32 +89,20 @@ enum stm_layout_ {
 };
 
 
-#if 0
+extern const char* gStmEventName[];
+extern const int gStmEventNo[];
+extern const char* gStmCategoryName[];
+extern const int gStmCategoryNo[];
+extern const char* gStmAreaName[];
+extern const int gStmAreaNo[];
+
 // String for state
-const char* gStmCarStateNo2Name[] {
-    "car_stop",
-    "car_run"
-};
+extern const char* gStmParkingBrakeStateNo2Name[];
+extern const char* gStmCarStateNo2Name[];
+extern const char* gStmLampStateNo2Name[];
+extern const char* gStmLayoutNo2Name[];
 
-const char* gStmLampStateNo2Name[] {
-    "lamp_off",
-    "lamp_on"
-};
-
-const char* gStmLayoutNo2Name[] {
-    "none",
-    "pu",
-    "sa",
-    "m1",
-    "m2",
-    "mf",
-    "s1",
-    "s2",
-    "g",
-    "hs",
-};
-#endif
-
+// Struct for state
 typedef struct stm_base_state_ {
     int is_changed;
     int state;
@@ -114,8 +114,8 @@ typedef struct stm_layer_state_ {
     stm_base_state homescreen;
 } stm_layer_state;
 
-// Struct for state
 typedef struct {
+    stm_base_state parking_brake;
     stm_base_state car;
     stm_base_state lamp;
     stm_layer_state layer;

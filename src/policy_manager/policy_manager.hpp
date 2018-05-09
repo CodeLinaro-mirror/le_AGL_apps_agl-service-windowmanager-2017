@@ -21,11 +21,11 @@
 #include <unordered_map>
 #include <vector>
 
-//namespace stm {
+namespace stm {
 extern "C" {
 #include "dummy_stm.h"
 }
-//} // namespace stm
+} // namespace stm
 
 class PolicyManager {
 
@@ -52,7 +52,7 @@ private:
     std::unordered_map<std::string, std::string> category2role_;
     std::unordered_map<std::string, std::string> role2defaultarea_;
 
-    stm_state_t current_state_;
+    stm::stm_state_t current_state_;
 
     // Load role.db
     int loadRoleDb();

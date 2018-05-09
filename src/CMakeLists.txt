@@ -66,7 +66,7 @@ target_link_libraries(${TARGETS_WM}
         ${AFB_LIBRARIES}
         ${WLC_LIBRARIES}
         ${SD_LIBRARIES}
-	${PLUGIN_PM}
+        ${PLUGIN_PM}
 )
 
 target_compile_definitions(${TARGETS_WM}

@@ -148,6 +148,9 @@ struct App {
       Event_HeadlampOff,
       Event_HeadlampOn,
 
+      Event_ParkingBrakeOff,
+      Event_ParkingBrakeOn,
+
       Event_CarStop,
       Event_CarRun,
 
@@ -163,6 +166,8 @@ struct App {
      "flushdraw",
      "headlamp_off",
      "headlamp_on",
+     "parking_brake_off",
+     "parking_brake_on",
      "car_stop",
      "car_run",
    };
@@ -269,6 +274,8 @@ private:
    void emit_visible(char const *label);
    void emitHeadlampOff();
    void emitHeadlampOn();
+   void emitParkingBrakeOff();
+   void emitParkingBrakeOn();
    void emitCarStop();
    void emitCarRun();
 
