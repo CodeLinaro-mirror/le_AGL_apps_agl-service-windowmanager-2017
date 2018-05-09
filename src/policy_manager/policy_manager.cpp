@@ -139,7 +139,7 @@ int PolicyManager::checkPolicy(json_object* json_in, json_object** json_out) {
     HMI_DEBUG("wm", "parking brake state (is_changed:%d state:%d:%s)",
               this->current_state_.parking_brake.is_changed,
               this->current_state_.parking_brake.state,
-              stm::gStmCarStateNo2Name[this->current_state_.parking_brake.state]);
+              stm::gStmParkingBrakeStateNo2Name[this->current_state_.parking_brake.state]);
     this->addStateToJson("parking_brake",
                          this->current_state_.parking_brake.is_changed,
                          stm::gStmParkingBrakeStateNo2Name[this->current_state_.parking_brake.state],
