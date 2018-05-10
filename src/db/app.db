@@ -63,6 +63,10 @@
         {
             "name": "Splitable2",
             "role": "splitable2"
+        },
+        {
+            "name": "Restriction",
+            "role": "restriction"
         }
     ]
 }

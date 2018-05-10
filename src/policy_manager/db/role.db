@@ -2,13 +2,13 @@
     "roles":[
     {
         "category": "homescreen",
-        "role": "homescreen | "software_keyboard",
+        "role": "homescreen | software_keyboard",
         "area": "full | software_keyboard",
     },
     {
         "category": "restriction",
         "role": "restriction",
-        "area": "normal | restriction.split.main | restriction.split.sub",
+        "area": "restriction.normal | restriction.split.main | restriction.split.sub",
     },
     {
         "category": "map",

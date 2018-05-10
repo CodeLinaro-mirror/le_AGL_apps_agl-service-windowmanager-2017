@@ -293,6 +293,9 @@ void App::allocateWindowResource(char const *event, char const *drawing_name,
             else if (0 == strcmp("normal.full", drawing_area)) {
                 new_area = "normal";
             }
+            else if (0 == strcmp("restriction.split.sub", drawing_area)) {
+                new_area = "restriction.split.sub";
+            }
             else if (0 == strcmp("homescreen", new_role)) {
                 // Now homescreen specifies "normalfull"
                 new_area = "full";
@@ -909,7 +912,7 @@ int App::allocateSurface() {
          itr_layers != crr_layers.end(); ++itr_layers) {
         // Get layer
         std::string layer = itr_layers->first;
-        HMI_DEBUG("wm", "Update resource in %s layer", layer.c_str());
+        HMI_DEBUG("wm", "Try to update resource in %s layer", layer.c_str());
 
         // If layout is changed, update resouce
         if (this->lm_.isLayoutChanged(layer.c_str())) {
@@ -953,7 +956,7 @@ int App::allocateSurface() {
                     // Get category name
                     std::string crr_ctg = crr_rol_ctg.begin()->second;
 
-                    // Serch relevant role fron previous displayed role list
+                    // Serch relevant role from previous displayed role list
                     for (auto itr_role = prv_role_list.begin();
                          itr_role != prv_role_list.end(); ++itr_role) {
                         std::string prv_ctg = this->pm_.roleToCategory((*itr_role).c_str());
