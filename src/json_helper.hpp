@@ -17,13 +17,10 @@
 #ifndef TMCAGLWM_JSON_HELPER_HPP
 #define TMCAGLWM_JSON_HELPER_HPP
 
-#include "result.hpp"
+
 #include "wayland_ivi_wm.hpp"
 #include <json-c/json.h>
-#include <json.hpp>
 
-
-struct json_object;
 
 json_object *to_json(compositor::screen const *s);
 json_object *to_json(compositor::controller::props_map const &s);
