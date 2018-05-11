@@ -66,12 +66,20 @@ void LowCanClient::initialize() {
     // low-can subscribe { "event": "headlamp_status" }
     // low-can subscribe { "event": "parking_brake_status" }
     // low-can subscribe { "event": "accelerator.pedal.position" }
-    int num_event = this->kEventName_.size();
-    for (int i=0; i<num_event; i++) {
+    for (int i=SignalNoMin; i<=SignalNoMax; i++) {
+        // Set Event
         json_object *json_obj = json_object_new_object();
-        json_object_object_add(json_obj, "event", json_object_new_string(this->kEventName_[i]));
+        json_object_object_add(json_obj, "event",
+                               json_object_new_string(this->kEventName_[i]));
+
+        // Set filter
+        if (0 != strcmp("", this->kFilterValue_[i])) {
+            json_object_object_add(json_obj, "filter",
+                                   json_tokener_parse(this->kFilterValue_[i]));
+        }
         HMI_DEBUG("wm:lcc", "subscribe message:%s", json_object_get_string(json_obj));
 
+        // Subscribe
         json_object *json_result = json_object_new_object();
         ret = afb_service_call_sync("low-can", "subscribe", json_obj, &json_result);
         if (0 > ret) {

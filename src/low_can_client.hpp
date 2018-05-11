@@ -49,12 +49,33 @@ private:
     LowCanClient(LowCanClient &&) = delete;
     LowCanClient &operator=(LowCanClient &&) = delete;
 
+    enum SignalNo {
+        SignalNoVehicliSpeed = 0,
+        SignalNoTransGearPos,
+        SignalNoHeadlame,
+        SignalNoParkingBrake,
+        SignalNoAccelPedalPos,
+
+        SignalNum,
+
+        SignalNoMin = SignalNoVehicliSpeed,
+        SignalNoMax = SignalNum - 1,
+    };
+
     const std::vector<const char*> kEventName_{
         "vehicle.speed",
         "transmission_gear_position",
         "headlamp_status",
         "parking_brake_status",
         "accelerator.pedal.position",
+    };
+
+    const std::vector<const char*> kFilterValue_{
+        "",
+        "",
+        "",
+        "",
+        "", //"{ \"min\": 0, \"max\": 10}",
     };
 
     int vehicle_speed_;
