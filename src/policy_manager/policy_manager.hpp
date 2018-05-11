@@ -21,11 +21,6 @@
 #include <unordered_map>
 #include <vector>
 
-namespace stm {
-extern "C" {
-#include "dummy_stm.h"
-}
-} // namespace stm
 
 struct json_object;
 
@@ -53,8 +48,6 @@ private:
     std::unordered_map<std::string, std::string> role2category_;
     std::unordered_map<std::string, std::string> category2role_;
     std::unordered_map<std::string, std::string> role2defaultarea_;
-
-    stm::stm_state_t current_state_;
 
     // Load role.db
     int loadRoleDb();
