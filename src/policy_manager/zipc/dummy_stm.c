@@ -226,12 +226,13 @@ int stmTransitionState(int event, stm_state_t* state) {
             case STM_ARA_NO_NORMAL:
                 // Apps layer
                 switch (apps_state) {
-                case gStmLayoutNoMf:
-                    // nop
-                    break;
-                case gStmLayoutNoS1:
-                    g_crr_state.layer.apps.state = gStmLayoutNoS2;
+                case gStmLayoutNoM1:
+                    g_crr_state.layer.apps.state = gStmLayoutNoM2;
                     g_crr_state.layer.apps.is_changed = STM_TRUE;
+                    break;
+                case gStmLayoutNoMf:
+                case gStmLayoutNoS1:
+                    // nop
                     break;
                 default:
                     g_crr_state.layer.apps.state = gStmLayoutNoS1;

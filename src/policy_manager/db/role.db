@@ -17,8 +17,9 @@
     },
     {
         "category": "general",
-        "role": "launcher | poi | music | video | browser | sdl | settings | mixer | radio | hvac | dashboard | debug",
+        "role": "launcher | poi | music | browser | sdl | settings | mixer | radio | hvac | dashboard | debug",
         "area": "normal",
+        "description": "For ALS, role:video is moved to category:splitable",
     },
     {
         "category": "phone",
@@ -27,8 +28,9 @@
     },
     {
         "category": "splitable",
-        "role": "splitable1 | splitable2",
+        "role": "splitable1 | splitable2 | video",
         "area": "normal | split.main | split.sub",
+        "description": "For ALS, role:video is included here",
     },
     {
         "category": "popup",
