@@ -35,6 +35,8 @@
 #include <regex>
 #include <thread>
 
+#include "windowmanager-client.hpp"
+#include "allocate_queue.hpp"
 
 namespace wm {
 
@@ -58,6 +60,7 @@ const char kKeyHeightPixel[] = "height_pixel";
 const char kKeyWidthMm[]     = "width_mm";
 const char kKeyHeightMm[]    = "height_mm";
 
+static AllocateRequestList allocate_list;
 
 namespace {
 
@@ -705,7 +708,7 @@ void App::emit_invisible(char const *label) {
 
 void App::emit_visible(char const *label) { return emit_visible(label, true); }
 
-result<int> App::api_request_surface(char const *drawing_name) {
+result<int> App::api_request_surface(char const *drawing_name, char const * appid, int flag) {
    auto lid = this->layers.get_layer_id(std::string(drawing_name));
    if (!lid) {
       /**
@@ -730,6 +733,10 @@ result<int> App::api_request_surface(char const *drawing_name) {
          this->layers.main_surface = id;
          HMI_DEBUG("wm", "Set main_surface id to %u", id);
       }
+
+      // add client into the db
+      WMClient* client = new WMClient(appid, *lid, id, drawing_name); // role is drawing_name for now
+      allocate_list.addClient(client);
 
       return Ok<int>(id);
    }

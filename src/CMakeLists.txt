@@ -43,7 +43,9 @@ add_library(${TARGETS_WM} MODULE
    controller_hooks.hpp
    config.cpp
    config.hpp
-   policy.hpp)
+   policy.hpp
+   windowmanager-client.cpp
+   allocate_queue.cpp)
 
 target_include_directories(${TARGETS_WM}
     PRIVATE
