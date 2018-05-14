@@ -30,11 +30,9 @@
 #define STM_EVT_NO_PARKING_BRAKE_ON  0x04
 #define STM_EVT_NO_ACCEL_PEDAL_OFF   0x05
 #define STM_EVT_NO_ACCEL_PEDAL_ON    0x06
-#define STM_EVT_NO_CAR_STOP          0x07
-#define STM_EVT_NO_CAR_RUN           0x08
-#define STM_EVT_NO_TIMER_EXPIRED     0x09
-#define STM_EVT_NO_LAMP_OFF          0x0A
-#define STM_EVT_NO_LAMP_ON           0x0B
+#define STM_EVT_NO_TIMER_EXPIRED     0x07
+#define STM_EVT_NO_LAMP_OFF          0x08
+#define STM_EVT_NO_LAMP_ON           0x09
 
 // Category number
 #define STM_CTG_NO_HOMESCREEN   0x0100
@@ -61,7 +59,7 @@
 #define STM_MSK_ARA_NO 0xFF0000
 
 // Number of events, categories and areas
-#define STM_NUM_EVT 11
+#define STM_NUM_EVT  9
 #define STM_NUM_CTG  7
 #define STM_NUM_ARA  8
 
