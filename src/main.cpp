@@ -690,7 +690,6 @@ void on_event(const char *event, struct json_object *object){
             // Get parking brake state
             const char* accel_pedal_state = g_afb_instance->lcc_.getCurrentAccelPedalState();
 
-#if 0 // TODO: PolicyManager can not use accelerator pedal state
             // Allocate window resource
             g_afb_instance->app.allocateWindowResource(accel_pedal_state, nullptr,
                                                        nullptr, nullptr,
@@ -699,7 +698,6 @@ void on_event(const char *event, struct json_object *object){
                     HMI_ERROR("wm", errmsg);
                 }
             });
-#endif
         }
         else if (g_afb_instance->lcc_.isChangedCarState()) {
             // If car state is changed
