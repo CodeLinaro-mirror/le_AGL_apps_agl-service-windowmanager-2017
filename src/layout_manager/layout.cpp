@@ -170,7 +170,7 @@ bool LayoutManager::updateLayout(json_object* obj,
                 if (is_car_state_changed) {
                     // Updating role is not necessary
                     // because new_role is not specified
-                    // when car or accel pedal state is changed
+                    // when car state is changed
                 }
                 else {
                     // Get new_area for new role
