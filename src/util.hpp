@@ -103,4 +103,22 @@ struct unique_fd {
    }
 };
 
+class rectangle
+{
+public:
+  explicit rectangle(int wd, int ht) : w(wd), h(ht) {};
+  void scale(int to_w, int to_h, bool keep_aspect);
+  void center(int outer_w, int outer_h);
+  int left() { return x; };
+  int top() { return y; };
+  int width() { return w; };
+  int height() { return h; };
+
+private:
+  int x = 0;
+  int y = 0;
+  int w;
+  int h;
+};
+
 #endif  // !WM_UTIL_HPP

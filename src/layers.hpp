@@ -77,6 +77,9 @@ struct layer_map {
    layers_type layers;    // the actual layer IDs we have
    int main_surface;
    std::string main_surface_name;
+   int main_surface_width;
+   int main_surface_height;
+   bool scaling_keep_aspect = true;
    role_to_layer_map roles;
    addsurf_layer_map surfaces;  // additional surfaces on layers
 

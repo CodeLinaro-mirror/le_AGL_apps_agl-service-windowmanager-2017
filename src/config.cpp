@@ -29,6 +29,11 @@ config::config() : cfg() {
    else {
       this->cfg["layers.json"] = std::string(path_layers_json) + std::string("/etc/layers.json");
    }
+
+   const char *ignore_aspect = getenv("HMI_SCALING_IGNORE_ASPECT");
+   if (ignore_aspect) {
+       this->cfg["scaling_ignore_aspect"] = std::string(ignore_aspect);
+   }
 }
 
 }  // namespace wm
