@@ -168,212 +168,9 @@ int stmTransitionState(int event, stm_state_t* state) {
     g_crr_state.car.is_changed           = STM_FALSE;
     g_crr_state.lamp.is_changed          = STM_FALSE;
 
-    switch (event_no) {
-    case STM_EVT_NO_ACTIVATE:
-        switch (category_no) {
-        case STM_CTG_NO_HOMESCREEN:
-            // Apps layer
-            g_crr_state.layer.apps.state = gStmLayoutNoNone;
-            g_crr_state.layer.apps.is_changed = STM_TRUE;
 
-            // Homescreen layer
-            g_crr_state.layer.homescreen.state = gStmLayoutNoHs;
-            g_crr_state.layer.homescreen.is_changed = STM_TRUE;
-            break;
-        case STM_CTG_NO_MAP:
-            switch (area_no) {
-            case STM_ARA_NO_FULL:
-                // Apps layer
-                switch (apps_state) {
-                case gStmLayoutNoMf:
-                    // nop
-                    break;
-                default:
-                    g_crr_state.layer.apps.state = gStmLayoutNoMf;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                }
-                break;
-            case STM_ARA_NO_NORMAL:
-                // Apps layer
-                switch (apps_state) {
-                case gStmLayoutNoM1:
-                    // nop
-                    break;
-                case gStmLayoutNoS1:
-                    g_crr_state.layer.apps.state = gStmLayoutNoM2;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                default:
-                    g_crr_state.layer.apps.state = gStmLayoutNoM1;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                }
-                break;
-            case STM_ARA_NO_SPLIT_MAIN:
-                // Apps layer
-                switch (apps_state) {
-                case gStmLayoutNoS1:
-                case gStmLayoutNoS2:
-                    g_crr_state.layer.apps.state = gStmLayoutNoS2;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                default:
-                    // nop
-                    break;
-                }
-                break;
-            }
-            break;
-        case STM_CTG_NO_GENERAL:
-            switch (area_no) {
-            case STM_ARA_NO_NORMAL:
-                // Apps layer
-                switch (apps_state) {
-                case gStmLayoutNoMf:
-                    // nop
-                    break;
-                default:
-                    g_crr_state.layer.apps.state = gStmLayoutNoG;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                }
-                break;
-            default:
-                // nop
-                break;
-            }
-            break;
-        case STM_CTG_NO_SPLITABLE:
-            switch (area_no) {
-            case STM_ARA_NO_NORMAL:
-                // Apps layer
-                switch (apps_state) {
-                case gStmLayoutNoM1:
-                    g_crr_state.layer.apps.state = gStmLayoutNoM2;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                case gStmLayoutNoMf:
-                case gStmLayoutNoS1:
-                    // nop
-                    break;
-                default:
-                    g_crr_state.layer.apps.state = gStmLayoutNoS1;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                }
-                break;
-            case STM_ARA_NO_SPLIT_MAIN:
-                // Apps layer
-                switch (apps_state) {
-                case gStmLayoutNoS1:
-                    g_crr_state.layer.apps.state = gStmLayoutNoS2;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                case gStmLayoutNoS2:
-                    g_crr_state.layer.apps.state = gStmLayoutNoS2;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                default:
-                    // nop
-                    break;
-                }
-                break;
-            case STM_ARA_NO_SPLIT_SUB:
-                // Apps layer
-                switch (apps_state) {
-                case gStmLayoutNoM1:
-                    g_crr_state.layer.apps.state = gStmLayoutNoM2;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                case gStmLayoutNoM2:
-                    g_crr_state.layer.apps.state = gStmLayoutNoM2;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                case gStmLayoutNoS1:
-                    g_crr_state.layer.apps.state = gStmLayoutNoS2;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                case gStmLayoutNoS2:
-                    g_crr_state.layer.apps.state = gStmLayoutNoS2;
-                    g_crr_state.layer.apps.is_changed = STM_TRUE;
-                    break;
-                default:
-                    // nop
-                    break;
-                }
-                break;
-            default:
-                // nop
-                break;
-            }
-            break;
-        case STM_CTG_NO_RESTRICTION:
-            switch (area_no) {
-            case STM_ARA_NO_RESTRICTION_NORMAL:
-                // restriction Layer
-                switch (restriction_state) {
-                case gStmLayoutNoNone:
-                    g_crr_state.layer.restriction.state = gStmLayoutNoRestriction;
-                    g_crr_state.layer.restriction.is_changed = STM_TRUE;
-                    break;
-                default:
-                    // nop
-                    break;
-                }
-                break;
-            case STM_ARA_NO_RESTRICTION_SPLIT_MAIN:
-                // restriction Layer
-                switch (restriction_state) {
-                case gStmLayoutNoNone:
-                    g_crr_state.layer.restriction.state = gStmLayoutNoRestrictionSplitMain;
-                    g_crr_state.layer.restriction.is_changed = STM_TRUE;
-                    break;
-                default:
-                    // nop
-                    break;
-                }
-                break;
-            case STM_ARA_NO_RESTRICTION_SPLIT_SUB:
-                // restriction Layer
-                switch (restriction_state) {
-                case gStmLayoutNoNone:
-                    g_crr_state.layer.restriction.state = gStmLayoutNoRestrictionSplitSub;
-                    g_crr_state.layer.restriction.is_changed = STM_TRUE;
-                    break;
-                default:
-                    // nop
-                    break;
-                }
-                break;
-            default:
-                // nop
-                break;
-            }
-            break;
-        default:
-            // nop
-            break;
-        }
-    case STM_EVT_NO_DEACTIVATE:
-        switch (category_no) {
-        case STM_CTG_NO_RESTRICTION:
-            // restriction Layer
-            switch (restriction_state) {
-            case gStmLayoutNoRestriction:
-            case gStmLayoutNoRestrictionSplitMain:
-            case gStmLayoutNoRestrictionSplitSub:
-                g_crr_state.layer.restriction.state = gStmLayoutNoNone;
-                g_crr_state.layer.restriction.is_changed = STM_TRUE;
-                break;
-            default:
-                // nop
-                break;
-            }
-        default:
-            // nop
-            break;
-        }
-        break;
+    // Set car state
+    switch (event_no) {
     case STM_EVT_NO_TRANS_GEAR_N:
         if (gStmTransGearStateNoN != trans_gear_state) {
             g_crr_state.trans_gear.state = gStmTransGearStateNoN;
@@ -427,7 +224,6 @@ int stmTransitionState(int event, stm_state_t* state) {
         break;
     }
 
-    // Set car state
 #if 1 // FOR ALS
     if (g_crr_state.parking_brake.is_changed
         || g_crr_state.accel_pedal.is_changed) {
@@ -468,6 +264,249 @@ int stmTransitionState(int event, stm_state_t* state) {
                 // Update apps layer
                 g_crr_state.layer.apps.state = g_prv_apps_state_car_stop;
                 g_crr_state.layer.apps.is_changed = STM_TRUE;
+            }
+        }
+    }
+
+    // Set apps/homescreen layer
+    switch (event_no) {
+    case STM_EVT_NO_ACTIVATE:
+        if (gStmCarStateNoStop == car_state) {
+            switch (category_no) {
+            case STM_CTG_NO_HOMESCREEN:
+                // Apps layer
+                g_crr_state.layer.apps.state = gStmLayoutNoNone;
+                g_crr_state.layer.apps.is_changed = STM_TRUE;
+
+                // Homescreen layer
+                g_crr_state.layer.homescreen.state = gStmLayoutNoHs;
+                g_crr_state.layer.homescreen.is_changed = STM_TRUE;
+                break;
+            case STM_CTG_NO_MAP:
+                switch (area_no) {
+                case STM_ARA_NO_FULL:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoMf:
+                        // nop
+                        break;
+                    default:
+                        g_crr_state.layer.apps.state = gStmLayoutNoMf;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    }
+                    break;
+                case STM_ARA_NO_NORMAL:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoM1:
+                        // nop
+                        break;
+                    case gStmLayoutNoS1:
+                        g_crr_state.layer.apps.state = gStmLayoutNoM2;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    default:
+                        g_crr_state.layer.apps.state = gStmLayoutNoM1;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                    }
+                    break;
+                case STM_ARA_NO_SPLIT_MAIN:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoS1:
+                    case gStmLayoutNoS2:
+                        g_crr_state.layer.apps.state = gStmLayoutNoS2;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    default:
+                        // nop
+                        break;
+                    }
+                    break;
+                }
+                break;
+            case STM_CTG_NO_GENERAL:
+                switch (area_no) {
+                case STM_ARA_NO_NORMAL:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoMf:
+                        // nop
+                        break;
+                    default:
+                        g_crr_state.layer.apps.state = gStmLayoutNoG;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    }
+                    break;
+                default:
+                    // nop
+                    break;
+                }
+                break;
+            case STM_CTG_NO_SPLITABLE:
+                switch (area_no) {
+                case STM_ARA_NO_NORMAL:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoM1:
+                        g_crr_state.layer.apps.state = gStmLayoutNoM2;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    case gStmLayoutNoMf:
+                    case gStmLayoutNoS1:
+                        // nop
+                        break;
+                    default:
+                        g_crr_state.layer.apps.state = gStmLayoutNoS1;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    }
+                    break;
+                case STM_ARA_NO_SPLIT_MAIN:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoS1:
+                        g_crr_state.layer.apps.state = gStmLayoutNoS2;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    case gStmLayoutNoS2:
+                        g_crr_state.layer.apps.state = gStmLayoutNoS2;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    default:
+                        // nop
+                        break;
+                    }
+                    break;
+                case STM_ARA_NO_SPLIT_SUB:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoM1:
+                        g_crr_state.layer.apps.state = gStmLayoutNoM2;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    case gStmLayoutNoM2:
+                        g_crr_state.layer.apps.state = gStmLayoutNoM2;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    case gStmLayoutNoS1:
+                        g_crr_state.layer.apps.state = gStmLayoutNoS2;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    case gStmLayoutNoS2:
+                        g_crr_state.layer.apps.state = gStmLayoutNoS2;
+                        g_crr_state.layer.apps.is_changed = STM_TRUE;
+                        break;
+                    default:
+                        // nop
+                        break;
+                    }
+                    break;
+                default:
+                    // nop
+                    break;
+                }
+                break;
+            default:
+                // nop
+                break;
+            }
+            break;
+        }
+    case STM_EVT_NO_DEACTIVATE:
+        switch (category_no) {
+        default:
+            // nop
+            break;
+        }
+        break;
+    default:
+        // nop
+        break;
+    }
+
+
+    // Set restriction layer
+    if (STM_CTG_NO_RESTRICTION == category_no) {
+        if (STM_EVT_NO_ACTIVATE == event_no) {
+            if (gStmParkingBrakeStateNoOff == g_crr_state.parking_brake.state) {
+                switch (area_no) {
+                case STM_ARA_NO_RESTRICTION_NORMAL:
+                    switch (restriction_state) {
+                    case gStmLayoutNoNone:
+                        g_crr_state.layer.restriction.state = gStmLayoutNoRestriction;
+                        g_crr_state.layer.restriction.is_changed = STM_TRUE;
+                        break;
+                    default:
+                        // nop
+                        break;
+                    }
+                    break;
+                case STM_ARA_NO_RESTRICTION_SPLIT_MAIN:
+                    switch (restriction_state) {
+                    case gStmLayoutNoNone:
+                        g_crr_state.layer.restriction.state = gStmLayoutNoRestrictionSplitMain;
+                        g_crr_state.layer.restriction.is_changed = STM_TRUE;
+                        break;
+                    default:
+                        // nop
+                        break;
+                    }
+                    break;
+                case STM_ARA_NO_RESTRICTION_SPLIT_SUB:
+                    switch (restriction_state) {
+                    case gStmLayoutNoNone:
+                        g_crr_state.layer.restriction.state = gStmLayoutNoRestrictionSplitSub;
+                        g_crr_state.layer.restriction.is_changed = STM_TRUE;
+                        break;
+                    default:
+                        // nop
+                        break;
+                    }
+                    break;
+                default:
+                    // nop
+                    break;
+                }
+            }
+        }
+        else if (STM_EVT_NO_DEACTIVATE == event_no) {
+            switch (restriction_state) {
+            case gStmLayoutNoRestriction:
+            case gStmLayoutNoRestrictionSplitMain:
+            case gStmLayoutNoRestrictionSplitSub:
+                g_crr_state.layer.restriction.state = gStmLayoutNoNone;
+                g_crr_state.layer.restriction.is_changed = STM_TRUE;
+                break;
+            default:
+                // nop
+                break;
+            }
+        }
+    }
+    else if (g_crr_state.layer.apps.is_changed) {
+        if (gStmParkingBrakeStateNoOff == g_crr_state.parking_brake.state) {
+            if (gStmLayoutNoM2 == g_crr_state.layer.apps.state) {
+                g_crr_state.layer.restriction.state = gStmLayoutNoRestrictionSplitSub;
+                g_crr_state.layer.restriction.is_changed = STM_TRUE;
+            }
+            else if (gStmLayoutNoS1 == g_crr_state.layer.apps.state) {
+                g_crr_state.layer.restriction.state = gStmLayoutNoRestriction;
+                g_crr_state.layer.restriction.is_changed = STM_TRUE;
+            }
+            else {
+                if (gStmLayoutNoNone != g_crr_state.layer.restriction.state) {
+                    g_crr_state.layer.restriction.state = gStmLayoutNoNone;
+                    g_crr_state.layer.restriction.is_changed = STM_TRUE;
+                }
+            }
+        }
+        else {
+            if (gStmLayoutNoNone != g_crr_state.layer.restriction.state) {
+                g_crr_state.layer.restriction.state = gStmLayoutNoNone;
+                g_crr_state.layer.restriction.is_changed = STM_TRUE;
             }
         }
     }
