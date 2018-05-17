@@ -55,7 +55,7 @@ void rectangle::scale(int to_w, int to_h, bool keep_aspect)
   } else {
     /* use aspect by width */
     w = to_h;
-    h = int64_t(to_h) * int64_t(h) / int64_t(w);
+    h = int64_t(to_w) * int64_t(h) / int64_t(w);
   }
 }
 
