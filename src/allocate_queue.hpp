@@ -31,14 +31,23 @@ public:
     typedef std::function<void(const WMClient *)> onReverted;
 
     // Client Database Interface
-    void addClient(WMClient* client);
-    WMClient* loopUpClient(const char* appid);
+    bool addClient(WMClient &client);
+    bool removeClient(const char* appid);
+    const WMClient* loopUpClient(const char* appid);
 
     // Request Interface
-    bool hasRequestingApp(const char *appid);
-    void revertRequestingState();
-    void removeAllRequesting();
-    bool addRequest(WMClient *, onEndDraw, onReverted);
+    unsigned currentSequnceNumber();
+    unsigned getSequenceNumber(appid, role, area);
+    bool addAllocateRequest(WMClient &client, unsigned seq_num, std::string &task);
+    bool requestFinished();
+    unsigned lookUpAllocatingApp(const char *appid);
+    unsigned currentSequence();
+    void setEndDrawFinished(unsigned request_seq, const std::string &role);
+    void removeRequest(unsigned request_seq);
+    void setCurrentSequence(unsigned request_seq);
+    bool haveRequest();
+    /* void revertRequestingState();
+    void removeAllRequesting(); */
 
     //void revertRequestingState();//???
 
