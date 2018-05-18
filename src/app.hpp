@@ -233,6 +233,7 @@ struct App {
    void api_enddraw(char const *drawing_name);
    result<json_object *> api_get_display_info();
    result<json_object *> api_get_area_info(char const *drawing_name);
+   result<json_object *> api_get_car_info(char const *label);
    void api_ping();
    void send_event(char const *evname);
    void send_event(char const *evname, char const *label);

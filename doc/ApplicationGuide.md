@@ -479,8 +479,10 @@ This is the public interface of the class `LibWindowmanager`.
         int endDraw(json_object *object);
         int getDisplayInfo(json_object *object);
         int getAreaInfo(json_object *in_obj, json_object *out_obj);
+        int getCarInfo(json_object *in_obj, json_object *out_obj);
 
         int getAreaInfo(const char *label, json_object *out_obj);
+        int getCarInfo(const char *label, json_object *out_obj);
 
         void set_event_handler(enum EventType et, handler_fun f);
 
@@ -598,6 +600,33 @@ The same information can given by SyncDraw event.
 **args1: String of application name**
 **args2: `{ }`**
 This function is same with `getAreaInfo(json_object *in_obj, json_object *out_obj)`,
+but only has difference of 1st argument.
+
+### getCarInfo(json_object *in_obj, json_object *out_obj)
+
+**args1: `{ 'kKeyLabel': 'label name' }`**  
+**args2: `{ }`**  
+This function gets the information of car by the application as follows:  
+-   parking brake state  
+-   accelerator pedal position  
+-   car state
+
+It outputs the car information for json_object in the 2nd argument as follows:
+
+| in_obj                                    | out_obj                             |
+|:------------------------------------------|:------------------------------------|
+| { "label": "parking_brake_status" }       | {"value": json_bool   (true/false)} |
+| { "label": "accelerator.pedal.position" } | {"value": double      (0 - 127.5)}  |
+| { "label": "car_state" }                  | {"value": const char* (stop/run)}   |
+
+It should be called after calling activateSurface().  
+It should not be called in the event handler because it occurs hang-up.  
+
+### getCarInfo(const char *label, json_object *out_obj)
+
+**args1: String of label name**  
+**args2: `{ }`**  
+This function is same with `getCarInfo(json_object *in_obj, json_object *out_obj)`,
 but only has difference of 1st argument.
 
 ### set\_event\_handler(enum EventType et, handler_fun f)
