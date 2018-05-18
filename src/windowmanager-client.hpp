@@ -33,10 +33,8 @@ public:
     WMClient(const char* appid, unsigned layerID, unsigned surfaceID, const char* role);
     virtual ~WMClient();
     //WMClient::WMClient(const WMClient &obj);
-    const vector<optional<unsigned>> surfaceIDList();
-    optional<unsigned> surfaceID(role);
-    bool hasRequestingApp(appid);
-    void createNewRequest(int count, const vector<std::string> &applist);
+    /* const std::vector<optional<unsigned>> surfaceIDList();
+    optional<unsigned> surfaceID(role); */
 
   private:
     unsigned layer;
@@ -45,7 +43,7 @@ public:
     std::vector<std::string> roles;
     std::unordered_map<std::string, struct afb_event> event_list;
     unsigned request_number;
-    std::vector<Task *> requestingTask;
+    //std::vector<Task *> requestingTask;
 };
 }
 

@@ -28,4 +28,12 @@ WMClient::WMClient(const char* appid, unsigned layerID, unsigned surfaceID, cons
 
 }
 
+/* const std::vector<optional<unsigned>> surfaceIDList(){
+    
+}
+
+std::optional<unsigned> surfaceID(role);
+
+} */
+
 }

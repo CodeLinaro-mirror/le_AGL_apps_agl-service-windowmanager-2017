@@ -17,32 +17,54 @@
 #ifndef ALLOCATE_LIST_HPP
 #define ALLOCATE_LIST_HPP
 #include <vector>
+#include <string>
+#include <map>
 #include "windowmanager-client.hpp"
 
 namespace wm {
 
+typedef enum Task{
+    TASK_ALLOCATE,
+    TASK_RELEASE
+}ResourceTask;
+
+struct WMRequest{
+    explicit WMRequest(std::string appid, std::string role,
+        std::string area, ResourceTask task);
+    virtual ~WMRequest();
+    WMRequest(const WMRequest &obj);
+
+    std::string appid;
+    std::string role;
+    std::string area;
+    Task task;
+    unsigned seq_num;
+    bool end_draw_finished;
+    bool allocating;
+};
+
 class  AllocateRequestList {
 public:
     AllocateRequestList();
-    ~AllocateRequestList();
+    virtual ~AllocateRequestList();
     AllocateRequestList(const AllocateRequestList &obj) = delete;
 
-    typedef std::function<void(const WMClient *)> onEndDraw;
-    typedef std::function<void(const WMClient *)> onReverted;
-
     // Client Database Interface
-    bool addClient(WMClient &client);
-    bool removeClient(const char* appid);
-    const WMClient* loopUpClient(const char* appid);
+    bool addClient(WMClient *client);
+    void removeClient(const std::string &appid);
+    WMClient* lookUpClient(const std::string &appid);
 
     // Request Interface
-    unsigned currentSequnceNumber();
-    unsigned getSequenceNumber(appid, role, area);
-    bool addAllocateRequest(WMClient &client, unsigned seq_num, std::string &task);
+    unsigned currentSequenceNumber();
+    unsigned getSequenceNumber(const std::string &appid, const std::string &role, const std::string &area);
+    unsigned addAllocateRequest(WMRequest req);
+    /* TODO: consider, which is better WMClient or std::string appid?
+    if appid is key to manage resources, it is better to select std::string
+    otherwise WMClient is better, IMO */
     bool requestFinished();
     unsigned lookUpAllocatingApp(const char *appid);
-    unsigned currentSequence();
     void setEndDrawFinished(unsigned request_seq, const std::string &role);
+    bool endDrawFullfilled(unsigned request_seq);
     void removeRequest(unsigned request_seq);
     void setCurrentSequence(unsigned request_seq);
     bool haveRequest();
@@ -59,8 +81,9 @@ public:
     bool hasElement(int request_num); */
 
 private:
-    std::vector<WMClient *> requestQueue;
-
+    std::vector<WMRequest> req_list;
+    std::map<std::string, WMClient> client_list;
+    unsigned seq_num;
 };
 
 }
