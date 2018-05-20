@@ -45,7 +45,8 @@ add_library(${TARGETS_WM} MODULE
    config.hpp
    policy.hpp
    windowmanager-client.cpp
-   allocate_queue.cpp)
+   applist.cpp
+   request.cpp)
 
 target_include_directories(${TARGETS_WM}
     PRIVATE

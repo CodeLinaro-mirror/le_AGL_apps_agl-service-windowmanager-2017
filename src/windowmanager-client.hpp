@@ -22,6 +22,7 @@
 #include <unordered_map>
 
 extern "C" {
+#define AFB_BINDING_VERSION 2
 #include <afb/afb-binding.h>
 }
 
@@ -30,7 +31,8 @@ namespace wm {
 class WMClient {
 public:
     WMClient();
-    WMClient(const char* appid, unsigned layerID, unsigned surfaceID, const char* role);
+    WMClient(const std::string &appid, unsigned layerID, unsigned surfaceID, const std::string &role);
+    WMClient(const std::string &appid, const std::string &role);
     virtual ~WMClient();
     //WMClient::WMClient(const WMClient &obj);
     /* const std::vector<optional<unsigned>> surfaceIDList();
@@ -39,10 +41,9 @@ public:
   private:
     unsigned layer;
     std::vector<unsigned> surfaces;
-    std::string appid;
+    std::string id;
     std::vector<std::string> roles;
     std::unordered_map<std::string, struct afb_event> event_list;
-    unsigned request_number;
     //std::vector<Task *> requestingTask;
 };
 }

@@ -19,9 +19,14 @@
 #include <vector>
 #include <string>
 #include <map>
+#include <memory>
+//#include <experimental/optional>
 #include "windowmanager-client.hpp"
 
 namespace wm {
+
+/* using std::experimental::nullopt;
+using std::experimental::optional; */
 
 typedef enum Task{
     TASK_ALLOCATE,
@@ -39,30 +44,31 @@ struct WMRequest{
     std::string area;
     Task task;
     unsigned seq_num;
-    bool end_draw_finished;
     bool allocating;
+    bool end_draw_finished;
 };
 
-class  AllocateRequestList {
+class  AppList {
 public:
-    AllocateRequestList();
-    virtual ~AllocateRequestList();
-    AllocateRequestList(const AllocateRequestList &obj) = delete;
+    AppList();
+    virtual ~AppList();
+    AppList(const AppList &obj) = delete;
 
     // Client Database Interface
-    bool addClient(WMClient *client);
+    void addClient(const std::string &appid, const std::string &role);
     void removeClient(const std::string &appid);
-    WMClient* lookUpClient(const std::string &appid);
+    bool contains(const std::string &appid);
+    std::shared_ptr<WMClient> lookUpClient(const std::string &appid);
 
     // Request Interface
     unsigned currentSequenceNumber();
-    unsigned getSequenceNumber(const std::string &appid, const std::string &role, const std::string &area);
+    unsigned getSequenceNumber(const std::string &appid);
     unsigned addAllocateRequest(WMRequest req);
     /* TODO: consider, which is better WMClient or std::string appid?
     if appid is key to manage resources, it is better to select std::string
     otherwise WMClient is better, IMO */
     bool requestFinished();
-    unsigned lookUpAllocatingApp(const char *appid);
+    unsigned lookUpAllocatingApp(const std::string &appid);
     void setEndDrawFinished(unsigned request_seq, const std::string &role);
     bool endDrawFullfilled(unsigned request_seq);
     void removeRequest(unsigned request_seq);
@@ -82,8 +88,8 @@ public:
 
 private:
     std::vector<WMRequest> req_list;
-    std::map<std::string, WMClient> client_list;
-    unsigned seq_num;
+    std::unordered_map<std::string, std::shared_ptr<WMClient>> client_list;
+    unsigned current_seq;
 };
 
 }
