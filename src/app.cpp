@@ -1073,6 +1073,12 @@ void App::setSurfaceSize(const char* role, const char* area) {
 
     // Set destination to the display rectangle
     int surface_id = this->role2surfaceid_[role];
+
+    if (!this->controller->surface_exists(surface_id)) {
+        // Block until all pending request are processed by wayland display server
+        // because waiting for the surface of new app is created
+        this->display->roundtrip();
+    }
     auto &s = this->controller->surfaces[surface_id];
     s->set_destination_rectangle(size.x, size.y, size.w, size.h);
     this->layout_commit();
