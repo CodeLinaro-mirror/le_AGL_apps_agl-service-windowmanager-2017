@@ -17,14 +17,9 @@
     },
     {
         "category": "general",
-        "role": "launcher | poi | music | browser | sdl | settings | mixer | radio | hvac | dashboard | debug",
+        "role": "launcher | poi | music | browser | sdl | settings | mixer | radio | hvac | dashboard | debug | phone",
         "area": "normal",
         "description": "For ALS, role:video is moved to category:splitable",
-    },
-    {
-        "category": "phone",
-        "role": "phone",
-        "area": "normal",
     },
     {
         "category": "splitable",
