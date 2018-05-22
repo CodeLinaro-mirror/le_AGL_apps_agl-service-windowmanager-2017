@@ -880,6 +880,11 @@ result<json_object *> App::api_get_car_info(char const *label) {
         const char* val = this->crr_car_info_.car_stt;
         j_in = json_object_new_string(val);
     }
+    else if (0 == strcmp("lightstatus.brake", label)) {
+        // Get lightstatus brake status
+        json_bool val = this->crr_car_info_.lightstatus_brake_stt;
+        j_in = json_object_new_boolean(val);
+    }
     else {
        return Err<json_object *>("Car info does not exist");
     }
