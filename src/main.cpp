@@ -373,8 +373,9 @@ void windowmanager_enddraw(afb_req req) noexcept {
        return;
    }
    afb_req_success(req, NULL, "success");
+   char* appid = afb_req_get_application_id(req);
 
-   g_afb_instance->app.api_enddraw(a_drawing_name);
+   g_afb_instance->app.api_enddraw(appid, a_drawing_name);
 
    } catch (std::exception &e) {
       HMI_WARNING("wm", "failed", "Uncaught exception while calling enddraw: %s", e.what());

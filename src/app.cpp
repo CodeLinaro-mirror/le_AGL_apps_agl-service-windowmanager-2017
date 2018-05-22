@@ -58,6 +58,7 @@ const char kKeyWidthPixel[]  = "width_pixel";
 const char kKeyHeightPixel[] = "height_pixel";
 const char kKeyWidthMm[]     = "width_mm";
 const char kKeyHeightMm[]    = "height_mm";
+const char kKeyAppID[]       = "id";
 
 
 namespace {
@@ -543,7 +544,7 @@ void App::check_flushdraw(int surface_id) {
    }
 }
 
-void App::api_enddraw(char const *drawing_name) {
+void App::api_enddraw(char const *appid, char const *drawing_name) {
    for (unsigned i = 0, iend = this->pending_end_draw.size(); i < iend; i++) {
       auto n = this->lookup_name(this->pending_end_draw[i]);
       if (n && *n == drawing_name) {
@@ -551,6 +552,7 @@ void App::api_enddraw(char const *drawing_name) {
          this->pending_end_draw.resize(iend - 1);
          this->activate(this->pending_end_draw[i]);
          this->emit_flushdraw(drawing_name);
+         this->emitScreenUpdated(appid);
       }
    }
 }
@@ -668,6 +670,18 @@ void App::emit_invisible(char const *label) {
    return emit_visible(label, false);
 }
 
+void App::__send_event_temporary_extend(char const *evname, char const *appid) {
+    HMI_DEBUG("wm", "send event %s: %s", evname, appid);
+
+    json_object *j = json_object_new_object();
+    json_object_object_add(j, kKeyAppID, json_object_new_string(appid));
+
+    int ret = afb_event_push(this->map_afb_event[evname], j);
+    if (ret != 0) {
+        HMI_DEBUG("wm", "afb_event_push failed: %m");
+    }
+}
+
 void App::emit_visible(char const *label) { return emit_visible(label, true); }
 
 void App::emitHeadlampOff() {
@@ -708,6 +722,11 @@ void App::emitCarStop() {
 void App::emitCarRun() {
     // Send CarRun event for all application
     this->send_event(kListEventName[Event_CarRun]);
+}
+
+void App::emitScreenUpdated(char const* appid) {
+    // Send ScreenUpdated event for applications which calls wmsubscribe
+    this->__send_event_temporary_extend(kListEventName[Event_ScreenUpdated], appid);
 }
 
 result<int> App::api_request_surface(char const *drawing_name) {
