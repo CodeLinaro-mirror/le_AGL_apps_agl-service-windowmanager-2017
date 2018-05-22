@@ -608,6 +608,7 @@ but only has difference of 1st argument.
 **args2: `{ }`**  
 This function gets the information of car by the application as follows:  
 -   parking brake state  
+-   lightstatus brake (foot brake) state  
 -   accelerator pedal position  
 -   car state
 
@@ -616,6 +617,7 @@ It outputs the car information for json_object in the 2nd argument as follows:
 | in_obj                                    | out_obj                             |
 |:------------------------------------------|:------------------------------------|
 | { "label": "parking_brake_status" }       | {"value": json_bool   (true/false)} |
+| { "label": "lightstatus.brake" }          | {"value": json_bool   (true/false)} |
 | { "label": "accelerator.pedal.position" } | {"value": double      (0 - 127.5)}  |
 | { "label": "car_state" }                  | {"value": const char* (stop/run)}   |
 
