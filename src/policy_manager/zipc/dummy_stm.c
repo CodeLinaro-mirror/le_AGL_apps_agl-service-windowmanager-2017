@@ -465,8 +465,10 @@ int stmTransitionState(int event, stm_state_t* state) {
                 case STM_ARA_NO_RESTRICTION_NORMAL:
                     switch (restriction_state) {
                     case gStmLayoutNoNone:
-                        g_crr_state.layer.restriction.state = gStmLayoutNoRestriction;
-                        g_crr_state.layer.restriction.is_changed = STM_TRUE;
+                        if (g_crr_state.layer.apps.state == gStmLayoutNoS1) {
+                            g_crr_state.layer.restriction.state = gStmLayoutNoRestriction;
+                            g_crr_state.layer.restriction.is_changed = STM_TRUE;
+                        }
                         break;
                     default:
                         // nop
@@ -487,8 +489,10 @@ int stmTransitionState(int event, stm_state_t* state) {
                 case STM_ARA_NO_RESTRICTION_SPLIT_SUB:
                     switch (restriction_state) {
                     case gStmLayoutNoNone:
-                        g_crr_state.layer.restriction.state = gStmLayoutNoRestrictionSplitSub;
-                        g_crr_state.layer.restriction.is_changed = STM_TRUE;
+                        if (g_crr_state.layer.apps.state == gStmLayoutNoM2) {
+                            g_crr_state.layer.restriction.state = gStmLayoutNoRestrictionSplitSub;
+                            g_crr_state.layer.restriction.is_changed = STM_TRUE;
+                        }
                         break;
                     default:
                         // nop
