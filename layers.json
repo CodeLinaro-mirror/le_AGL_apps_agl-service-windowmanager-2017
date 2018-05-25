@@ -36,7 +36,7 @@
         "comment": "NearHomeScreen is the part of HomeScreen, and upper layer of z order for HomeScreen"
       },
       {
-        "role": "Restriction",
+        "role": "Restriction|restriction",
         "name": "Restriction",
         "layer_id": 1003,
         "area": { "type": "rect", "rect": { "x": 0, "y": 218, "width": -1, "height": -433 } },
