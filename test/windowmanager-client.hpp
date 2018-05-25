@@ -1,0 +1,1 @@
+../src/windowmanager-client.hpp
