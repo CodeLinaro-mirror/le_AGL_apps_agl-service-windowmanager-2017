@@ -93,7 +93,7 @@ static void _HMI_SEQ_LOG(enum LOG_LEVEL level, const char* file, const char* fun
 	va_start(args, log);
 	if (log == NULL || vasprintf(&message, log, args) < 0)
         message = NULL;
-    fprintf(stderr,  "[%10.3f] [wm %s] [%s, %s(), Line:%d] >>> seq %d: %s \n", time / 1000.0, ERROR_FLAG[level], file, func, line, seq_num, message);
+    fprintf(stderr,  "[%10.3f] [wm %s] [%s, %s(), Line:%d] >>> req %d: %s \n", time / 1000.0, ERROR_FLAG[level], file, func, line, seq_num, message);
     va_end(args);
 	free(message);
 }

@@ -33,7 +33,7 @@ typedef enum Task{
     TASK_RELEASE
 }ResourceTask;
 
-struct WMTriger {
+struct WMTrigger {
     std::string appid;
     std::string role;
     std::string area;
@@ -57,7 +57,7 @@ struct WMRequest
     WMRequest(const WMRequest &obj);
 
     unsigned seq_num;
-    struct WMTriger trigger;
+    struct WMTrigger trigger;
     std::vector<struct WMAction> sync_draw_req;
 };
 
@@ -88,6 +88,9 @@ public:
     void     removeRequest(unsigned request_seq);
     void     next();
     bool     haveRequest();
+
+    struct WMTrigger getRequest(unsigned request_seq);
+    const std::vector<struct WMAction>& getActions(unsigned request_seq);
 
     void    client_dump();
     void    req_dump();
