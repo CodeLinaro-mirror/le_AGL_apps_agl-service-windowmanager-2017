@@ -37,6 +37,7 @@ AppList::~AppList(){}
 void AppList::addClient(const string &appid, const string &role){
     shared_ptr<WMClient> client = std::make_shared<WMClient>(appid, role);
     client_list[appid] = client;
+    client_dump();
 }
 
 void AppList::removeClient(const string &appid){
