@@ -18,6 +18,8 @@
 #include <fstream>
 #include <sstream>
 #include <istream>
+#include <thread>
+#include <systemd/sd-event.h>
 #include <json-c/json.h>
 #include "policy_manager.hpp"
 #include "hmi-debug.h"
@@ -28,6 +30,19 @@ extern "C" {
 }
 } // namespace stm
 
+
+namespace pm {
+struct EventData {
+    explicit EventData(int event, PolicyManager::Handler handler) {
+        this->event = event;
+        this->handler = handler;
+    };
+    ~EventData() = default;
+
+    int event;
+    PolicyManager::Handler handler;
+};
+}  // namespace pm
 
 PolicyManager::PolicyManager() :
   eventname2no_(),
@@ -62,7 +77,7 @@ int PolicyManager::initialize() {
     }
 
     // Load role.db
-    ret = loadRoleDb();
+    ret = this->loadRoleDb();
     if (0 > ret) {
         HMI_ERROR("wm:pm", "Load role.db Error!!");
         return ret;
@@ -71,14 +86,255 @@ int PolicyManager::initialize() {
     // Initialize StateTransitioner
     stm::stmInitialize();
 
+    // Initialize sd_event loop
+    ret = this->initializeSdEventLoop();
+    if (0 > ret) {
+        HMI_ERROR("wm:pm", "Failed to initializeSdEventLoop!!");
+        return ret;
+    }
+
     return ret;
 }
 
-int PolicyManager::checkPolicy(json_object* json_in, json_object** json_out) {
+int PolicyManager::initializeSdEventLoop() {
+    // Get default event loop object
+    int ret = sd_event_new(&(this->sd_event_));
+    if (0 > ret) {
+        HMI_ERROR("wm:pm", "Faild to sd_event_default: errno:%d", ret);
+        return -1;
+    }
+
+    // Create thread for sd_event and detach
+    std::thread sd_event_loop([this]() {
+        while (1) {
+            sd_event_run(this->sd_event_, 1000);
+        }
+    });
+    sd_event_loop.detach();
+
+    return 0;
+}
+
+static void addStateToJson(
+  const char* key, int is_changed, const char* state, json_object** json_out) {
+    if ((nullptr == key) || (nullptr == state) || (nullptr == json_out)) {
+        HMI_ERROR("wm:pm", "Argument is nullptr!!!");
+        return;
+    }
+
+    json_object* json_obj = json_object_new_object();
+    json_object_object_add(json_obj, "is_changed", json_object_new_boolean(is_changed));
+    if (is_changed) {
+        HMI_DEBUG("wm:pm", "%s: state changed (%s)", key, state);
+        json_object_object_add(json_obj, "state", json_object_new_string(state));
+    }
+    json_object_object_add(*json_out, key, json_obj);
+}
+
+static int checkPolicy(sd_event_source *source, uint64_t usec, void *data) {
+    HMI_DEBUG("wm:pm", "Call");
+
+    pm::EventData *event_data = (pm::EventData*)data;
+
+    // Transition state
+    stm::stm_state_t crr_state;
+    int ret = stm::stmTransitionState(event_data->event, &crr_state);
+    if (0 > ret) {
+        HMI_ERROR("wm:pm", "Error!!");
+        return -1;
+    }
+
+    json_object* json_out = json_object_new_object();
+
+    // Create result
+    // {
+    //     "parking_brake": {
+    //         "is_changed": <bool>,
+    //         "state": <const char*>
+    //     },
+    HMI_DEBUG("wm", "parking brake state (is_changed:%d state:%d:%s)",
+              crr_state.parking_brake.is_changed,
+              crr_state.parking_brake.state,
+              stm::gStmParkingBrakeStateNo2Name[crr_state.parking_brake.state]);
+    addStateToJson("parking_brake",
+                         crr_state.parking_brake.is_changed,
+                         stm::gStmParkingBrakeStateNo2Name[crr_state.parking_brake.state],
+                         &json_out);
+
+    //     "accel_pedal": {
+    //         "is_changed": <bool>,
+    //         "state": <const char*>
+    //     },
+    HMI_DEBUG("wm", "accelerator pedal state (is_changed:%d state:%d:%s)",
+              crr_state.accel_pedal.is_changed,
+              crr_state.accel_pedal.state,
+              stm::gStmAccelPedalStateNo2Name[crr_state.accel_pedal.state]);
+    addStateToJson("accel_pedal",
+                         crr_state.accel_pedal.is_changed,
+                         stm::gStmAccelPedalStateNo2Name[crr_state.accel_pedal.state],
+                         &json_out);
+
+    //     "lightstatus_brake": {
+    //         "is_changed": <bool>,
+    //         "state": <const char*>
+    //     },
+    HMI_DEBUG("wm", "lightstatus brake state (is_changed:%d state:%d:%s)",
+              crr_state.lightstatus_brake.is_changed,
+              crr_state.lightstatus_brake.state,
+              stm::gStmLightstatusBrakeStateNo2Name[crr_state.lightstatus_brake.state]);
+    addStateToJson("lightstatus_brake",
+                         crr_state.lightstatus_brake.is_changed,
+                         stm::gStmLightstatusBrakeStateNo2Name[crr_state.lightstatus_brake.state],
+                         &json_out);
+
+    //     "car": {
+    //         "is_changed": <bool>,
+    //         "state": <const char*>
+    //     },
+    HMI_DEBUG("wm", "car state (is_changed:%d state:%d:%s)",
+              crr_state.car.is_changed,
+              crr_state.car.state,
+              stm::gStmCarStateNo2Name[crr_state.car.state]);
+    addStateToJson("car",
+                         crr_state.car.is_changed,
+                         stm::gStmCarStateNo2Name[crr_state.car.state],
+                         &json_out);
+
+    //     "lamp": {
+    //         "is_changed": <bool>,
+    //         "state": <const char*>
+    //     },
+    HMI_DEBUG("wm", "lamp state (is_changed:%d state:%d:%s)",
+              crr_state.lamp.is_changed,
+              crr_state.lamp.state,
+              stm::gStmLampStateNo2Name[crr_state.lamp.state]);
+    addStateToJson("lamp",
+                         crr_state.lamp.is_changed,
+                         stm::gStmLampStateNo2Name[crr_state.lamp.state],
+                         &json_out);
+
+    //     "layers": [
+    json_object* json_layer = json_object_new_array();
+    json_object* json_tmp;
+
+    //         {
+    //             "homescreen": {
+    //                 "is_changed": <bool>,
+    //                 "state": <const char*>
+    //             }
+    //         },
+    //     ]
+    // }
+    HMI_DEBUG("wm", "homescreen state (is_changed:%d state:%d:%s)",
+              crr_state.layer.homescreen.is_changed,
+              crr_state.layer.homescreen.state,
+              stm::gStmLayoutNo2Name[crr_state.layer.homescreen.state]);
+    json_tmp = json_object_new_object();
+    addStateToJson("homescreen",
+                         crr_state.layer.homescreen.is_changed,
+                         stm::gStmLayoutNo2Name[crr_state.layer.homescreen.state],
+                         &json_tmp);
+    json_object_array_add(json_layer, json_tmp);
+
+    //         {
+    //             "apps": {
+    //                 "is_changed": <bool>,
+    //                 "state": <const char*>
+    //             }
+    //         },
+    HMI_DEBUG("wm", "apps state (is_changed:%d state:%d:%s)",
+              crr_state.layer.apps.is_changed,
+              crr_state.layer.apps.state,
+              stm::gStmLayoutNo2Name[crr_state.layer.apps.state]);
+    json_tmp = json_object_new_object();
+    addStateToJson("apps",
+                         crr_state.layer.apps.is_changed,
+                         stm::gStmLayoutNo2Name[crr_state.layer.apps.state],
+                         &json_tmp);
+    json_object_array_add(json_layer, json_tmp);
+
+    //         {
+    //             "restriction": {
+    //                 "is_changed": <bool>,
+    //                 "state": <const char*>
+    //             }
+    //         },
+    HMI_DEBUG("wm", "restriction state (is_changed:%d state:%d:%s)",
+              crr_state.layer.restriction.is_changed,
+              crr_state.layer.restriction.state,
+              stm::gStmLayoutNo2Name[crr_state.layer.restriction.state]);
+    json_tmp = json_object_new_object();
+    addStateToJson("restriction",
+                         crr_state.layer.restriction.is_changed,
+                         stm::gStmLayoutNo2Name[crr_state.layer.restriction.state],
+                         &json_tmp);
+    json_object_array_add(json_layer, json_tmp);
+
+    //         {
+    //             "on_screen": {
+    //                 "is_changed": <bool>,
+    //                 "state": <const char*>
+    //             }
+    //         },
+    HMI_DEBUG("wm", "on_screen state (is_changed:%d state:%d:%s)",
+              crr_state.layer.on_screen.is_changed,
+              crr_state.layer.on_screen.state,
+              stm::gStmLayoutNo2Name[crr_state.layer.on_screen.state]);
+    json_tmp = json_object_new_object();
+    addStateToJson("on_screen",
+                         crr_state.layer.on_screen.is_changed,
+                         stm::gStmLayoutNo2Name[crr_state.layer.on_screen.state],
+                         &json_tmp);
+    json_object_array_add(json_layer, json_tmp);
+
+    // Add json array of layer
+    json_object_object_add(json_out, "layers", json_layer);
+
+    // Call event handler
+    event_data->handler(json_out);
+
+    // Release json_object
+    json_object_put(json_out);
+
+    // Release data
+    delete (pm::EventData*)data;
+
+    // Destroy sd_event_soutce object
+    sd_event_source_unref(source);
+
+    return 0;
+}
+
+void PolicyManager::checkPolicyEntry(int event, int delay_ms, PolicyManager::Handler handler)
+{
+    HMI_DEBUG("wm:pm", "Call");
+
+    // Create event data
+    pm::EventData *event_data = new pm::EventData(event, handler);
+
+    // Get current time
+    struct timespec time_spec;
+    clock_gettime(CLOCK_MONOTONIC, &time_spec);
+
+    // Calculate timer fired time
+    uint64_t usec = (time_spec.tv_sec * 1000000)
+                    + (time_spec.tv_nsec / 1000)
+                    + (delay_ms * 1000);
+
+    // Set timer
+    int ret = sd_event_add_time(this->sd_event_, NULL, CLOCK_MONOTONIC, usec, 1,
+                                &checkPolicy, event_data);
+    if (0 > ret) {
+        HMI_ERROR("wm:pm", "Faild to sd_event_add_time: errno:%d", ret);
+        return;
+    }
+}
+
+int PolicyManager::inputEvent(json_object* json_in, PolicyManager::Handler notify_state) {
     HMI_DEBUG("wm:pm", "Call");
 
     // Check arguments
-    if ((nullptr == json_in) || (nullptr == json_out)) {
+    if (nullptr == json_in) {
         HMI_ERROR("wm:pm", "Argument is NULL!!");
         return -1;
     }
@@ -122,157 +378,8 @@ int PolicyManager::checkPolicy(json_object* json_in, json_object** json_out) {
 
     HMI_DEBUG("wm:pm", "set event:0x%x", (event_no | category_no | area_no));
 
-    // Transition state
-    stm::stm_state_t crr_state;
-    int ret = stm::stmTransitionState((event_no | category_no | area_no), &crr_state);
-    if (0 > ret) {
-        HMI_ERROR("wm:pm", "Error!!");
-        return -1;
-    }
-
-    // Create result
-    // {
-    //     "parking_brake": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    HMI_DEBUG("wm", "parking brake state (is_changed:%d state:%d:%s)",
-              crr_state.parking_brake.is_changed,
-              crr_state.parking_brake.state,
-              stm::gStmParkingBrakeStateNo2Name[crr_state.parking_brake.state]);
-    this->addStateToJson("parking_brake",
-                         crr_state.parking_brake.is_changed,
-                         stm::gStmParkingBrakeStateNo2Name[crr_state.parking_brake.state],
-                         json_out);
-
-    //     "accel_pedal": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    HMI_DEBUG("wm", "accelerator pedal state (is_changed:%d state:%d:%s)",
-              crr_state.accel_pedal.is_changed,
-              crr_state.accel_pedal.state,
-              stm::gStmAccelPedalStateNo2Name[crr_state.accel_pedal.state]);
-    this->addStateToJson("accel_pedal",
-                         crr_state.accel_pedal.is_changed,
-                         stm::gStmAccelPedalStateNo2Name[crr_state.accel_pedal.state],
-                         json_out);
-
-    //     "lightstatus_brake": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    HMI_DEBUG("wm", "lightstatus brake state (is_changed:%d state:%d:%s)",
-              crr_state.lightstatus_brake.is_changed,
-              crr_state.lightstatus_brake.state,
-              stm::gStmLightstatusBrakeStateNo2Name[crr_state.lightstatus_brake.state]);
-    this->addStateToJson("lightstatus_brake",
-                         crr_state.lightstatus_brake.is_changed,
-                         stm::gStmLightstatusBrakeStateNo2Name[crr_state.lightstatus_brake.state],
-                         json_out);
-
-    //     "car": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    HMI_DEBUG("wm", "car state (is_changed:%d state:%d:%s)",
-              crr_state.car.is_changed,
-              crr_state.car.state,
-              stm::gStmCarStateNo2Name[crr_state.car.state]);
-    this->addStateToJson("car",
-                         crr_state.car.is_changed,
-                         stm::gStmCarStateNo2Name[crr_state.car.state],
-                         json_out);
-
-    //     "lamp": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    HMI_DEBUG("wm", "lamp state (is_changed:%d state:%d:%s)",
-              crr_state.lamp.is_changed,
-              crr_state.lamp.state,
-              stm::gStmLampStateNo2Name[crr_state.lamp.state]);
-    this->addStateToJson("lamp",
-                         crr_state.lamp.is_changed,
-                         stm::gStmLampStateNo2Name[crr_state.lamp.state],
-                         json_out);
-
-    //     "layers": [
-    json_object* json_layer = json_object_new_array();
-    json_object* json_tmp;
-
-    //         {
-    //             "homescreen": {
-    //                 "is_changed": <bool>,
-    //                 "state": <const char*>
-    //             }
-    //         },
-    //     ]
-    // }
-    HMI_DEBUG("wm", "homescreen state (is_changed:%d state:%d:%s)",
-              crr_state.layer.homescreen.is_changed,
-              crr_state.layer.homescreen.state,
-              stm::gStmLayoutNo2Name[crr_state.layer.homescreen.state]);
-    json_tmp = json_object_new_object();
-    this->addStateToJson("homescreen",
-                         crr_state.layer.homescreen.is_changed,
-                         stm::gStmLayoutNo2Name[crr_state.layer.homescreen.state],
-                         &json_tmp);
-    json_object_array_add(json_layer, json_tmp);
-
-    //         {
-    //             "apps": {
-    //                 "is_changed": <bool>,
-    //                 "state": <const char*>
-    //             }
-    //         },
-    HMI_DEBUG("wm", "apps state (is_changed:%d state:%d:%s)",
-              crr_state.layer.apps.is_changed,
-              crr_state.layer.apps.state,
-              stm::gStmLayoutNo2Name[crr_state.layer.apps.state]);
-    json_tmp = json_object_new_object();
-    this->addStateToJson("apps",
-                         crr_state.layer.apps.is_changed,
-                         stm::gStmLayoutNo2Name[crr_state.layer.apps.state],
-                         &json_tmp);
-    json_object_array_add(json_layer, json_tmp);
-
-    //         {
-    //             "restriction": {
-    //                 "is_changed": <bool>,
-    //                 "state": <const char*>
-    //             }
-    //         },
-    HMI_DEBUG("wm", "restriction state (is_changed:%d state:%d:%s)",
-              crr_state.layer.restriction.is_changed,
-              crr_state.layer.restriction.state,
-              stm::gStmLayoutNo2Name[crr_state.layer.restriction.state]);
-    json_tmp = json_object_new_object();
-    this->addStateToJson("restriction",
-                         crr_state.layer.restriction.is_changed,
-                         stm::gStmLayoutNo2Name[crr_state.layer.restriction.state],
-                         &json_tmp);
-    json_object_array_add(json_layer, json_tmp);
-
-    //         {
-    //             "on_screen": {
-    //                 "is_changed": <bool>,
-    //                 "state": <const char*>
-    //             }
-    //         },
-    HMI_DEBUG("wm", "on_screen state (is_changed:%d state:%d:%s)",
-              crr_state.layer.on_screen.is_changed,
-              crr_state.layer.on_screen.state,
-              stm::gStmLayoutNo2Name[crr_state.layer.on_screen.state]);
-    json_tmp = json_object_new_object();
-    this->addStateToJson("on_screen",
-                         crr_state.layer.on_screen.is_changed,
-                         stm::gStmLayoutNo2Name[crr_state.layer.on_screen.state],
-                         &json_tmp);
-    json_object_array_add(json_layer, json_tmp);
-
-    // Add json array of layer
-    json_object_object_add(*json_out, "layers", json_layer);
+    // Check policy
+    this->checkPolicyEntry((event_no | category_no | area_no), 0, notify_state);
 
     return 0;
 }
@@ -445,22 +552,6 @@ int PolicyManager::inputJsonFilie(const char* file, json_object** obj) {
     json_tokener_free(tokener);
 
     return ret;
-}
-
-void PolicyManager::addStateToJson(
-  const char* key, int is_changed, const char* state, json_object** json_out) {
-    if ((nullptr == key) || (nullptr == state) || (nullptr == json_out)) {
-        HMI_ERROR("wm:pm", "Argument is nullptr!!!");
-        return;
-    }
-
-    json_object* json_obj = json_object_new_object();
-    json_object_object_add(json_obj, "is_changed", json_object_new_boolean(is_changed));
-    if (is_changed) {
-        HMI_DEBUG("wm:pm", "%s: state changed (%s)", key, state);
-        json_object_object_add(json_obj, "state", json_object_new_string(state));
-    }
-    json_object_object_add(*json_out, key, json_obj);
 }
 
 std::vector<std::string> PolicyManager::parseString(std::string str, char delimiter) {
