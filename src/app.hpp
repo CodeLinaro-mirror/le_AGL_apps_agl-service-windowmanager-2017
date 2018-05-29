@@ -247,6 +247,8 @@ struct App {
    void do_enddraw(unsigned sequence_number);
    void process_request();
    void set_timer();
+   void stop_timer();
+   const char *check_surface_exist(unsigned req_num, const char *drawing_name);
 
    void activate(int id);
    void deactivate(int id);
@@ -259,9 +261,8 @@ struct App {
 
    // The following function is temporary.
    // Then will be removed when layermanager is finished
-   void lm_layout_change(unsigned req, const char* drawing_name);
+   void lm_layout_change(unsigned req_num, const char* drawing_name);
    void lm_enddraw(const char* drawing_name);
-   const char *lm_check_surface_exist(unsigned req, const char *drawing_name);
 };
 
 }  // namespace wm
