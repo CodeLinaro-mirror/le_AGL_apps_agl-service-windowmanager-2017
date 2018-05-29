@@ -41,6 +41,7 @@ struct WMAction
     std::string appid;
     std::string role;
     std::string area;
+    bool visible;
     bool end_draw_finished;
 };
 
