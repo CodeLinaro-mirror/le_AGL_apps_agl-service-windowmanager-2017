@@ -261,7 +261,7 @@ struct App {
    // Then will be removed when layermanager is finished
    void lm_layout_change(unsigned req, const char* drawing_name);
    void lm_enddraw(const char* drawing_name);
-   const char *check_surface_exist(unsigned req, const char *drawing_name);
+   const char *lm_check_surface_exist(unsigned req, const char *drawing_name);
 };
 
 }  // namespace wm
