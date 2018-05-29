@@ -124,8 +124,10 @@ void App::timerHandler()
 {
     unsigned seq = app_list.currentSequenceNumber();
     HMI_SEQ_DEBUG(seq, "Timer expired remove Request");
+    app_list.req_dump();
     app_list.removeRequest(seq);
     app_list.next();
+    app_list.req_dump();
     if (app_list.haveRequest())
     {
         this->process_request();
@@ -407,11 +409,11 @@ void App::layout_commit()
 
 void App::set_timer(){
     HMI_SEQ_DEBUG(app_list.currentSequenceNumber(), "Timer set activate");
-    if (timer_ev_src != nullptr)
+    if (timer_ev_src == nullptr)
     {
         // firsttime set into sd_event
         int ret = sd_event_add_time(afb_daemon_get_event_loop(), &timer_ev_src,
-                                    CLOCK_REALTIME, time(NULL) + TIME_OUT, 0, processTimerHandler, this);
+                                    CLOCK_REALTIME, time(NULL) * (1000000UL) + TIME_OUT, 0, processTimerHandler, this);
         if (ret < 0)
         {
             HMI_ERROR("wm", "Could't set timer");
@@ -420,7 +422,7 @@ void App::set_timer(){
     else
     {
         // update timer limitation after second time
-        sd_event_source_set_time(timer_ev_src, time(NULL) + TIME_OUT);
+        sd_event_source_set_time(timer_ev_src, time(NULL) * (1000000UL) + TIME_OUT);
         sd_event_source_set_enabled(timer_ev_src, SD_EVENT_ONESHOT);
     }
 }
@@ -989,6 +991,8 @@ void App::api_enddraw(char const *appid, char const *drawing_name)
         // do task for endDraw
         //this->stop_timer();
         this->do_enddraw(current_seq);
+
+        this->stop_timer();
 
         app_list.removeRequest(current_seq);
         HMI_SEQ_INFO(current_seq, "Finish request");
