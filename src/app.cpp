@@ -711,7 +711,7 @@ void App::api_deactivate_surface(char const *appid, char const *drawing_name, co
 
     std::string id = appid;
 
-    if(app_list.contains(id)){
+    if(!app_list.contains(id)){
         reply("app doesn't request 'requestSurface' yet");
         return;
     }
