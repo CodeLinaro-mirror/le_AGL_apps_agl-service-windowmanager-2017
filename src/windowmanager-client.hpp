@@ -21,15 +21,18 @@
 #include <string>
 #include <unordered_map>
 
-extern "C" {
+extern "C"
+{
 #define AFB_BINDING_VERSION 2
 #include <afb/afb-binding.h>
 }
 
-namespace wm {
+namespace wm
+{
 
-class WMClient {
-public:
+class WMClient
+{
+  public:
     WMClient();
     WMClient(const std::string &appid, unsigned layerID, unsigned surfaceID, const std::string &role);
     WMClient(const std::string &appid, const std::string &role);
@@ -46,13 +49,13 @@ public:
     std::string id;
     std::vector<std::string> roles;
 #if GTEST_ENABLED
-// This is for unit test. afb_make_event occurs sig11 if call not in afb-binding
+    // This is for unit test. afb_make_event occurs sig11 if call not in afb-binding
     std::unordered_map<std::string, std::string> event_list;
 #else
     std::unordered_map<std::string, struct afb_event> event_list;
 #endif
     //std::vector<Task *> requestingTask;
 };
-}
+} // namespace wm
 
 #endif

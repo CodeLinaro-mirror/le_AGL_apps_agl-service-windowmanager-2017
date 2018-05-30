@@ -20,7 +20,8 @@
 #include <string>
 #include <vector>
 
-namespace wm{
+namespace wm
+{
 
 enum Task
 {
@@ -58,6 +59,6 @@ struct WMRequest
     std::vector<struct WMAction> sync_draw_req;
 };
 
-}
+} // namespace wm
 
 #endif //WMREQUEST_HPP
