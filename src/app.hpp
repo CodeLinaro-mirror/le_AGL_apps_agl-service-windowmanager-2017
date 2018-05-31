@@ -232,6 +232,7 @@ struct App
     // Do not use this function
     //static int processTimerHandler(sd_event_source *s, uint64_t usec, void *userdata);
     void timerHandler();
+    void removeClient(const std::string &appid);
 
   private:
     optional<int> lookup_id(char const *name);
