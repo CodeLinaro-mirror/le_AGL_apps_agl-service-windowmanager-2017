@@ -21,7 +21,7 @@
 #include <map>
 #include <memory>
 //#include <experimental/optional>
-#include "windowmanager-client.hpp"
+#include "wm-client.hpp"
 #include "request.hpp"
 
 namespace wm

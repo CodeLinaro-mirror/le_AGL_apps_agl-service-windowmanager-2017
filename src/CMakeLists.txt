@@ -44,7 +44,7 @@ add_library(${TARGETS_WM} MODULE
    config.cpp
    config.hpp
    policy.hpp
-   windowmanager-client.cpp
+   wm-client.cpp
    applist.cpp
    request.cpp)
 

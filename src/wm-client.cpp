@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "windowmanager-client.hpp"
+#include "wm-client.hpp"
 #include "hmi-debug.h"
 
 #define INVALID_SURFACE_ID 0

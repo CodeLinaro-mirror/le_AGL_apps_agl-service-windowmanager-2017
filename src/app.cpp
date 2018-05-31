@@ -35,7 +35,7 @@
 #include <regex>
 #include <thread>
 
-#include "windowmanager-client.hpp"
+#include "wm-client.hpp"
 #include "applist.hpp"
 
 extern "C"
