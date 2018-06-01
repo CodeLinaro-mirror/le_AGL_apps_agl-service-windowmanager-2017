@@ -253,6 +253,7 @@ struct App {
    void surface_removed(uint32_t surface_id);
 
    void setAccelPedalPos(double val);
+   void updateWindowResource(json_object* json_out);
 
 private:
    PolicyManager pm_;
