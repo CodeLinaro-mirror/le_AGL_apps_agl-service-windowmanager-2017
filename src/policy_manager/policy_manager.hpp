@@ -25,6 +25,7 @@
 struct json_object;
 struct sd_event;
 
+
 class PolicyManager {
 
 public:
@@ -33,8 +34,14 @@ public:
 
     using Handler = std::function<void(json_object *)>;
 
+    typedef struct {
+        Handler  onStateTransitioned;
+        Handler  onError;
+    } CallbackTable;
+
     int initialize();
-    int inputEvent(json_object* json_in, PolicyManager::Handler notify_state);
+    void registerCallback(CallbackTable callback_table);
+    int inputEvent(json_object* json_in);
     std::string roleToCategory(const char* role);
 
 private:
