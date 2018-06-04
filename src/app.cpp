@@ -860,10 +860,6 @@ void App::api_activate_surface(char const *appid, char const *drawing_name, char
 
     auto client = app_list.lookUpClient(id);
 
-    // test
-    HMI_DEBUG("wm", "test");
-    client->emitError(WM_CLIENT_ERROR_EVENT::UNKNOWN_ERROR);
-
     /*
    * Queueing Phase
    */
