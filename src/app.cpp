@@ -123,7 +123,7 @@ processTimerHandler(sd_event_source *s, uint64_t usec, void *userdata)
 void App::timerHandler()
 {
     unsigned seq = app_list.currentSequenceNumber();
-    HMI_SEQ_DEBUG(seq, "Timer expired remove Request");
+    HMI_SEQ_DEBUG(seq, "Timer expired, remove Request");
     app_list.req_dump();
     app_list.removeRequest(seq);
     app_list.next();
