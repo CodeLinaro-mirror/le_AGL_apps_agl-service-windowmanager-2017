@@ -125,7 +125,7 @@ activated, and only disable surfaces on layers the are above the
 currently used layer.
 
 It is possible to deactivate these surfaces on lower layers explicitly
-using the `DeactivateSurface` API call.
+using the `releaseWindowResource` API call.
 
 <div id="Surfaces"></div>
 
@@ -469,13 +469,13 @@ This is the public interface of the class `LibWindowmanager`.
            Event_FlushDraw,
         };
 
-        int init(int port, char const *token);
+        int registerMyApplication(int port, char const *token);
 
         // Window manager API
         int requestSurface(json_object *object);
         int requestSurfaceXDG(json_object *object);
-        int activateSurface(json_object *object);
-        int deactivateSurface(json_object *object);
+        int allocateWindowResource(json_object *object);
+        int releaseWindowResource(json_object *object);
         int endDraw(json_object *object);
         int getDisplayInfo(json_object *object);
         int getAreaInfo(json_object *in_obj, json_object *out_obj);
@@ -484,6 +484,10 @@ This is the public interface of the class `LibWindowmanager`.
 
         void set_event_handler(enum EventType et, handler_fun f);
 
+        // This API is old, please use new API.
+        THIS_FUNCTION_IS_DEPRECATED(int init(int port, char const *token));
+        THIS_FUNCTION_IS_DEPRECATED(int activateSurface(json_object *object));
+        THIS_FUNCTION_IS_DEPRECATED(int deactivateSurface(json_object *object));
     };
 
 <div id="Methods"></div>
@@ -491,7 +495,7 @@ This is the public interface of the class `LibWindowmanager`.
 Methods
 -------
 
-### init(int port, char const *token)
+### registerMyApplication(int port, char const *token)
 
 Initialize the Binding communication.
 
@@ -518,9 +522,9 @@ It will return `surface id` xdglauncher uses, and
 `-errno` on failure. Additionally, on the standard error, messages are
 logged to help debugging the issue.
 
-### activateSurface(json_object *object)
+### allocateWindowResource(json_object *object)
 
-**args: `{ 'kKeyDrawingName': 'application name', 'kKeyDrawingArea': 'layout'  }`**
+**args: `{ 'kKeyDrawingName': 'application name', 'kKeyDrawingArea': 'layout'  }`**  
 This method is mainly intended for *manager* applications that control
 other applications (think an application manager or the *HomeScreen*).
 It instructs the window manager to activate the surface with the given
@@ -529,9 +533,9 @@ It instructs the window manager to activate the surface with the given
 This method only is effective after the actual window or surface was
 created by the application.
 
-### deactivateSurface(json_object *object)
+### releaseWindowResource(json_object *object)
 
-**args: `{ 'kKeyDrawingName': 'application name' }`**
+**args: `{ 'kKeyDrawingName': 'application name' }`**  
 This method is mainly intended for *manager* applications that control other applications.
 In adition, this is for applications that overrides other applications such like popup message.
 In this case, popup surface requests to be hidden. It instructs the window manager to deactivate the surface associated with the given label. Note, that deactivating a surface also means to implicitly activate another (the last active or if not available *main surface* or *HomeScreen*.)
@@ -563,7 +567,7 @@ It outputs the display information for json_object in the argument as follows:
   `{"width_pixel": int value of width[pixel], "height_pixel": int value of height[pixel],
     "width_mm": int value of width[mm], "height_mm": int value of height[mm]}`
 
-It should be called after calling init().
+It should be called after calling registerMyApplication().
 It should not be called in the event handler because it occurs hang-up.
 
 #### NOTE
@@ -587,7 +591,7 @@ It outputs the area information for json_object in the 2nd argument as follows:
   `{"x": int value of x-coordinate, "y": int value of y-coordinate,
     "width": int value of width, "height": int value of height}`
 
-It should be called after calling activateSurface().
+It should be called after calling allocateWindowResource().
 It should not be called in the event handler because it occurs hang-up.
 
 #### NOTE
@@ -613,6 +617,23 @@ event is targeted at.
 See Section [Events](#_events) for more detailed information about event
 delivery to client applications.
 
+### init(int port, char const *token)
+
+This method is same with `registerMyApplication(int port, char const *token)`,
+but this method is deprecated, so please use `registerMyApplication`.
+
+### activateSurface(json_object *object)
+
+**args: `{ 'kKeyDrawingName': 'application name', 'kKeyDrawingArea': 'layout'  }`**  
+This method is same with `allocateWindowResource(json_object *object)`,
+but this method is deprecated, so please use `allocateWindowResource`.
+
+### deactivateSurface(json_object *object)
+
+**args: `{ 'kKeyDrawingName': 'application name' }`**  
+This method is same with `releaseWindowResource(json_object *object)`,
+but this method is deprecated, so please use `releaseWindowResource`.
+
 <div id="Errors"></div>
 
 Errors
@@ -632,7 +653,7 @@ Usage
 
 ### Initialization of LibWindowmanager
 
-Before usage of the LibWindowmanager, the method `init()` must be
+Before usage of the LibWindowmanager, the method `registerMyApplication()` must be
 called once, it will return `-errno` in case of an error and log
 diagnostic messages to stderr.
 
