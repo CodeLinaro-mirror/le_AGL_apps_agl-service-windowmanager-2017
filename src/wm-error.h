@@ -26,11 +26,14 @@ typedef enum WINDOWMANAGER_ERROR
     REQ_REJECTED,
     REQ_DROPPED,
     TIMEOUT_EXPIRED,
+    NOT_REGISTERED,
+    LAYOUT_CHANGE_FAIL,
     UNKNOWN,
     ERR_MAX = UNKNOWN
-} WMError;
+}
+WMError;
 
-static const char *errorDescription(WMError enum_error_number);
+const char *errorDescription(WMError enum_error_number);
 
 }
 #endif // WINDOW_MANAGER_ERROR
