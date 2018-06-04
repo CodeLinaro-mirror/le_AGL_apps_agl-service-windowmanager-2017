@@ -45,6 +45,7 @@ add_library(${TARGETS_WM} MODULE
    config.hpp
    policy.hpp
    wm-client.cpp
+   wm-error.cpp
    applist.cpp
    request.cpp)
 
