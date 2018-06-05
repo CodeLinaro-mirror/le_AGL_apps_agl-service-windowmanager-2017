@@ -5,6 +5,10 @@
             "role": "homescreen"
         },
         {
+            "name": "Launcher",
+            "role": "launcher"
+        },
+        {
             "name": "Music",
             "role": "music"
         },
