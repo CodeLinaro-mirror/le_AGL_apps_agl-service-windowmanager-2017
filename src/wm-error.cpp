@@ -30,6 +30,8 @@ static const char *errorDescription(WMError enum_error_number)
             return "Request is dropped, because the high priority request is done";
         case TIMEOUT_EXPIRED:
             return "Request is dropped, due to time out expiring";
+        case NO_ENTRY:
+            return "No element";
         default:
             return "Unknown error number. Window manager bug.";
     }

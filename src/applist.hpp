@@ -65,13 +65,13 @@ class AppList
     struct WMTrigger getRequest(unsigned req_num);
     const std::vector<struct WMAction> &getActions(unsigned req_num);
 
-    void client_dump();
-    void req_dump();
+    void clientDump();
+    void reqDump();
 
   private:
     std::vector<WMRequest> req_list;
-    std::unordered_map<std::string, std::shared_ptr<WMClient>> client_list;
-    unsigned current_seq;
+    std::unordered_map<std::string, std::shared_ptr<WMClient>> app2client;
+    unsigned current_req;
 };
 
 } // namespace wm
