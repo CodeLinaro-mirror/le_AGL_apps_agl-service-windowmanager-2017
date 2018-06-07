@@ -121,6 +121,14 @@ enum stm_layout_ {
     gStmLayoutNoRestrictionSplitSub,
 };
 
+enum stm_layer_ {
+    gStmLayerNoHomescreen = 0,
+    gStmLayerNoApps,
+    gStmLayerNoRestriction,
+    gStmLayerNoOnScreen,
+
+    gStmLayerNoNum,
+};
 
 extern const char* gStmEventName[];
 extern const int gStmEventNo[];
@@ -128,6 +136,8 @@ extern const char* gStmCategoryName[];
 extern const int gStmCategoryNo[];
 extern const char* gStmAreaName[];
 extern const int gStmAreaNo[];
+extern const char* gStmLayerName[];
+extern const int gStmLayerNo[];
 
 // String for state
 extern const char* gStmParkingBrakeStateNo2Name[];
@@ -159,7 +169,8 @@ typedef struct {
     stm_base_state lamp;
     stm_base_state lightstatus_brake;
     stm_base_state restriction_mode;
-    stm_layer_state layer;
+    stm_base_state layer[gStmLayerNoNum];
+//    stm_layer_state layer;
 } stm_state_t;
 
 
