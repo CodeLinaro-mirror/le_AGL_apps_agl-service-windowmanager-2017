@@ -166,6 +166,13 @@ bool AppList::setAction(unsigned req_num, const struct WMAction &action)
     return result;
 }
 
+/**
+ * Note:
+ * This function set action with parameters.
+ * if visible is true, it means app should be visible, so enddraw_finished parameter should be false.
+ * otherwise (visible is false) app should be invisible. Then enddraw_finished param is set to true.
+ * This function doesn't support actions for focus yet.
+ */
 bool AppList::setAction(unsigned req_num, const string &appid, const string &role, const string &area, bool visible)
 {
     bool result = false;
@@ -175,7 +182,7 @@ bool AppList::setAction(unsigned req_num, const string &appid, const string &rol
         {
             continue;
         }
-        bool edraw_f = false;
+        bool edraw_f = (visible) ? false : true;
         WMAction action{appid, role, area, visible, edraw_f};
 
         x.sync_draw_req.push_back(action);

@@ -758,6 +758,14 @@ void App::lm_layout_change(const char *drawing_name)
                         std::string str_area_sub = std::string(kNameLayoutSplit) + "." + std::string(kNameAreaSub);
                         compositor::rect area_rect_main = this->area_info[state.main];
                         compositor::rect area_rect_sub = this->area_info[*surface_id];
+                        // >>> HACK
+                        HMI_WARNING("wm", "HACK!!!");
+                        std::string hack_appid = "hack";
+                        std::string hack_role = main;
+                        std::string hack_area = str_area_main;
+                        g_app_list.setAction(g_app_list.currentSequenceNumber(), hack_appid, hack_role, hack_area, true);
+                        g_app_list.setEndDrawFinished(g_app_list.currentSequenceNumber(), hack_appid, hack_role); // This process is illegal
+                        // >>> HACK
                         this->emit_syncdraw(main.c_str(), str_area_main.c_str(),
                                             area_rect_main.x, area_rect_main.y,
                                             area_rect_main.w, area_rect_main.h);
