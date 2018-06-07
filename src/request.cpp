@@ -24,7 +24,7 @@ using std::string;
 WMRequest::WMRequest() {}
 
 WMRequest::WMRequest(string appid, string role, string area, Task task)
-    : seq_num(0),
+    : req_num(0),
       trigger{appid, role, area, task},
       sync_draw_req(0)
 {
@@ -36,7 +36,7 @@ WMRequest::~WMRequest()
 
 WMRequest::WMRequest(const WMRequest &obj)
 {
-    this->seq_num = obj.seq_num;
+    this->req_num = obj.req_num;
     this->trigger = obj.trigger;
     this->sync_draw_req = obj.sync_draw_req;
 }
