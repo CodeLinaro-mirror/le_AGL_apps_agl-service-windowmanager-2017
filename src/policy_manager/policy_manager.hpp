@@ -82,6 +82,9 @@ private:
     // Load role.db
     int loadRoleDb();
 
+    // Load layout.db
+    int loadLayoutDb();
+
     const char* getStringFromJson(json_object* obj, const char* key);
     int inputJsonFilie(const char* file, json_object** obj);
     std::vector<std::string> parseString(std::string str, char delimiter);
