@@ -1266,6 +1266,11 @@ char const *App::api_request_surface(char const *appid, char const *drawing_name
     return nullptr;
 }
 
+void App::api_set_role(char const *appid, char const *drawing_name, unsigned pid){
+    std::string id = appid;
+    std::string role = drawing_name;
+}
+
 result<json_object *> App::api_get_display_info()
 {
     // Check controller
