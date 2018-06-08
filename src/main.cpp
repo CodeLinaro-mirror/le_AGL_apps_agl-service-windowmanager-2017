@@ -542,8 +542,6 @@ void windowmanager_wm_subscribe(afb_req req) noexcept
             return;
         }
         afb_req_success(req, NULL, "success");
-
-        g_afb_instance->app.subscribeEventForApp(afb_req_get_application_id(req), req, event_name);
     }
     catch (std::exception &e)
     {
