@@ -39,6 +39,7 @@ const int gStmEventNo[] = {
 };
 
 const char* gStmCategoryName[] = {
+    "none",
     "homescreen",
     "map",
     "general",
@@ -49,6 +50,7 @@ const char* gStmCategoryName[] = {
 };
 
 const int gStmCategoryNo[] = {
+    STM_CTG_NO_NONE,
     STM_CTG_NO_HOMESCREEN,
     STM_CTG_NO_MAP,
     STM_CTG_NO_GENERAL,
@@ -132,7 +134,8 @@ const char* gStmLayoutNo2Name[] = {
     "restriction.split.sub",
 };
 
-const char* gStmLayerNo2Name[] = {
+const char* gStmLayerName[] = {
+    "none",
     "homescreen",
     "apps",
     "restriction",
