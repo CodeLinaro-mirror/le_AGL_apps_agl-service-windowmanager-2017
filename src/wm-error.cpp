@@ -34,6 +34,8 @@ const char *errorDescription(WMError enum_error_number)
             return "Request is dropped, due to time out expiring";
         case LAYOUT_CHANGE_FAIL:
             return "Layout change fails, due to some reasons";
+        case NO_ENTRY:
+            return "No element";
         default:
             return "Unknown error number. Window manager bug.";
     }

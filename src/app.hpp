@@ -264,7 +264,7 @@ struct App
 
     WMError do_transition(unsigned sequence_number);
 
-    void do_enddraw(unsigned sequence_number);
+    void do_enddraw(unsigned req_num);
     void process_request();
     void set_timer();
     void stop_timer();
