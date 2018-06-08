@@ -39,16 +39,16 @@ class WMClient
 {
   public:
     WMClient();
-    WMClient(const std::string &appid, unsigned layerID, unsigned surfaceID, const std::string &role);
+    WMClient(const std::string &appid, unsigned layer, unsigned surface, const std::string &role);
     WMClient(const std::string &appid, const std::string &role);
     virtual ~WMClient();
 
     std::string appID() const;
     unsigned surfaceID(const std::string &role) const;
     unsigned layerID() const;
-    void registerLayer(unsigned layerID);
+    void registerLayer(unsigned layer);
     bool addSurface(const std::string& role, unsigned surface);
-    bool removeSurfaceIfExist(unsigned surfaceID);
+    bool removeSurfaceIfExist(unsigned surface);
     bool removeRole(const std::string& role);
 
     bool subscribe(afb_req req, const std::string &event_name);
