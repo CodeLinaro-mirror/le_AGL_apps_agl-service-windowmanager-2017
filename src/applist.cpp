@@ -110,7 +110,12 @@ WMError AppList::lookUpFloatingSurface(unsigned pid, unsigned *surface)
 
 WMError AppList::lookUpFloatingSurface(const std::string &appid, unsigned *surface)
 {
+    HMI_ERROR("wm", "This function is not implemented");
     return WMError::SUCCESS;
+}
+
+void addFloatingClient(const std::string &appid, unsigned layer, const std::string &role)
+{
 }
 
 WMError AppList::appendRole(const std::string &id, const std::string &role, unsigned surface)

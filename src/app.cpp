@@ -1314,7 +1314,7 @@ bool App::api_set_role(char const *appid, char const *drawing_name, unsigned pid
     }
     if(wm_err != WMError::SUCCESS){
         HMI_ERROR("wm", "No floating surface for app: %s", id.c_str());
-        //app_list->addFloatingClient(id, *lid, role);
+        app_list->addFloatingClient(id, *lid, role);
         HMI_NOTICE("wm", "%s : Waiting for surface creation", id.c_str());
         return ret;
     }
