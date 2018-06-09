@@ -25,19 +25,12 @@ using std::vector;
 namespace wm
 {
 
-struct FloatingSurface{
-    unsigned surface_id;
-    unsigned pid;
-};
-
 AppList::AppList()
     : req_list(0),
       app2client(0),
       current_req(1)
 {
 }
-
-AppList::~AppList() {}
 
 void AppList::addClient(const string &appid, const string &role)
 {

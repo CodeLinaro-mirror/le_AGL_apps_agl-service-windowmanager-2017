@@ -30,14 +30,18 @@ namespace wm
 /* using std::experimental::nullopt;
 using std::experimental::optional; */
 
-struct FloatingSurface;
+struct FloatingSurface
+{
+    unsigned surface_id;
+    unsigned pid;
+};
 
 class AppList
 {
   public:
     AppList();
-    virtual ~AppList();
-    AppList(const AppList &obj) = delete;
+    virtual ~AppList() = default;
+    AppList(const AppList &obj);
 
     // Client Database Interface
     void addClient(const std::string &appid, const std::string &role);
