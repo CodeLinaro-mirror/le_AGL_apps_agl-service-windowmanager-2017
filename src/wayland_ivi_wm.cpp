@@ -617,6 +617,7 @@ void controller::surface_stats_received(struct surface *s, uint32_t surface_id,
     HMI_DEBUG("wm", "compositor::surface %s @ %d f %u pid %u",
               __func__, surface_id, frame_count, pid);
     this->sprops[s->id].id = pid;
+    this->chooks->surface_properties(surface_id, pid);
 }
 
 void controller::surface_created(uint32_t id)
