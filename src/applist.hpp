@@ -20,9 +20,9 @@
 #include <string>
 #include <map>
 #include <memory>
-#include "wm-client.hpp"
+#include "wm_client.hpp"
 #include "request.hpp"
-#include "wm-error.h"
+#include "wm_error.hpp"
 
 namespace wm
 {
