@@ -18,8 +18,6 @@
 #include "wm_client.hpp"
 #include "hmi-debug.h"
 
-#define INVALID_SURFACE_ID 0
-
 using std::string;
 using std::vector;
 

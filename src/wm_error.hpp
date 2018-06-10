@@ -16,6 +16,7 @@
 
 #ifndef WINDOW_MANAGER_ERROR
 #define WINDOW_MANAGER_ERROR
+#define INVALID_SURFACE_ID 0
 
 namespace wm {
 
