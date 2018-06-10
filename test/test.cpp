@@ -3,7 +3,7 @@
 #include <gtest/gtest.h>
 #include <memory>
 #include "applist.hpp"
-#include "wm-client.hpp"
+#include "wm_client.hpp"
 
 // テストグループの定義 TEST_GROUP(group)
 // フィクスチャの準備

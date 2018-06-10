@@ -15,7 +15,7 @@
  */
 
 #include <json-c/json.h>
-#include "wm-client.hpp"
+#include "wm_client.hpp"
 #include "hmi-debug.h"
 
 #define INVALID_SURFACE_ID 0
