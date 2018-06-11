@@ -537,7 +537,7 @@ void controller::create_screen(struct wl_output *output)
 void controller::get_surface_properties(uint32_t surface_id, int param)
 {
     if(param == 0){
-        param = IVI_WM_PARAM_OPACITY | IVI_WM_PARAM_VISIBILITY | IVI_WM_PARAM_SIZE;
+        //param = IVI_WM_PARAM_OPACITY | IVI_WM_PARAM_VISIBILITY | IVI_WM_PARAM_SIZE;
     }
     ivi_wm_surface_get(this->proxy.get(), surface_id, param);
 }
@@ -616,7 +616,7 @@ void controller::surface_stats_received(struct surface *s, uint32_t surface_id,
 {
     HMI_DEBUG("wm", "compositor::surface %s @ %d f %u pid %u",
               __func__, surface_id, frame_count, pid);
-    this->sprops[s->id].id = pid;
+    //this->sprops[s->id].id = pid;
     this->chooks->surface_properties(surface_id, pid);
 }
 
