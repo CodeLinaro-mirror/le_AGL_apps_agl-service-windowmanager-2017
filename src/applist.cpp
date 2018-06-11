@@ -22,14 +22,17 @@ using std::shared_ptr;
 using std::string;
 using std::vector;
 
+const static int kReserveReqSize = 10;
+const static int kReserveCLSize = 100;
+
 namespace wm
 {
 
 AppList::AppList()
-    : req_list(0),
-      app2client(0),
-      current_req(1)
+    : current_req(1)
 {
+    req_list.reserve(kReserveReqSize);
+    app2client.reserve(kReserveCLSize);
 }
 
 void AppList::addClient(const string &appid, const string &role)
