@@ -291,7 +291,8 @@ struct App
     void lm_enddraw(const char *drawing_name);
 
   private:
-    std::unique_ptr<wm::AppList> app_list;
+    //std::unique_ptr<wm::AppList> app_list;
+    //AppList *app_list;
 };
 
 } // namespace wm
