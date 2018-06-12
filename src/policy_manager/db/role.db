@@ -17,7 +17,7 @@
     },
     {
         "category": "general",
-        "role": "launcher | poi | music | browser | sdl | settings | mixer | radio | hvac | dashboard | debug | phone",
+        "role": "launcher | poi | music | browser | sdl | settings | mixer | radio | hvac | dashboard | debug | phone | als-meter-demo",
         "area": "normal",
         "description": "For ALS, role:video is moved to category:splitable",
     },
