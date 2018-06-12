@@ -47,6 +47,7 @@ const char* gStmCategoryName[] = {
     "popup",
     "system_alert",
     "restriction",
+    "system",
 };
 
 const int gStmCategoryNo[] = {
@@ -58,6 +59,7 @@ const int gStmCategoryNo[] = {
     STM_CTG_NO_POPUP,
     STM_CTG_NO_SYSTEM_ALERT,
     STM_CTG_NO_RESTRICTION,
+    STM_CTG_NO_SYSTEM,
 };
 
 const char* gStmAreaName[] = {
@@ -132,6 +134,7 @@ const char* gStmLayoutNo2Name[] = {
     "restriction",
     "restriction.split.main",
     "restriction.split.sub",
+    "system",
 };
 
 const char* gStmLayerName[] = {
@@ -314,7 +317,8 @@ int stmTransitionState(int event, stm_state_t* state) {
 
         // Update apps layer
         g_prv_apps_state_car_stop = apps_state;
-        if (STM_TRUE == g_map_is_activated) {
+        if ((STM_TRUE == g_map_is_activated)
+	    && (gStmLayoutNoSystem != apps_state)) {
             g_crr_state.layer[gStmLayerNoApps].state = gStmLayoutNoM1;
             g_crr_state.layer[gStmLayerNoApps].is_changed = STM_TRUE;
         }
@@ -417,6 +421,25 @@ int stmTransitionState(int event, stm_state_t* state) {
                     break;
                 }
                 break;
+            case STM_CTG_NO_SYSTEM:
+                switch (area_no) {
+                case STM_ARA_NO_NORMAL:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoMf:
+                        // nop
+                        break;
+                    default:
+                        g_crr_state.layer[gStmLayerNoApps].state = gStmLayoutNoSystem;
+                        g_crr_state.layer[gStmLayerNoApps].is_changed = STM_TRUE;
+                        break;
+                    }
+                    break;
+                default:
+                    // nop
+                    break;
+                }
+                break;
             case STM_CTG_NO_SPLITABLE:
                 switch (area_no) {
                 case STM_ARA_NO_NORMAL:
@@ -487,6 +510,46 @@ int stmTransitionState(int event, stm_state_t* state) {
             }
             break;
         }
+	else {  // (gStmRestrictionModeStateNoOn == restriction_mode_state)
+            switch (category_no) {
+            case STM_CTG_NO_MAP:
+                switch (area_no) {
+                case STM_ARA_NO_FULL:
+                case STM_ARA_NO_NORMAL:
+                case STM_ARA_NO_SPLIT_MAIN:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoM1:
+                        // nop
+                        break;
+                    default:
+                        g_crr_state.layer[gStmLayerNoApps].state = gStmLayoutNoM1;
+                        g_crr_state.layer[gStmLayerNoApps].is_changed = STM_TRUE;
+                    }
+                    break;
+                }
+                break;
+            case STM_CTG_NO_SYSTEM:
+                switch (area_no) {
+                case STM_ARA_NO_NORMAL:
+                    // Apps layer
+                    switch (apps_state) {
+                    case gStmLayoutNoMf:
+                        // nop
+                        break;
+                    default:
+                        g_crr_state.layer[gStmLayerNoApps].state = gStmLayoutNoSystem;
+                        g_crr_state.layer[gStmLayerNoApps].is_changed = STM_TRUE;
+                        break;
+                    }
+                    break;
+                default:
+                    // nop
+                    break;
+                }
+                break;
+	    }
+	}
     case STM_EVT_NO_DEACTIVATE:
         switch (category_no) {
         default:
