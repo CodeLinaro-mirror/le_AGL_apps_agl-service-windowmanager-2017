@@ -89,6 +89,16 @@
             ]
         },
         {
+            "name": "system",
+            "layer": "apps",
+            "areas": [
+                {
+                    "name": "normal",
+                    "category": "system"
+                }
+            ]
+        },
+        {
             "name": "hs",
             "layer": "homescreen",
             "areas": [
