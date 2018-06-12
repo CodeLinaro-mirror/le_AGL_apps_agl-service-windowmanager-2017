@@ -894,7 +894,6 @@ void App::api_activate_surface(char const *appid, char const *drawing_name, char
         reply("role should be set with surface");
         return;
     }
-    g_app_list.dumpFloatingSurfaces();
     g_app_list.removeFloatingSurface(client->surfaceID(role));
 
     /*
