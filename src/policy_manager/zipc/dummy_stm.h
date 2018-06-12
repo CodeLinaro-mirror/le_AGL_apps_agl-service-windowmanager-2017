@@ -48,6 +48,7 @@
 #define STM_CTG_NO_POPUP        0x0500
 #define STM_CTG_NO_SYSTEM_ALERT 0x0600
 #define STM_CTG_NO_RESTRICTION  0x0700
+#define STM_CTG_NO_SYSTEM       0x0800
 
 // Area number
 #define STM_ARA_NO_FULL                   0x010000
@@ -66,7 +67,7 @@
 
 // Number of events, categories and areas
 #define STM_NUM_EVT 15
-#define STM_NUM_CTG  7
+#define STM_NUM_CTG  8
 #define STM_NUM_ARA  8
 
 // Enum for state
@@ -119,6 +120,7 @@ enum stm_layout_ {
     gStmLayoutNoRestriction,
     gStmLayoutNoRestrictionSplitMain,
     gStmLayoutNoRestrictionSplitSub,
+    gStmLayoutNoSystem,
 };
 
 
