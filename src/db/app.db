@@ -67,7 +67,7 @@
         {
             "name": "Restriction",
             "role": "restriction"
-        }
+        },
         {
             "name": "AlsMeterDemo",
             "role": "als-meter-demo"
