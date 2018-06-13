@@ -133,13 +133,36 @@ shared_ptr<WMClient> AppList::lookUpClient(const string &appid)
  *
  * Returns the number of client stored in the list.
  *
- * @param     string[in] application id(key)
- * @return    WMClient object
- * @attention Must call cantains to check appid is stored before this function.
+ * @param  None
+ * @return The number of client
  */
 int AppList::countClient() const
 {
     return this->app2client.size();
+}
+
+/**
+ * Get AppID with surface and role.
+ *
+ * Returns AppID if found.
+ *
+ * @param     unsigned[in] surfaceID
+ * @param     string[in]   role
+ * @param     bool[in,out] (key)
+ * @return    WMClient object
+ * @attention If AppID is not found, param found will be false.
+ */
+string AppList::getAppID(unsigned surface, const string& role, bool* found) const
+{
+    *found = false;
+    for (const auto &x : this->app2client)
+    {
+        if(x.second->surfaceID(role) == surface){
+            *found = true;
+            return x.second->appID();
+        }
+    }
+    return string("");
 }
 
 // =================== Request Date container API ===================
