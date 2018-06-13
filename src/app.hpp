@@ -263,16 +263,16 @@ struct App
     void emit_invisible(char const *label);
     void emit_visible(char const *label);
 
-    WMError set_request(const std::string &appid, const std::string &role, const std::string &area,
+    WMError setRequest(const std::string &appid, const std::string &role, const std::string &area,
                              Task task, unsigned *req_num);
-    WMError do_transition(unsigned sequence_number);
-    WMError check_policy(unsigned req_num);
-    WMError start_transition(unsigned req_num);
+    WMError doTransition(unsigned sequence_number);
+    WMError checkPolicy(unsigned req_num);
+    WMError startTransition(unsigned req_num);
 
+    void setTimer();
+    void stopTimer();
+    void processRequest();
     void do_enddraw(unsigned req_num);
-    void process_request();
-    void set_timer();
-    void stop_timer();
     const char *check_surface_exist(const char *drawing_name);
 
     void activate(int id);
