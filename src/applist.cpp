@@ -25,11 +25,16 @@ using std::vector;
 namespace wm
 {
 
+const static int kReserveClientSize = 100;
+const static int kReserveReqSize    = 10;
+
 AppList::AppList()
-    : req_list(0),
-      app2client(0),
+    : req_list(),
+      app2client(),
       current_req(1)
 {
+    app2client.reserve(kReserveClientSize);
+    req_list.reserve(kReserveReqSize);
 }
 
 AppList::~AppList() {}
