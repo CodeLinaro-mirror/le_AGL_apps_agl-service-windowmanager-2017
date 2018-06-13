@@ -36,6 +36,8 @@ const char *errorDescription(WMError enum_error_number)
             return "Layout change fails, due to some reasons";
         case NO_ENTRY:
             return "No element";
+        case NO_LAYOUT_CHANGE:
+            return "No layout change(deactivate only)";
         default:
             return "Unknown error number. Window manager bug.";
     }
