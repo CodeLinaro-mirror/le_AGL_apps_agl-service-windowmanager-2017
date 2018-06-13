@@ -263,6 +263,8 @@ struct App
     void emit_invisible(char const *label);
     void emit_visible(char const *label);
 
+    WMError set_request(const std::string &appid, const std::string &role, const std::string &area,
+                             Task task, unsigned *req_num);
     WMError do_transition(unsigned sequence_number);
     WMError check_policy(unsigned req_num);
     WMError start_transition(unsigned req_num);
