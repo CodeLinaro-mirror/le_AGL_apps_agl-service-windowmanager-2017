@@ -38,7 +38,7 @@ typedef struct WMClientCtxt
     WMClientCtxt(const char *appName, const char* appRole)
     {
         name = appName;
-        role = role;
+        role = appRole;
     }
 } WMClientCtxt;
 
