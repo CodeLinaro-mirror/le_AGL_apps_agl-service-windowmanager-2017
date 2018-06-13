@@ -39,7 +39,7 @@ class AppList
     AppList(const AppList &obj) = delete;
 
     // Client Database Interface
-    /* TODO: consider, which is better WMClient as parameter?
+    /* TODO: consider, which is better WMClient as parameter or not
        If the WMClient should be more flexible, I think this param should be WMClient class
     */
     void addClient(const std::string &appid, unsigned layer, unsigned surface, const std::string &role);
