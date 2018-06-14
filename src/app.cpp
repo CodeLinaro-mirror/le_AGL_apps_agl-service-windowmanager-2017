@@ -124,12 +124,7 @@ void App::timerHandler()
     HMI_SEQ_DEBUG(req_num, "Timer expired remove Request");
     g_app_list.reqDump();
     g_app_list.removeRequest(req_num);
-    g_app_list.next();
-    g_app_list.reqDump();
-    if (g_app_list.haveRequest())
-    {
-        this->processRequest();
-    }
+    this->processNextRequest();
 }
 
 void App::removeClient(const std::string &appid)
@@ -360,7 +355,7 @@ void App::surface_set_layout(int surface_id, optional<int> sub_surface_id)
         h = this->controller->output_size.h + 1 + h;
     }
 
-    if (sub_surface_id)
+    /* if (sub_surface_id)
     {
         if (o_layer_id != this->layers.get_layer_id(*sub_surface_id))
         {
@@ -397,7 +392,7 @@ void App::surface_set_layout(int surface_id, optional<int> sub_surface_id)
         this->area_info[*sub_surface_id].y = y;
         this->area_info[*sub_surface_id].w = w;
         this->area_info[*sub_surface_id].h = h;
-    }
+    } */
 
     HMI_DEBUG("wm", "surface_set_layout for surface %u on layer %u", surface_id,
               layer_id);
@@ -565,7 +560,7 @@ WMError App::lm_layout_change(const struct WMAction &action)
 
 WMError App::doTransition(unsigned req_num)
 {
-    HMI_SEQ_DEBUG(req_num, "check next state");
+    HMI_SEQ_DEBUG(req_num, "check policy");
     WMError ret = this->checkPolicy(req_num);
     if (ret != WMError::SUCCESS)
     {
@@ -641,6 +636,37 @@ WMError App::checkPolicy(unsigned req_num)
         }
     }
     // >>>> This will be removed
+
+    /*  get new status from Policy Manager */
+    if (can_split)
+    {
+        // Get current visible role
+        std::string add_role = this->lookup_name(state.main).value();
+        // Set next area
+        std::string add_area = std::string(kNameLayoutSplit) + "." + std::string(kNameAreaMain);
+        // Change request area
+        req_area = std::string(kNameLayoutSplit) + "." + std::string(kNameAreaSub);
+        // set another action
+        std::string add_name = "navigation";
+
+        HMI_SEQ_INFO(req_num, "Additional split app %s, role: %s, area: %s", add_name.c_str(), add_role.c_str(), add_area.c_str());
+        // Set split action
+        bool visible = true;
+        bool end_draw_finished = false;
+        WMAction new_act{add_name, add_role, add_area, visible, end_draw_finished};
+        WMError ret = g_app_list.setAction(req_num, new_act);
+        if (ret != WMError::SUCCESS)
+        {
+            HMI_SEQ_ERROR(req_num, "Failed to set action");
+            return ret;
+        }
+        g_app_list.reqDump();
+    }
+    }
+    // >>>> This will be removed
+
+    // Set invisible task
+    this->setInvisibleTask(trigger.role, can_split);
 
     /*  get new status from Policy Manager */
     HMI_SEQ_NOTICE(req_num, "ATM, Policy manager does't exist, then set WMAction as is");
@@ -1060,33 +1086,56 @@ void App::lm_enddraw(const char *drawing_name)
     }
 }
 
-void App::do_enddraw(unsigned req_num)
+WMError App::doEndDraw(unsigned req_num)
 {
     // get actions
     bool found;
     auto actions = g_app_list.getActions(req_num, &found);
+    WMError ret = WMError::SUCCESS;
     if (!found)
     {
-        WMError err = WMError::NO_ENTRY;
-        HMI_SEQ_ERROR(req_num, errorDescription(err));
-        return;
+        ret = WMError::NO_ENTRY;
+        return ret;
     }
 
     HMI_SEQ_INFO(req_num, "do endDraw");
+    // layout change and make it visible
+
+    // Temporary action
+    /* auto itr = actions.cend();
+    this->currentAppInvisible(itr->role); */
 
     for (const auto &act : actions)
     {
+        // layout change
+        if(!g_app_list.contains(act.appid)){
+            ret = WMError::NOT_REGISTERED;
+        }
+        ret = this->layoutChange(act);
+        if(ret != WMError::SUCCESS)
+        {
+            HMI_SEQ_WARNING(req_num, "Failed to manipulate surfaces while state change : %s", errorDescription(ret));
+            return ret;
+        }
+        ret = this->visibilityChange(act);
+        if (ret != WMError::SUCCESS)
+        {
+            HMI_SEQ_WARNING(req_num, "Failed to manipulate surfaces while state change : %s", errorDescription(ret));
+            return ret;
+        }
         HMI_SEQ_DEBUG(req_num, "visible %s", act.role.c_str());
-        this->lm_enddraw(act.role.c_str());
+        //this->lm_enddraw(act.role.c_str());
     }
 
     HMI_SEQ_INFO(req_num, "emit flushDraw");
-    /*     do
+
+    for(const auto &act_flush : actions)
     {
-        // emit flush Draw
-        //emitFlushDrawToAll(&g_app_list, req_num);
-        // emit status change event
-    } while (!g_app_list.requestFinished());*/
+        if(act_flush.visible)
+        {
+            this->emit_flushdraw(act_flush.role.c_str());
+        }
+    }
 }
 
 void App::processRequest()
@@ -1094,44 +1143,171 @@ void App::processRequest()
     unsigned req = g_app_list.currentRequestNumber();
     HMI_SEQ_DEBUG(req, "Do next request");
     WMError rc = doTransition(req);
-    if(rc != WMError::SUCCESS){
+    if(rc != WMError::SUCCESS)
+    {
         HMI_SEQ_ERROR(req, errorDescription(rc));
     }
 }
 
+WMError App::setSurfaceSize(unsigned surface, const std::string &area)
+{
+    // Actually this function is under Layout Manager
+    /* compositor::rect size = this->lm.getAreaSize(area); // compositor::rect size = this->lm_.getAreaSize(area);
+
+    if (!this->controller->surface_exists(surface))
+    {
+        // Block until all pending request are processed by wayland display server
+        // because waiting for the surface of new app is created
+        this->display->roundtrip();
+    }
+    auto &s = this->controller->surfaces[surface];
+    s->set_destination_rectangle(size.x, size.y, size.w, size.h);
+    this->layout_commit();
+
+    // Update area information
+    this->area_info[surface].x = size.x;
+    this->area_info[surface].y = size.y;
+    this->area_info[surface].w = size.w;
+    this->area_info[surface].h = size.h;
+    HMI_DEBUG("wm", "Surface %d rect { %d, %d, %d, %d }",
+              surface, size.x, size.y, size.w, size.h); */
+    this->surface_set_layout(surface);
+
+    return WMError::SUCCESS;
+}
+
+WMError App::layoutChange(const WMAction &action)
+{
+    if(act.visible == false)
+    {
+        return WMError::SUCCESS;
+    }
+    auto client = g_app_list.lookUpClient(action.appid);
+    unsigned surface = client->surfaceID(action.role);
+    if (surface == 0)
+    {
+        HMI_SEQ_ERROR(g_app_list.currentRequestNumber(),
+                      "client doesn't have surface with role(%s)", action.role.c_str());
+        return WMError::NOT_REGISTERED;
+    }
+    // Layout Manager
+    WMError ret = this->setSurfaceSize(surface, action.area);
+    return ret;
+}
+
+/* void App::currentAppInvisible(const std::string &role)
+{
+    const char *drawing_name = role.c_str();
+    auto const &surface_id = this->lookup_id(drawing_name);
+    auto layer_id = this->layers.get_layer_id(*surface_id);
+    auto o_state = *this->layers.get_layout_state(*surface_id);
+    struct LayoutState &state = *o_state;
+
+    // disable layers that are above our current layer
+    for (auto const &l : this->layers.mapping)
+    {
+        if (l.second.layer_id <= *layer_id)
+        {
+            continue;
+        }
+
+        bool flush = false;
+        if (l.second.state.main != -1)
+        {
+            this->deactivate(l.second.state.main);
+            l.second.state.main = -1;
+            flush = true;
+        }
+
+        if (l.second.state.sub != -1)
+        {
+            this->deactivate(l.second.state.sub);
+            l.second.state.sub = -1;
+            flush = true;
+        }
+
+        if (flush)
+        {
+            this->layout_commit();
+        }
+    }
+} */
+
+WMError App::visibilityChange(const WMAction &action)
+{
+    auto client = g_app_list.lookUpClient(action.appid);
+    unsigned surface = client->surfaceID(action.role);
+    if(surface == 0)
+    {
+        HMI_SEQ_ERROR(g_app_list.currentRequestNumber(),
+                      "client doesn't have surface with role(%s)", action.role.c_str());
+        return WMError::NOT_REGISTERED;
+    }
+
+    if (action.visible)
+    {
+        this->activate(surface); // Layout Manager task
+    }
+    else
+    {
+        this->deactivate(surface); // Layout Manager task
+    }
+    return WMError::SUCCESS;
+}
+
 void App::api_enddraw(char const *appid, char const *drawing_name)
 {
-    std::string id(appid);
-    std::string role(drawing_name);
+    std::string id = appid;
+    std::string role = drawing_name;
     unsigned current_req = g_app_list.currentRequestNumber();
     bool result = g_app_list.setEndDrawFinished(current_req, id, role);
 
     if (!result)
     {
-        HMI_ERROR("wm", "%s doesn't have Window Resource", id.c_str());
+        HMI_ERROR("wm", "%s is not in transition state", id.c_str());
         return;
     }
 
     if (g_app_list.endDrawFullfilled(current_req))
     {
         // do task for endDraw
-        //this->stopTimer();
-        this->do_enddraw(current_req);
-
         this->stopTimer();
+        WMError ret = this->doEndDraw(current_req);
+
+        if(ret != WMError::SUCCESS)
+        {
+            //this->emit_error();
+        }
+        HMI_SEQ_INFO(current_req, "Finish request status: %s", errorDescription(ret));
 
         g_app_list.removeRequest(current_req);
-        HMI_SEQ_INFO(current_req, "Finish request");
-        g_app_list.next();
-        if (g_app_list.haveRequest())
-        {
-            this->processRequest();
-        }
+
+        this->processNextRequest();
     }
     else
     {
         HMI_SEQ_INFO(current_req, "Wait other App call endDraw");
         return;
+    }
+}
+
+void App::processNextRequest()
+{
+    g_app_list.next();
+    g_app_list.reqDump();
+    unsigned req_num = g_app_list.currentRequestNumber();
+    if (g_app_list.haveRequest())
+    {
+        HMI_SEQ_DEBUG(req_num, "Process next request");
+        WMError rc = doTransition(req_num);
+        if (rc != WMError::SUCCESS)
+        {
+            HMI_SEQ_ERROR(req_num, errorDescription(rc));
+        }
+    }
+    else
+    {
+        HMI_SEQ_DEBUG(req_num, "Nothing Request. Waiting Request");
     }
 }
 

@@ -90,6 +90,17 @@ unsigned WMClient::surfaceID(const string &role) const
     return this->role2surface.at(role);
 }
 
+std::string WMClient::role(unsigned surface) const
+{
+    for(const auto& [key, value] : this->role2surface)
+    {
+        if(value == surface){
+            return key;
+        }
+    }
+    return std::string("");
+}
+
 unsigned WMClient::layerID() const
 {
     return this->layer;
