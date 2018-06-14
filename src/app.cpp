@@ -494,7 +494,7 @@ void App::allocateWindowResource(char const *event, char const *drawing_name,
                 }
                 else if (0 == strcmp("homescreen", new_role)) {
                     // Now homescreen specifies "normalfull"
-                    new_area = "full";
+                    new_area = "fullscreen";
                 }
                 else {
                     new_area = "normal";

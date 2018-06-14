@@ -61,7 +61,7 @@ const int gStmCategoryNo[] = {
 };
 
 const char* gStmAreaName[] = {
-    "full",
+    "fullscreen",
     "normal",
     "split.main",
     "split.sub",
