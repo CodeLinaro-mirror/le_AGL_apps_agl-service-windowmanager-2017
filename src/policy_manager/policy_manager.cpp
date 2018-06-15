@@ -262,7 +262,6 @@ static int checkPolicy(sd_event_source *source, void *data) {
               crr_state.layer[stm::gStmLayerNoOnScreen].state,
               stm::gStmLayoutNo2Name[crr_state.layer[stm::gStmLayerNoOnScreen].state]);
 
-#if 1 // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
     // Store previous layers
     pm::g_prv_layers = pm::g_crr_layers;
 
@@ -472,7 +471,6 @@ static int checkPolicy(sd_event_source *source, void *data) {
             HMI_DEBUG("wm:pm", ">>> >>> >>> >>> ROLE:%s", as.role.c_str());
         }
     }
-#endif // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
     json_object* json_out = json_object_new_object();
 
@@ -532,83 +530,36 @@ static int checkPolicy(sd_event_source *source, void *data) {
                    stm::gStmRestrictionModeStateNo2Name[crr_state.restriction_mode.state],
                    &json_out);
 
+    // Create layout information
+    //
     //     "layers": [
+    //     {
+    //         "homescreen": {
+    //             "changed": <bool>,
+    //             "areas": [
+    //             {
+    //                 "name":<const char*>,
+    //                 "role":<const char*>
+    //             }.
+    //             ...
+    //             ]
+    //         }
+    //     },
+    //     ...
     json_object* json_layer = json_object_new_array();
     json_object* json_tmp;
+    for (int layer_no = stm::gStmLayerNoMin;
+         layer_no <= stm::gStmLayerNoMax; layer_no++) {
+        const char* layer_name = stm::gStmLayerName[layer_no];
+        HMI_DEBUG("wm:pm", "LAYER:%s", layer_name);
 
-    //         {
-    //             "homescreen": {
-    //                 "changed": <bool>,
-    //                 "areas": [
-    //                 {
-    //                     "name":<const char*>,
-    //                     "role":<const char*>
-    //                 }.
-    //                 ...
-    //                 ]
-    //             }
-    //         },
-    json_tmp = json_object_new_object();
-    addStateToJson("homescreen",
-                   crr_state.layer[stm::gStmLayerNoHomescreen].is_changed,
-#if 1
-                   pm::g_crr_layers["homescreen"].layout_state.name.c_str(),
-#else
-                   stm::gStmLayoutNo2Name[crr_state.layer[stm::gStmLayerNoHomescreen].state],
-#endif
-                   &json_tmp);
-    json_object_array_add(json_layer, json_tmp);
-
-    //         {
-    //             "apps": {
-    //                 "is_changed": <bool>,
-    //                 "state": <const char*>
-    //             }
-    //         },
-    json_tmp = json_object_new_object();
-    addStateToJson("apps",
-                   crr_state.layer[stm::gStmLayerNoApps].is_changed,
-#if 1
-                   pm::g_crr_layers["apps"].layout_state.name.c_str(),
-#else
-                   stm::gStmLayoutNo2Name[crr_state.layer[stm::gStmLayerNoApps].state],
-#endif
-                   &json_tmp);
-    json_object_array_add(json_layer, json_tmp);
-
-    //         {
-    //             "restriction": {
-    //                 "is_changed": <bool>,
-    //                 "state": <const char*>
-    //             }
-    //         },
-    json_tmp = json_object_new_object();
-    addStateToJson("restriction",
-                   crr_state.layer[stm::gStmLayerNoRestriction].is_changed,
-#if 1
-                   pm::g_crr_layers["restriction"].layout_state.name.c_str(),
-#else
-                   stm::gStmLayoutNo2Name[crr_state.layer[stm::gStmLayerNoRestriction].state],
-#endif
-                   &json_tmp);
-    json_object_array_add(json_layer, json_tmp);
-
-    //         {
-    //             "on_screen": {
-    //                 "is_changed": <bool>,
-    //                 "state": <const char*>
-    //             }
-    //         },
-    json_tmp = json_object_new_object();
-    addStateToJson("on_screen",
-                   crr_state.layer[stm::gStmLayerNoOnScreen].is_changed,
-#if 1
-                   pm::g_crr_layers["on_screen"].layout_state.name.c_str(),
-#else
-                   stm::gStmLayoutNo2Name[crr_state.layer[stm::gStmLayerNoOnScreen].state],
-#endif
-                   &json_tmp);
-    json_object_array_add(json_layer, json_tmp);
+        json_tmp = json_object_new_object();
+        addStateToJson(layer_name,
+                       crr_state.layer[layer_no].is_changed,
+                       pm::g_crr_layers[layer_name].layout_state.area_list,
+                       &json_tmp);
+        json_object_array_add(json_layer, json_tmp);
+    }
 
     // Add json array of layer
     json_object_object_add(json_out, "layers", json_layer);
@@ -768,10 +719,6 @@ int PolicyManager::inputEvent(json_object* json_in) {
     checkPolicyEntry((event_no | category_no | area_no), 0, role);
 
     return 0;
-}
-
-std::string PolicyManager::roleToCategory(const char* role) {
-    return this->role2category_[role];
 }
 
 extern const char* kDefaultRoleDb;

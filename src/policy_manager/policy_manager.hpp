@@ -42,7 +42,6 @@ public:
     int initialize();
     void registerCallback(CallbackTable callback_table);
     int inputEvent(json_object* json_in);
-    std::string roleToCategory(const char* role);
 
 private:
     // Disable copy and move
@@ -59,23 +58,6 @@ private:
     std::unordered_map<std::string, std::string> role2category_;
     std::unordered_map<std::string, std::string> category2role_;
     std::unordered_map<std::string, std::string> role2defaultarea_;
-
-#if 0
-    struct AreaState {
-        std::string name;
-        std::string role;
-    } AreaState;
-
-    struct LayoutState {
-        std::string name;
-        std::vector<AreaState> areas;
-    } LayoutState;
-
-    struct LayerState {
-        std::string name;
-        LayoutState layout;
-    } LayerState;
-#endif
 
     int initializeSdEventLoop();
 

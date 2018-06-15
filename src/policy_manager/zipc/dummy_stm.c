@@ -344,13 +344,15 @@ int stmTransitionState(int event, stm_state_t* state) {
         if (gStmRestrictionModeStateNoOff == restriction_mode_state) {
             switch (category_no) {
             case STM_CTG_NO_HOMESCREEN:
-                // Apps layer
-                g_crr_state.layer[gStmLayerNoApps].state = gStmLayoutNoNone;
-                g_crr_state.layer[gStmLayerNoApps].is_changed = STM_TRUE;
-
                 // Homescreen layer
                 g_crr_state.layer[gStmLayerNoHomescreen].state = gStmLayoutNoHs;
                 g_crr_state.layer[gStmLayerNoHomescreen].is_changed = STM_TRUE;
+
+                // Apps layer
+                if (gStmLayoutNoNone != apps_state) {
+                    g_crr_state.layer[gStmLayerNoApps].state = gStmLayoutNoNone;
+                    g_crr_state.layer[gStmLayerNoApps].is_changed = STM_TRUE;
+                }
                 break;
             case STM_CTG_NO_MAP:
                 switch (area_no) {
