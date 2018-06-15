@@ -577,7 +577,7 @@ WMError App::checkPolicy(unsigned req_num)
     * Check Policy
     */
     // get current trigger
-    bool found;
+    bool found, split;
     WMError ret = WMError::LAYOUT_CHANGE_FAIL;
     auto trigger = g_app_list.getRequest(req_num, &found);
     if (!found)
@@ -605,9 +605,9 @@ WMError App::checkPolicy(unsigned req_num)
         struct LayoutState &state = *o_state;
 
         unsigned curernt_sid = state.main;
-        bool can_split = this->can_split(state, *surface_id);
+        bool split = this->can_split(state, *surface_id);
 
-        if (can_split)
+        if (split)
         {
             // Get current visible role
             std::string add_role = this->lookup_name(state.main).value();
@@ -635,38 +635,9 @@ WMError App::checkPolicy(unsigned req_num)
             g_app_list.reqDump();
         }
     }
-    // >>>> This will be removed
-
-    /*  get new status from Policy Manager */
-    if (can_split)
-    {
-        // Get current visible role
-        std::string add_role = this->lookup_name(state.main).value();
-        // Set next area
-        std::string add_area = std::string(kNameLayoutSplit) + "." + std::string(kNameAreaMain);
-        // Change request area
-        req_area = std::string(kNameLayoutSplit) + "." + std::string(kNameAreaSub);
-        // set another action
-        std::string add_name = "navigation";
-
-        HMI_SEQ_INFO(req_num, "Additional split app %s, role: %s, area: %s", add_name.c_str(), add_role.c_str(), add_area.c_str());
-        // Set split action
-        bool visible = true;
-        bool end_draw_finished = false;
-        WMAction new_act{add_name, add_role, add_area, visible, end_draw_finished};
-        WMError ret = g_app_list.setAction(req_num, new_act);
-        if (ret != WMError::SUCCESS)
-        {
-            HMI_SEQ_ERROR(req_num, "Failed to set action");
-            return ret;
-        }
-        g_app_list.reqDump();
-    }
-    }
-    // >>>> This will be removed
 
     // Set invisible task
-    this->setInvisibleTask(trigger.role, can_split);
+    this->setInvisibleTask(trigger.role, split);
 
     /*  get new status from Policy Manager */
     HMI_SEQ_NOTICE(req_num, "ATM, Policy manager does't exist, then set WMAction as is");
@@ -721,6 +692,11 @@ WMError App::startTransition(unsigned req_num)
         ret = NO_LAYOUT_CHANGE;
     }
     return ret;
+}
+
+void App::setInvisibleTask(const std::string &role, bool split)
+{
+    ;
 }
 
 void App::lm_layout_change(const char *drawing_name)
@@ -1138,17 +1114,6 @@ WMError App::doEndDraw(unsigned req_num)
     }
 }
 
-void App::processRequest()
-{
-    unsigned req = g_app_list.currentRequestNumber();
-    HMI_SEQ_DEBUG(req, "Do next request");
-    WMError rc = doTransition(req);
-    if(rc != WMError::SUCCESS)
-    {
-        HMI_SEQ_ERROR(req, errorDescription(rc));
-    }
-}
-
 WMError App::setSurfaceSize(unsigned surface, const std::string &area)
 {
     // Actually this function is under Layout Manager
@@ -1178,7 +1143,7 @@ WMError App::setSurfaceSize(unsigned surface, const std::string &area)
 
 WMError App::layoutChange(const WMAction &action)
 {
-    if(act.visible == false)
+    if (action.visible == false)
     {
         return WMError::SUCCESS;
     }
