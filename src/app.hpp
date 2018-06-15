@@ -268,7 +268,7 @@ struct App
     WMError doTransition(unsigned sequence_number);
     WMError checkPolicy(unsigned req_num);
     WMError startTransition(unsigned req_num);
-    void setInvisibleTask(const std::string &role, bool split);
+    WMError setInvisibleTask(const std::string &role, bool split);
 
     WMError doEndDraw(unsigned req_num);
     WMError layoutChange(const WMAction &action);
@@ -293,10 +293,10 @@ struct App
 
     // The following function is temporary.
     // Then will be removed when layermanager is finished
-    void    lm_layout_change(const char *drawing_name);
-    WMError lm_layout_change(const struct WMAction &action);
+    //void    lm_layout_change(const char *drawing_name);
+    //WMError lm_layout_change(const struct WMAction &action);
     WMError lm_release(const struct WMAction &action);
-    void    lm_enddraw(const char *drawing_name);
+    //void    lm_enddraw(const char *drawing_name);
 
   private:
     std::unordered_map<std::string, struct compositor::rect> area2size;
