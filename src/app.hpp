@@ -274,8 +274,10 @@ struct App
     WMError layoutChange(const WMAction &action);
     WMError visibilityChange(const WMAction &action);
     WMError setSurfaceSize(unsigned surface, const std::string& area);
+    WMError changeCurrentState(unsigned req_num);
 
-    void setTimer();
+    void
+    setTimer();
     void stopTimer();
     void processNextRequest();
 
