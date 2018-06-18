@@ -208,6 +208,7 @@ void layer_map::setupArea(int output_w, int output_h)
     if(rct.h < 0)
         rct.h = output_h + 1 + rct.h;
     this->area2size[area] = rct;
+    this->area2size["normalfull"] = rct;
 
     // setup split.main
     area = "split.main";
@@ -224,9 +225,9 @@ void layer_map::setupArea(int output_w, int output_h)
     role = "HomeScreen";
     rct = compositor::full_rect;
     if (rct.w <= 0)
-        rct.w = output_w + rct.w;
+        rct.w = output_w + rct.w + 1;
     if (rct.h <= 0)
-        rct.h = output_h + rct.h;
+        rct.h = output_h + rct.h + 1;
     this->area2size[area] = rct;
 
     // setup onscreen
