@@ -196,6 +196,7 @@ typedef struct {
 
 void stmInitialize();
 int stmTransitionState(int event_no, stm_state_t* state);
+void stmUndoState();
 
 
 #endif  // TMCAGLWM_DUMMY_STM_HPP

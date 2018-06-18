@@ -600,3 +600,7 @@ int stmTransitionState(int event, stm_state_t* state) {
 
     return 0;
 }
+
+void stmUndoState() {
+    g_crr_state = g_prv_state;
+}
