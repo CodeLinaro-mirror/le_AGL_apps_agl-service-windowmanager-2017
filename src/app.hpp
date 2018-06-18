@@ -255,7 +255,6 @@ private:
 
    PolicyManager pm_;
    LayoutManager lm_;
-   std::unordered_map<std::string, int> role2surfaceid_;
    std::unordered_map<std::string, std::string> drawingname2role_;
    std::unordered_map<std::string, std::string> role2drawingname_;
    std::unordered_map<int, int> appid2role_;
