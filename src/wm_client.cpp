@@ -84,7 +84,7 @@ unsigned WMClient::surfaceID(const string &role) const
 {
     if (0 == this->role2surface.count(role))
     {
-        HMI_WARNING("wm", "invalid role");
+        HMI_NOTICE("wm", "invalid role");
         return INVALID_SURFACE_ID;
     }
     return this->role2surface.at(role);
