@@ -343,14 +343,14 @@ WMError AppList::setAction(unsigned req_num, const struct WMAction &action)
  * @param     string[in]   application id
  * @param     string[in]   role
  * @param     string[in]   area
- * @param     bool[in]     the role should be visible or not.
+ * @param     Task[in]     the role should be visible or not.
  * @return    WMError If request number is not valid, FAIL will be returned.
  * @attention This function set action with parameters, then caller doesn't need to create WMAction object.
  *            If visible is true, it means app should be visible, so enddraw_finished parameter will be false.
  *            otherwise (visible is false) app should be invisible. Then enddraw_finished param is set to true.
  *            This function doesn't support actions for focus yet.
  */
-WMError AppList::setAction(unsigned req_num, const string &appid, const string &role, const string &area, bool visible)
+WMError AppList::setAction(unsigned req_num, const string &appid, const string &role, const string &area, TaskVisible visible)
 {
     std::lock_guard<std::mutex> lock(this->mtx);
     WMError result = WMError::FAIL;
@@ -360,7 +360,8 @@ WMError AppList::setAction(unsigned req_num, const string &appid, const string &
         {
             continue;
         }
-        bool edraw_f = (visible) ? false : true;
+        // If visible task is not invisible, redraw is required -> true
+        bool edraw_f = (visible != TaskVisible::INVISIBLE) ? false : true;
         WMAction action{appid, role, area, visible, edraw_f};
 
         x.sync_draw_req.push_back(action);
