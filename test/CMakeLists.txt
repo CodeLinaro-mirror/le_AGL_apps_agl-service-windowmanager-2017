@@ -32,7 +32,8 @@ include_directories(${GTEST_ROOT}/include/)
 link_directories(${GTEST_ROOT}/build/)
 add_executable(${TARGET_TEST}
   test.cpp
-  windowmanager-client.cpp
+  wm_client.cpp
+  wm_error.cpp
   applist.cpp
   request.cpp
 )
