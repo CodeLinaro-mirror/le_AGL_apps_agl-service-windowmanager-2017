@@ -42,7 +42,8 @@ class AppList
     /* TODO: consider, which is better WMClient as parameter or not
        If the WMClient should be more flexible, I think this param should be WMClient class
     */
-    void addClient(const std::string &appid, unsigned layer, unsigned surface, const std::string &role);
+    void addClient(const std::string &appid, unsigned layer,
+                    unsigned surface,const std::string &role);
     void removeClient(const std::string &appid);
     bool contains(const std::string &appid) const;
     int  countClient() const;
@@ -55,9 +56,10 @@ class AppList
     unsigned getRequestNumber(const std::string &appid) const;
     unsigned addRequest(WMRequest req);
     WMError setAction(unsigned req_num, const struct WMAction &action);
-    WMError setAction(unsigned req_num, const std::string &appid, const std::string &role, const std::string &area, TaskVisible visible);
+    WMError setAction(unsigned req_num, const std::string &appid,
+                    const std::string &role, const std::string &area, TaskVisible visible);
     bool setEndDrawFinished(unsigned req_num, const std::string &appid, const std::string &role);
-    bool endDrawFullfilled(unsigned req_num);
+    bool endDrawFullfislled(unsigned req_num);
     void removeRequest(unsigned req_num);
     void next();
     bool haveRequest() const;

@@ -39,7 +39,8 @@ class WMClient
 {
   public:
     WMClient();
-    WMClient(const std::string &appid, unsigned layer, unsigned surface, const std::string &role);
+    WMClient(const std::string &appid, unsigned layer,
+            unsigned surface, const std::string &role);
     WMClient(const std::string &appid, const std::string &role);
     virtual ~WMClient();
 
