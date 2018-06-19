@@ -50,7 +50,7 @@ TEST_F(dbtest, add_and_contains_client)
 {
   app_list.addClient(test1, test_layer, test_surface1, test_role1);
   app_list.addClient(test2, test_layer, test_surface2, test_role2);
-  app_list.addClient(test3, test_layer, test_surface2, test_role2);
+  app_list.addClient(test3, test_layer, test_surface3, test_role2);
   bool result = app_list.contains(test1);
   EXPECT_EQ(true, result);
   result = app_list.contains(test2);
