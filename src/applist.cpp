@@ -154,8 +154,8 @@ int AppList::countClient() const
  *
  * @param     unsigned[in] surfaceID
  * @param     string[in]   role
- * @param     bool[in,out] (key)
- * @return    WMClient object
+ * @param     bool[in,out] AppID is found or not
+ * @return    AppID
  * @attention If AppID is not found, param found will be false.
  */
 string AppList::getAppID(unsigned surface, const string& role, bool* found) const
