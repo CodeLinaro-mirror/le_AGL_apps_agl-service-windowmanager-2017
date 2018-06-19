@@ -225,7 +225,7 @@ unsigned AppList::getRequestNumber(const string &appid) const
  * @attention If the request number is different with curent request number,
  *            it means the previous request is not finished.
  */
-unsigned AppList::addAllocateRequest(WMRequest req)
+unsigned AppList::addRequest(WMRequest req)
 {
     std::lock_guard<std::mutex> lock(this->mtx);
     if (this->req_list.size() == 0)

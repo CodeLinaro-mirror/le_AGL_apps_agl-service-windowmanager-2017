@@ -153,9 +153,9 @@ TEST_F(reqtest, 3_allocate_sequence)
   wm::WMRequest req1(test1, test_role1, test_area1, wm::Task::TASK_ALLOCATE);
   wm::WMRequest req2(test2, test_role2, test_area2, wm::Task::TASK_RELEASE);
   wm::WMRequest req3(test3, test_role3, test_area3, wm::Task::TASK_ALLOCATE);
-  unsigned seq1 = app_list.addAllocateRequest(req1);
-  unsigned seq2 = app_list.addAllocateRequest(req2);
-  unsigned seq3 = app_list.addAllocateRequest(req3);
+  unsigned seq1 = app_list.addRequest(req1);
+  unsigned seq2 = app_list.addRequest(req2);
+  unsigned seq3 = app_list.addRequest(req3);
   bool found = false;
   bool result = false;
 
