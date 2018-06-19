@@ -520,6 +520,6 @@ void AppList::reqDump()
                 y.end_draw_finished);
         }
     }
-    DUMP("======= req dump end =====\n");
+    DUMP("======= req dump end =====");
 }
 } // namespace wm
