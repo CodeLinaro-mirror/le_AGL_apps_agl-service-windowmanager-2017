@@ -261,7 +261,7 @@ private:
    CarInfo crr_car_info;
    std::map<std::string, RoleState> crr_layer_state;
 
-   void updateCarStates(json_object* json_out);
+   void updateCarElements(json_object* json_out);
    void updateLayers(json_object* json_out);
    void setSurfaceSize(const char* role, const char* area);
    int loadAppDb();
