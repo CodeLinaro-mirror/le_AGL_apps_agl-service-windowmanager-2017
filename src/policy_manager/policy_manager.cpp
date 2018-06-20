@@ -153,10 +153,10 @@ static void initializeLocalCarElementState() {
 static void initializeLocalLayerState() {
     pm::AreaState init_area;
     pm::LayoutState init_layout;
-    init_area.name     = "none";
-    init_area.category = "none";
-    init_area.role     = "none";
-    init_layout.name   = "none";
+    init_area.name     = stm::gStmAreaName[stm::gStmAreaNoNone];
+    init_area.category = "";
+    init_area.role     = "";
+    init_layout.name   = stm::gStmLayoutName[stm::gStmLayoutNoNone];
     init_layout.area_list.push_back(init_area);
 
     for (int i = stm::gStmLayerNoMin; i <= stm::gStmLayerNoMax; i++) {
@@ -303,7 +303,7 @@ static void updateLocalLayerState(int event_data, stm::stm_state_t crr_state) {
 
             // Get current layout name of this layer
             int crr_layout_state_no =  crr_state.layer[layer_no].state;
-            std::string crr_layout_name = std::string(stm::gStmLayoutNo2Name[crr_layout_state_no]);
+            std::string crr_layout_name = std::string(stm::gStmLayoutName[crr_layout_state_no]);
 
             pm::LayoutState crr_layout_state;
 #if 1

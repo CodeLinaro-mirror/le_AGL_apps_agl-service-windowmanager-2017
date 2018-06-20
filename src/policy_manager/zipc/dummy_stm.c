@@ -3,7 +3,6 @@
 #include "hmi-debug.h"
 
 const char* gStmEventName[] = {
-    "none",
     "activate",
     "deactivate",
     "trans_gear_neutral",
@@ -22,7 +21,6 @@ const char* gStmEventName[] = {
 };
 
 const int gStmEventNo[] = {
-    STM_EVT_NO_NONE,
     STM_EVT_NO_ACTIVATE,
     STM_EVT_NO_DEACTIVATE,
     STM_EVT_NO_TRANS_GEAR_N,
@@ -41,7 +39,6 @@ const int gStmEventNo[] = {
 };
 
 const char* gStmCategoryName[] = {
-    "none",
     "homescreen",
     "map",
     "general",
@@ -53,7 +50,6 @@ const char* gStmCategoryName[] = {
 };
 
 const int gStmCategoryNo[] = {
-    STM_CTG_NO_NONE,
     STM_CTG_NO_HOMESCREEN,
     STM_CTG_NO_MAP,
     STM_CTG_NO_GENERAL,
@@ -89,42 +85,42 @@ const int gStmAreaNo[] = {
 };
 
 // String for state
-const char* gStmTransGearStateNo2Name[] = {
-    "trans_gear_neutral",
-    "trans_gear_not_neutral"
+const char* gStmTransGearStateName[] = {
+    "neutral",
+    "not_neutral"
 };
 
-const char* gStmParkingBrakeStateNo2Name[] = {
-    "parking_brake_off",
-    "parking_brake_on"
+const char* gStmParkingBrakeStateName[] = {
+    "off",
+    "on"
 };
 
-const char* gStmAccelPedalStateNo2Name[] = {
-    "accel_pedal_off",
-    "accel_pedal_on"
+const char* gStmAccelPedalStateName[] = {
+    "off",
+    "on"
 };
 
-const char* gStmRunningNo2Name[] = {
-    "car_stop",
-    "car_run"
+const char* gStmRunningStateNo2Name[] = {
+    "stop",
+    "run"
 };
 
-const char* gStmLampStateNo2Name[] = {
-    "lamp_off",
-    "lamp_on"
+const char* gStmLampStateName[] = {
+    "off",
+    "on"
 };
 
-const char* gStmLightstatusBrakeStateNo2Name[] = {
-    "lightstatus_brake_off",
-    "lightstatus_brake_on"
+const char* gStmLightstatusBrakeStateName[] = {
+    "off",
+    "on"
 };
 
-const char* gStmRestrictionModeStateNo2Name[] = {
-    "restriction_mode_off",
-    "restriction_mode_on"
+const char* gStmRestrictionModeStateName[] = {
+    "off",
+    "on"
 };
 
-const char* gStmLayoutNo2Name[] = {
+const char* gStmLayoutName[] = {
     "none",
     "pu",
     "sa",
@@ -142,7 +138,6 @@ const char* gStmLayoutNo2Name[] = {
 };
 
 const char* gStmLayerName[] = {
-    "none",
     "homescreen",
     "apps",
     "restriction",
@@ -160,13 +155,13 @@ const char* gStmCarElementName[] = {
 };
 
 const char** gStmCarStateNameList[] = {
-    gStmTransGearStateNo2Name,
-    gStmParkingBrakeStateNo2Name,
-    gStmAccelPedalStateNo2Name,
-    gStmRunningNo2Name,
-    gStmLampStateNo2Name,
-    gStmLightstatusBrakeStateNo2Name,
-    gStmRestrictionModeStateNo2Name,
+    gStmTransGearStateName,
+    gStmParkingBrakeStateName,
+    gStmAccelPedalStateName,
+    gStmRunningStateNo2Name,
+    gStmLampStateName,
+    gStmLightstatusBrakeStateName,
+    gStmRestrictionModeStateName,
 };
 
 stm_state_t g_crr_state;
