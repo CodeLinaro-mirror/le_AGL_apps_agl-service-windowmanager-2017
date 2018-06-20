@@ -20,6 +20,7 @@
 
 #include <unordered_map>
 #include <vector>
+#include <queue>
 
 
 struct json_object;
@@ -52,6 +53,12 @@ private:
     PolicyManager(PolicyManager &&) = delete;
     PolicyManager &operator=(PolicyManager &&) = delete;
 
+    typedef struct EventInfo {
+        int event;
+        std::string role;
+        uint64_t delay;
+    } EventInfo;
+
     // Convert map
     std::unordered_map<std::string, int> eventname2no;
     std::unordered_map<std::string, int> categoryname2no;
@@ -60,6 +67,8 @@ private:
     std::unordered_map<std::string, std::string> role2category;
     std::unordered_map<std::string, std::string> category2role;
     std::unordered_map<std::string, std::string> role2defaultarea;
+
+    std::queue<EventInfo> event_info_queue;
 
     void initializeLocalState();
     int initializeSdEventLoop();
