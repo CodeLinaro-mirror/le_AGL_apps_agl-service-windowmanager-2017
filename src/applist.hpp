@@ -59,7 +59,7 @@ class AppList
     WMError setAction(unsigned req_num, const std::string &appid,
                     const std::string &role, const std::string &area, TaskVisible visible);
     bool setEndDrawFinished(unsigned req_num, const std::string &appid, const std::string &role);
-    bool endDrawFullfislled(unsigned req_num);
+    bool endDrawFullfilled(unsigned req_num);
     void removeRequest(unsigned req_num);
     void next();
     bool haveRequest() const;
