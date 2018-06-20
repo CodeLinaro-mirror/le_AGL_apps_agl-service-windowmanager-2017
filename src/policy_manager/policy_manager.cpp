@@ -733,10 +733,12 @@ int PolicyManager::setInputEventData(json_object* json_in) {
     const char* area = this->getStringFromJson(json_in, "area");
     int area_no = 0;
     if (nullptr != area) {
-        // Convert name to number
-        area_no = areaname2no[area];
-        HMI_DEBUG("wm:pm", "area(%s:%d)", area, area_no);
+        area_no = this->areaname2no[area];
     }
+    else if (nullptr != role) {
+        area_no = this->areaname2no[this->role2defaultarea[role]];
+    }
+    HMI_DEBUG("wm:pm", "area(%s:%d)", area, area_no);
 
     // Set event info to the queue
     EventInfo event_info;
