@@ -292,10 +292,6 @@ struct App
                     struct LayoutState const &new_layout,
                     std::function<void(LayoutState const &nl)> apply);
 
-    // The following function is temporary.
-    // Then will be removed when layermanager is finished
-    WMError lm_release(const struct WMAction &action);
-
   private:
     std::unordered_map<std::string, struct compositor::rect> area2size;
 };
