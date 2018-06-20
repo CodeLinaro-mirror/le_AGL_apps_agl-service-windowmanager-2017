@@ -77,8 +77,4 @@ private:
 };
 
 
-extern const char* getStringFromJson(json_object* obj, const char* key);
-extern int getIntFromJson(json_object* obj, const char* key);
-
-
 #endif  // TMCAGLWM_POLICY_MANAGER_HPP
