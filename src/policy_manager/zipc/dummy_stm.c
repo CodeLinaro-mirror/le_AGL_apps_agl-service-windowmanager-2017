@@ -104,7 +104,7 @@ const char* gStmAccelPedalStateNo2Name[] = {
     "accel_pedal_on"
 };
 
-const char* gStmCarStateNo2Name[] = {
+const char* gStmRunningNo2Name[] = {
     "car_stop",
     "car_run"
 };
@@ -149,6 +149,26 @@ const char* gStmLayerName[] = {
     "on_screen",
 };
 
+const char* gStmCarElementName[] = {
+    "trans_gear",
+    "parking_brake",
+    "accel_pedal",
+    "running",
+    "lamp",
+    "lightstatus_brake",
+    "restriction_mode",
+};
+
+const char** gStmCarStateNameList[] = {
+    gStmTransGearStateNo2Name,
+    gStmParkingBrakeStateNo2Name,
+    gStmAccelPedalStateNo2Name,
+    gStmRunningNo2Name,
+    gStmLampStateNo2Name,
+    gStmLightstatusBrakeStateNo2Name,
+    gStmRestrictionModeStateNo2Name,
+};
+
 stm_state_t g_crr_state;
 stm_state_t g_prv_state;
 int g_prv_restriction_state_car_stop = 0;
@@ -159,17 +179,17 @@ void stmInitialize() {
     // Initialize previous state
     memset(&g_prv_state, 0, sizeof(g_prv_state));
 
-    g_prv_state.layer[gStmLayerNoOnScreen].state   = gStmLayoutNoNone;
+    g_prv_state.layer[gStmLayerNoOnScreen].state    = gStmLayoutNoNone;
     g_prv_state.layer[gStmLayerNoRestriction].state = gStmLayoutNoNone;
     g_prv_state.layer[gStmLayerNoApps].state        = gStmLayoutNoNone;
     g_prv_state.layer[gStmLayerNoHomescreen].state  = gStmLayoutNoNone;
-    g_prv_state.trans_gear.state        = gStmTransGearStateNoN;
-    g_prv_state.lightstatus_brake.state = gStmLightstatusBrakeStateNoOn;
-    g_prv_state.accel_pedal.state       = gStmAccelPedalStateNoOff;
-    g_prv_state.car.state               = gStmCarStateNoStop;
-    g_prv_state.lamp.state              = gStmLampStateNoOff;
-    g_prv_state.parking_brake.state     = gStmParkingBrakeStateNoOn;
-    g_prv_state.restriction_mode.state  = gStmRestrictionModeStateNoOff;
+    g_prv_state.car_element[gStmCarElementNoTransGear].state        = gStmTransGearStateNoN;
+    g_prv_state.car_element[gStmCarElementNoLightstatusBrake].state = gStmLightstatusBrakeStateNoOn;
+    g_prv_state.car_element[gStmCarElementNoAccelPedal].state       = gStmAccelPedalStateNoOff;
+    g_prv_state.car_element[gStmCarElementNoRunning].state          = gStmRunningNoStop;
+    g_prv_state.car_element[gStmCarElementNoLamp].state             = gStmLampStateNoOff;
+    g_prv_state.car_element[gStmCarElementNoParkingBrake].state     = gStmParkingBrakeStateNoOn;
+    g_prv_state.car_element[gStmCarElementNoRestrictionMode].state  = gStmRestrictionModeStateNoOff;
 
     // Initialize current state
     g_crr_state = g_prv_state;
@@ -190,88 +210,88 @@ int stmTransitionState(int event, stm_state_t* state) {
     // Get previous state
     restriction_state = g_prv_state.layer[gStmLayerNoRestriction].state;
     apps_state        = g_prv_state.layer[gStmLayerNoApps].state;
-    trans_gear_state        = g_prv_state.trans_gear.state;
-    parking_brake_state     = g_prv_state.parking_brake.state;
-    accel_pedal_state       = g_prv_state.accel_pedal.state;
-    car_state               = g_prv_state.car.state;
-    lamp_state              = g_prv_state.lamp.state;
-    lightstatus_brake_state = g_prv_state.lightstatus_brake.state;
-    restriction_mode_state  = g_prv_state.restriction_mode.state;
+    trans_gear_state        = g_prv_state.car_element[gStmCarElementNoTransGear].state;
+    parking_brake_state     = g_prv_state.car_element[gStmCarElementNoParkingBrake].state;
+    accel_pedal_state       = g_prv_state.car_element[gStmCarElementNoAccelPedal].state;
+    car_state               = g_prv_state.car_element[gStmCarElementNoRunning].state;
+    lamp_state              = g_prv_state.car_element[gStmCarElementNoLamp].state;
+    lightstatus_brake_state = g_prv_state.car_element[gStmCarElementNoLightstatusBrake].state;
+    restriction_mode_state  = g_prv_state.car_element[gStmCarElementNoRestrictionMode].state;
 
     // Clear flags
-    g_crr_state.layer[gStmLayerNoOnScreen].is_changed   = STM_FALSE;
+    g_crr_state.layer[gStmLayerNoOnScreen].is_changed    = STM_FALSE;
     g_crr_state.layer[gStmLayerNoRestriction].is_changed = STM_FALSE;
     g_crr_state.layer[gStmLayerNoApps].is_changed        = STM_FALSE;
     g_crr_state.layer[gStmLayerNoHomescreen].is_changed  = STM_FALSE;
-    g_crr_state.trans_gear.is_changed        = STM_FALSE;
-    g_crr_state.parking_brake.is_changed     = STM_FALSE;
-    g_crr_state.lightstatus_brake.is_changed = STM_FALSE;
-    g_crr_state.accel_pedal.is_changed       = STM_FALSE;
-    g_crr_state.car.is_changed               = STM_FALSE;
-    g_crr_state.lamp.is_changed              = STM_FALSE;
-    g_crr_state.restriction_mode.is_changed  = STM_FALSE;
+    g_crr_state.car_element[gStmCarElementNoTransGear].is_changed        = STM_FALSE;
+    g_crr_state.car_element[gStmCarElementNoParkingBrake].is_changed     = STM_FALSE;
+    g_crr_state.car_element[gStmCarElementNoLightstatusBrake].is_changed = STM_FALSE;
+    g_crr_state.car_element[gStmCarElementNoAccelPedal].is_changed       = STM_FALSE;
+    g_crr_state.car_element[gStmCarElementNoRunning].is_changed          = STM_FALSE;
+    g_crr_state.car_element[gStmCarElementNoLamp].is_changed             = STM_FALSE;
+    g_crr_state.car_element[gStmCarElementNoRestrictionMode].is_changed  = STM_FALSE;
 
 
     // Set car state
     switch (event_no) {
     case STM_EVT_NO_TRANS_GEAR_N:
         if (gStmTransGearStateNoN != trans_gear_state) {
-            g_crr_state.trans_gear.state = gStmTransGearStateNoN;
-            g_crr_state.trans_gear.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoTransGear].state = gStmTransGearStateNoN;
+            g_crr_state.car_element[gStmCarElementNoTransGear].is_changed = STM_TRUE;
         }
         break;
     case STM_EVT_NO_TRANS_GEAR_NOT_N:
         if (gStmTransGearStateNoNotN != trans_gear_state) {
-            g_crr_state.trans_gear.state = gStmTransGearStateNoNotN;
-            g_crr_state.trans_gear.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoTransGear].state = gStmTransGearStateNoNotN;
+            g_crr_state.car_element[gStmCarElementNoTransGear].is_changed = STM_TRUE;
         }
         break;
     case STM_EVT_NO_PARKING_BRAKE_OFF:
         if (gStmParkingBrakeStateNoOff != parking_brake_state) {
-            g_crr_state.parking_brake.state = gStmParkingBrakeStateNoOff;
-            g_crr_state.parking_brake.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoParkingBrake].state = gStmParkingBrakeStateNoOff;
+            g_crr_state.car_element[gStmCarElementNoParkingBrake].is_changed = STM_TRUE;
         }
         break;
     case STM_EVT_NO_PARKING_BRAKE_ON:
         if (gStmParkingBrakeStateNoOn != parking_brake_state) {
-            g_crr_state.parking_brake.state = gStmParkingBrakeStateNoOn;
-            g_crr_state.parking_brake.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoParkingBrake].state = gStmParkingBrakeStateNoOn;
+            g_crr_state.car_element[gStmCarElementNoParkingBrake].is_changed = STM_TRUE;
         }
         break;
     case STM_EVT_NO_ACCEL_PEDAL_OFF:
         if (gStmAccelPedalStateNoOff != accel_pedal_state) {
-            g_crr_state.accel_pedal.state = gStmAccelPedalStateNoOff;
-            g_crr_state.accel_pedal.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoAccelPedal].state = gStmAccelPedalStateNoOff;
+            g_crr_state.car_element[gStmCarElementNoAccelPedal].is_changed = STM_TRUE;
         }
         break;
     case STM_EVT_NO_ACCEL_PEDAL_ON:
         if (gStmAccelPedalStateNoOn != accel_pedal_state) {
-            g_crr_state.accel_pedal.state = gStmAccelPedalStateNoOn;
-            g_crr_state.accel_pedal.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoAccelPedal].state = gStmAccelPedalStateNoOn;
+            g_crr_state.car_element[gStmCarElementNoAccelPedal].is_changed = STM_TRUE;
         }
         break;
     case STM_EVT_NO_LAMP_OFF:
         if (gStmLampStateNoOff != lamp_state) {
-            g_crr_state.lamp.state = gStmLampStateNoOff;
-            g_crr_state.lamp.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoLamp].state = gStmLampStateNoOff;
+            g_crr_state.car_element[gStmCarElementNoLamp].is_changed = STM_TRUE;
         }
         break;
     case STM_EVT_NO_LAMP_ON:
         if (gStmLampStateNoOn != lamp_state) {
-            g_crr_state.lamp.state = gStmLampStateNoOn;
-            g_crr_state.lamp.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoLamp].state = gStmLampStateNoOn;
+            g_crr_state.car_element[gStmCarElementNoLamp].is_changed = STM_TRUE;
         }
         break;
     case STM_EVT_NO_LIGHTSTATUS_BRAKE_OFF:
         if (gStmLightstatusBrakeStateNoOff != lightstatus_brake_state) {
-            g_crr_state.lightstatus_brake.state = gStmLightstatusBrakeStateNoOff;
-            g_crr_state.lightstatus_brake.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoLightstatusBrake].state = gStmLightstatusBrakeStateNoOff;
+            g_crr_state.car_element[gStmCarElementNoLightstatusBrake].is_changed = STM_TRUE;
         }
         break;
     case STM_EVT_NO_LIGHTSTATUS_BRAKE_ON:
         if (gStmLightstatusBrakeStateNoOn != lightstatus_brake_state) {
-            g_crr_state.lightstatus_brake.state = gStmLightstatusBrakeStateNoOn;
-            g_crr_state.lightstatus_brake.is_changed = STM_TRUE;
+            g_crr_state.car_element[gStmCarElementNoLightstatusBrake].state = gStmLightstatusBrakeStateNoOn;
+            g_crr_state.car_element[gStmCarElementNoLightstatusBrake].is_changed = STM_TRUE;
         }
         break;
     default:
@@ -280,27 +300,27 @@ int stmTransitionState(int event, stm_state_t* state) {
     }
 
 #if 1 // FOR ALS
-    if (g_crr_state.lightstatus_brake.is_changed
-        || g_crr_state.accel_pedal.is_changed) {
-        if ((gStmLightstatusBrakeStateNoOff == g_crr_state.lightstatus_brake.state)
-            && (gStmAccelPedalStateNoOn == g_crr_state.accel_pedal.state)){
+    if (g_crr_state.car_element[gStmCarElementNoLightstatusBrake].is_changed
+        || g_crr_state.car_element[gStmCarElementNoAccelPedal].is_changed) {
+        if ((gStmLightstatusBrakeStateNoOff == g_crr_state.car_element[gStmCarElementNoLightstatusBrake].state)
+            && (gStmAccelPedalStateNoOn == g_crr_state.car_element[gStmCarElementNoAccelPedal].state)){
 #else
-    if (g_crr_state.parking_brake.is_changed
-        || g_crr_state.trans_gear.is_changed) {
-        if ((gStmParkingBrakeStateNoOff == g_crr_state.parking_brake.state)
-            && (gStmTransGearStateNoNotN == g_crr_state.trans_gear.state)){
+    if (g_crr_state.car_element[gStmCarElementNoParkingBrake].is_changed
+        || g_crr_state.car_element[gStmCarElementNoTransGear].is_changed) {
+        if ((gStmParkingBrakeStateNoOff == g_crr_state.car_element[gStmCarElementNoParkingBrake].state)
+            && (gStmTransGearStateNoNotN == g_crr_state.car_element[gStmCarElementNoTransGear].state)){
 #endif
-            if (gStmCarStateNoRun != car_state) {
+            if (gStmRunningNoRun != car_state) {
                 // Car state is changed stop -> run
-                g_crr_state.car.state = gStmCarStateNoRun;
-                g_crr_state.car.is_changed = STM_TRUE;
+                g_crr_state.car_element[gStmCarElementNoRunning].state = gStmRunningNoRun;
+                g_crr_state.car_element[gStmCarElementNoRunning].is_changed = STM_TRUE;
             }
         }
         else {
-            if (gStmCarStateNoStop != car_state) {
+            if (gStmRunningNoStop != car_state) {
                 // Car state is changed run -> stop
-                g_crr_state.car.state = gStmCarStateNoStop;
-                g_crr_state.car.is_changed = STM_TRUE;
+                g_crr_state.car_element[gStmCarElementNoRunning].state = gStmRunningNoStop;
+                g_crr_state.car_element[gStmCarElementNoRunning].is_changed = STM_TRUE;
             }
         }
     }
@@ -311,8 +331,8 @@ int stmTransitionState(int event, stm_state_t* state) {
         HMI_DEBUG("wm:pm:stm", "Restriction mode OFF -> ON");
 
         // Restriction mode is changed OFF -> ON
-        g_crr_state.restriction_mode.state = gStmRestrictionModeStateNoOn;
-        g_crr_state.restriction_mode.is_changed = STM_TRUE;
+        g_crr_state.car_element[gStmCarElementNoRestrictionMode].state = gStmRestrictionModeStateNoOn;
+        g_crr_state.car_element[gStmCarElementNoRestrictionMode].is_changed = STM_TRUE;
 
         // Update restriction layer
         g_prv_restriction_state_car_stop = restriction_state;
@@ -332,8 +352,8 @@ int stmTransitionState(int event, stm_state_t* state) {
         HMI_DEBUG("wm:pm:stm", "Restriction mode ON -> OFF");
 
         // Restriction mode is changed ON -> OFF
-        g_crr_state.restriction_mode.state = gStmRestrictionModeStateNoOff;
-        g_crr_state.restriction_mode.is_changed = STM_TRUE;
+        g_crr_state.car_element[gStmCarElementNoRestrictionMode].state = gStmRestrictionModeStateNoOff;
+        g_crr_state.car_element[gStmCarElementNoRestrictionMode].is_changed = STM_TRUE;
 
         // Update restriction layer
         g_crr_state.layer[gStmLayerNoRestriction].state = g_prv_restriction_state_car_stop;
@@ -570,7 +590,7 @@ int stmTransitionState(int event, stm_state_t* state) {
     // Set restriction layer
     if (STM_CTG_NO_RESTRICTION == category_no) {
         if (STM_EVT_NO_ACTIVATE == event_no) {
-            if (gStmLightstatusBrakeStateNoOff == g_crr_state.lightstatus_brake.state) {
+            if (gStmLightstatusBrakeStateNoOff == g_crr_state.car_element[gStmCarElementNoLightstatusBrake].state) {
                 switch (area_no) {
                 case STM_ARA_NO_RESTRICTION_NORMAL:
                     switch (restriction_state) {
@@ -630,7 +650,7 @@ int stmTransitionState(int event, stm_state_t* state) {
         }
     }
     else if (g_crr_state.layer[gStmLayerNoApps].is_changed) {
-        if (gStmLightstatusBrakeStateNoOff == g_crr_state.lightstatus_brake.state) {
+        if (gStmLightstatusBrakeStateNoOff == g_crr_state.car_element[gStmCarElementNoLightstatusBrake].state) {
             if (gStmLayoutNoM2 == g_crr_state.layer[gStmLayerNoApps].state) {
                 g_crr_state.layer[gStmLayerNoRestriction].state = gStmLayoutNoRestrictionSplitSub;
                 g_crr_state.layer[gStmLayerNoRestriction].is_changed = STM_TRUE;

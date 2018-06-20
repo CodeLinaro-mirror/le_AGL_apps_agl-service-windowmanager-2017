@@ -61,6 +61,7 @@ private:
     std::unordered_map<std::string, std::string> category2role_;
     std::unordered_map<std::string, std::string> role2defaultarea_;
 
+    void initializeLocalState();
     int initializeSdEventLoop();
 
     // Load role.db

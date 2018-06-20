@@ -51,7 +51,13 @@ typedef struct LayoutState {
 typedef struct LayerState {
     std::string name;
     LayoutState layout_state;
+    int changed;
 } LayerState;
+
+typedef struct CarElement {
+    std::string state;
+    int changed;
+} CarElement;
 
 typedef struct EventInfo {
     int event;
@@ -65,9 +71,14 @@ std::map<int, std::string> g_req_role_list;
 PolicyManager::CallbackTable callback;
 std::queue<EventInfo> g_event_info_queue;
 
+std::unordered_map<std::string, CarElement> g_prv_car_elements;
+std::unordered_map<std::string, CarElement> g_crr_car_elements;
+
 std::unordered_map<std::string, LayerState> g_prv_layers;
 std::unordered_map<std::string, LayerState> g_crr_layers;
+
 std::unordered_map<std::string, LayerState> g_prv_layers_car_stop;
+
 std::unordered_map<std::string, LayoutState> g_default_layouts;
 }  // namespace pm
 
@@ -118,21 +129,8 @@ int PolicyManager::initialize() {
         return ret;
     }
 
-    // Initialize current/previous state of layers
-    pm::AreaState init_area;
-    pm::LayoutState init_layout;
-    init_area.name     = "none";
-    init_area.category = "none";
-    init_area.role     = "none";
-    init_layout.area_list.push_back(init_area);
-
-    for (int i = stm::gStmLayerNoMin; i <= stm::gStmLayerNoMax; i++) {
-        const char* layer_name = stm::gStmLayerName[i];
-        pm::g_crr_layers[layer_name].name          = layer_name;
-        pm::g_crr_layers[layer_name].layout_state  = init_layout;
-    }
-
-    pm::g_prv_layers = pm::g_crr_layers;
+    // Initialize state which is managed by PolicyManager
+    this->initializeLocalState();
 
     // Initialize StateTransitioner
     stm::stmInitialize();
@@ -145,6 +143,43 @@ int PolicyManager::initialize() {
     }
 
     return ret;
+}
+
+static void initializeLocalCarElementState() {
+    pm::CarElement init_car_ele;
+    init_car_ele.state   = "none";
+    init_car_ele.changed = 0;
+
+    for (int i = stm::gStmCarElementNoMin; i <= stm::gStmCarElementNoMax; i++) {
+        const char* car_ele_name = stm::gStmCarElementName[i];
+        pm::g_crr_car_elements[car_ele_name] = init_car_ele;
+    }
+
+    pm::g_prv_car_elements = pm::g_crr_car_elements;
+}
+
+static void initializeLocalLayerState() {
+    pm::AreaState init_area;
+    pm::LayoutState init_layout;
+    init_area.name     = "none";
+    init_area.category = "none";
+    init_area.role     = "none";
+    init_layout.name   = "none";
+    init_layout.area_list.push_back(init_area);
+
+    for (int i = stm::gStmLayerNoMin; i <= stm::gStmLayerNoMax; i++) {
+        const char* layer_name = stm::gStmLayerName[i];
+        pm::g_crr_layers[layer_name].name         = layer_name;
+        pm::g_crr_layers[layer_name].layout_state = init_layout;
+        pm::g_crr_layers[layer_name].changed      = 0;
+    }
+
+    pm::g_prv_layers = pm::g_crr_layers;
+}
+
+void PolicyManager::initializeLocalState() {
+    initializeLocalCarElementState();
+    initializeLocalLayerState();
 }
 
 int PolicyManager::initializeSdEventLoop() {
@@ -167,8 +202,8 @@ int PolicyManager::initializeSdEventLoop() {
 }
 
 static void addStateToJson(
-  const char* key, int is_changed, const char* state, json_object** json_out) {
-    if ((nullptr == key) || (nullptr == state) || (nullptr == json_out)) {
+  const char* key, int is_changed, std::string state, json_object** json_out) {
+    if ((nullptr == key) || (nullptr == json_out)) {
         HMI_ERROR("wm:pm", "Argument is nullptr!!!");
         return;
     }
@@ -176,8 +211,8 @@ static void addStateToJson(
     json_object* json_obj = json_object_new_object();
     json_object_object_add(json_obj, "is_changed", json_object_new_boolean(is_changed));
     if (is_changed) {
-        HMI_DEBUG("wm:pm", "%s: state changed (%s)", key, state);
-        json_object_object_add(json_obj, "state", json_object_new_string(state));
+        HMI_DEBUG("wm:pm", "%s: state changed (%s)", key, state.c_str());
+        json_object_object_add(json_obj, "state", json_object_new_string(state.c_str()));
     }
     json_object_object_add(*json_out, key, json_obj);
 }
@@ -203,7 +238,34 @@ static void addStateToJson(const char* layer_name, unsigned int changed,
     json_object_object_add(*json_out, "areas", json_areas);
 }
 
-static void updateLocalState(int event_data, stm::stm_state_t crr_state) {
+static void updateLocalCarElementState(stm::stm_state_t crr_state) {
+    int car_state_no;
+    std::string car_state;
+    bool changed;
+
+    // Store previous layers
+    pm::g_prv_car_elements = pm::g_crr_car_elements;
+
+    // Update car elements
+    HMI_DEBUG("wm:pm", ">>> CAR ELEMENT");
+    for (int car_ele_no = stm::gStmCarElementNoMin;
+         car_ele_no <= stm::gStmCarElementNoMax; car_ele_no++) {
+        const char* car_ele_name = stm::gStmCarElementName[car_ele_no];
+
+        car_state_no = crr_state.car_element[car_ele_no].state;
+        car_state = stm::gStmCarStateNameList[car_ele_no][car_state_no];
+        changed = crr_state.car_element[car_ele_no].is_changed;
+
+        pm::g_crr_car_elements[car_ele_name].state = car_state;
+        pm::g_crr_car_elements[car_ele_name].changed = changed;
+
+        HMI_DEBUG("wm:pm", ">>> >>> NAME: %s", car_ele_name);
+        HMI_DEBUG("wm:pm", ">>> >>> >>> STATE:%s", car_state.c_str());
+        HMI_DEBUG("wm:pm", ">>> >>> >>> CHANGED:%d", changed);
+    }
+}
+
+static void updateLocalLayerState(int event_data, stm::stm_state_t crr_state) {
     int event_no, category_no, area_no;
 
     event_no    = (event_data & STM_MSK_EVT_NO) - 1;
@@ -229,8 +291,8 @@ static void updateLocalState(int event_data, stm::stm_state_t crr_state) {
 #if 1
         // If restriction mode is changed off -> on,
         // store current state for state of restriction mode off
-        if ((crr_state.restriction_mode.is_changed)
-            && (stm::gStmRestrictionModeStateNoOn == crr_state.restriction_mode.state)) {
+        if ((crr_state.car_element[stm::gStmCarElementNoRestrictionMode].is_changed)
+            && (stm::gStmRestrictionModeStateNoOn == crr_state.car_element[stm::gStmCarElementNoRestrictionMode].state)) {
             HMI_DEBUG("wm:lm", "Store current state for state of restriction mode off");
             pm::g_prv_layers_car_stop[layer_name] = pm::g_crr_layers[layer_name];
         }
@@ -238,7 +300,7 @@ static void updateLocalState(int event_data, stm::stm_state_t crr_state) {
         // If car state is changed car_stop -> car_run,
         // store current state for state of car stop
         if ((crr_state.car.is_changed)
-            && (stm::gStmCarStateNoRun == crr_state.car.state)) {
+            && (stm::gStmRunningNoRun == crr_state.car.state)) {
             HMI_DEBUG("wm:lm", "Store current state for state of car stop");
             pm::g_prv_layers_car_stop[layer_name] = pm::g_crr_layers[layer_name];
         }
@@ -257,15 +319,15 @@ static void updateLocalState(int event_data, stm::stm_state_t crr_state) {
 
             pm::LayoutState crr_layout_state;
 #if 1
-            if ((crr_state.restriction_mode.is_changed)
-                && (stm::gStmRestrictionModeStateNoOff == crr_state.restriction_mode.state)) {
+            if ((crr_state.car_element[stm::gStmCarElementNoRestrictionMode].is_changed)
+                && (stm::gStmRestrictionModeStateNoOff == crr_state.car_element[stm::gStmCarElementNoRestrictionMode].state)) {
                 // If restriction mode is changed on -> off,
                 // restore state of restriction mode off
                 HMI_DEBUG("wm:lm", "Restriction mode is changed on -> off, so restore state of restriction mode off");
                 crr_layout_state = pm::g_prv_layers_car_stop[layer_name].layout_state;
 #else
-            if ((crr_state.car.is_changed)
-                && (stm::gStmCarStateNoStop == crr_state.car.state)) {
+            if ((crr_state.car_element[gStmCarElementNoRunning].is_changed)
+                && (stm::gStmCarElementNoStop == crr_state.car_element[gStmCarElementNoRunning].state)) {
                 // If car state is changed car_run -> car_stop,
                 // restore state of car stop
                 HMI_DEBUG("wm:lm", "Car state is changed car_run -> car_stop, so restore state of car stop");
@@ -404,6 +466,7 @@ static void updateLocalState(int event_data, stm::stm_state_t crr_state) {
             }
             // Update current layout of this layer
             pm::g_crr_layers[layer_name].layout_state = crr_layout_state;
+            pm::g_crr_layers[layer_name].changed = crr_state.layer[layer_no].is_changed;
         }
     }
 
@@ -421,65 +484,41 @@ static void updateLocalState(int event_data, stm::stm_state_t crr_state) {
             HMI_DEBUG("wm:pm", ">>> >>> >>> >>> CTG:%s", as.category.c_str());
             HMI_DEBUG("wm:pm", ">>> >>> >>> >>> ROLE:%s", as.role.c_str());
         }
+        HMI_DEBUG("wm:pm", ">>> >>> CHANGED:%d", ls.changed);
     }
 }
 
+static void updateLocalState(int event_data, stm::stm_state_t crr_state) {
+    updateLocalCarElementState(crr_state);
+    updateLocalLayerState(event_data, crr_state);
+}
+
 static void createOutputInformation(stm::stm_state_t crr_state, json_object **json_out) {
-    // Create result
+    json_object* json_tmp;
+
+    // Create car element information
     // {
-    //     "parking_brake": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
+    //     "car_elements": [
+    //     {
+    //         "parking_brake": {
+    //             "is_changed": <bool>,
+    //             "state": <const char*>
+    //         },
+    //         ...
     //     },
-    addStateToJson("parking_brake",
-                   crr_state.parking_brake.is_changed,
-                   stm::gStmParkingBrakeStateNo2Name[crr_state.parking_brake.state],
-                   json_out);
-
-    //     "accel_pedal": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    addStateToJson("accel_pedal",
-                   crr_state.accel_pedal.is_changed,
-                   stm::gStmAccelPedalStateNo2Name[crr_state.accel_pedal.state],
-                   json_out);
-
-    //     "lightstatus_brake": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    addStateToJson("lightstatus_brake",
-                   crr_state.lightstatus_brake.is_changed,
-                   stm::gStmLightstatusBrakeStateNo2Name[crr_state.lightstatus_brake.state],
-                   json_out);
-
-    //     "car": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    addStateToJson("car",
-                   crr_state.car.is_changed,
-                   stm::gStmCarStateNo2Name[crr_state.car.state],
-                   json_out);
-
-    //     "lamp": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    addStateToJson("lamp",
-                   crr_state.lamp.is_changed,
-                   stm::gStmLampStateNo2Name[crr_state.lamp.state],
-                   json_out);
-
-    //     "restriction_mode": {
-    //         "is_changed": <bool>,
-    //         "state": <const char*>
-    //     },
-    addStateToJson("restriction_mode",
-                   crr_state.restriction_mode.is_changed,
-                   stm::gStmRestrictionModeStateNo2Name[crr_state.restriction_mode.state],
-                   json_out);
+    json_object* json_car_ele = json_object_new_array();
+    const char* car_ele_name;
+    for (int car_ele_no = stm::gStmCarElementNoMin;
+         car_ele_no <= stm::gStmCarElementNoMax; car_ele_no++) {
+        car_ele_name = stm::gStmCarElementName[car_ele_no];
+        json_tmp = json_object_new_object();
+        addStateToJson(car_ele_name,
+                       pm::g_crr_car_elements[car_ele_name].changed,
+                       pm::g_crr_car_elements[car_ele_name].state,
+                       &json_tmp);
+        json_object_array_add(json_car_ele, json_tmp);
+    }
+    json_object_object_add(*json_out, "car_elements", json_car_ele);
 
     // Create layout information
     //
@@ -498,32 +537,28 @@ static void createOutputInformation(stm::stm_state_t crr_state, json_object **js
     //     },
     //     ...
     json_object* json_layer = json_object_new_array();
-    json_object* json_tmp;
+    const char* layer_name;
     for (int layer_no = stm::gStmLayerNoMin;
          layer_no <= stm::gStmLayerNoMax; layer_no++) {
-        const char* layer_name = stm::gStmLayerName[layer_no];
-        HMI_DEBUG("wm:pm", "LAYER:%s", layer_name);
-
+        layer_name = stm::gStmLayerName[layer_no];
         json_tmp = json_object_new_object();
         addStateToJson(layer_name,
-                       crr_state.layer[layer_no].is_changed,
+                       pm::g_crr_layers[layer_name].changed,
                        pm::g_crr_layers[layer_name].layout_state.area_list,
                        &json_tmp);
         json_object_array_add(json_layer, json_tmp);
     }
-
-    // Add json array of layer
     json_object_object_add(*json_out, "layers", json_layer);
 }
 
 static int checkPolicyEntry(int event, uint64_t delay_ms, std::string role);
 static void controlTimerEvent(stm::stm_state_t crr_state) {
-    if (crr_state.car.is_changed) {
-        if (stm::gStmCarStateNoRun == crr_state.car.state) {
+    if (crr_state.car_element[stm::gStmCarElementNoRunning].is_changed) {
+        if (stm::gStmRunningNoRun == crr_state.car_element[stm::gStmCarElementNoRunning].state) {
             // Set delay event(restriction mode on)
             checkPolicyEntry(STM_EVT_NO_RESTRICTION_MODE_ON, 3000, "");
         }
-        else if (stm::gStmCarStateNoStop == crr_state.car.state) {
+        else if (stm::gStmRunningNoStop == crr_state.car_element[stm::gStmCarElementNoRunning].state) {
             // Stop timer for restriction on event
             if (pm::event_source_list.find(STM_EVT_NO_RESTRICTION_MODE_ON)
               != pm::event_source_list.end()) {
@@ -577,47 +612,6 @@ static int checkPolicy(sd_event_source *source, void *data) {
         }
         return -1;
     }
-
-    HMI_DEBUG("wm:pm", "parking brake state     (is_changed:%d state:%d:%s)",
-              crr_state.parking_brake.is_changed,
-              crr_state.parking_brake.state,
-              stm::gStmParkingBrakeStateNo2Name[crr_state.parking_brake.state]);
-    HMI_DEBUG("wm:pm", "accelerator pedal state (is_changed:%d state:%d:%s)",
-              crr_state.accel_pedal.is_changed,
-              crr_state.accel_pedal.state,
-              stm::gStmAccelPedalStateNo2Name[crr_state.accel_pedal.state]);
-    HMI_DEBUG("wm:pm", "lightstatus brake state (is_changed:%d state:%d:%s)",
-              crr_state.lightstatus_brake.is_changed,
-              crr_state.lightstatus_brake.state,
-              stm::gStmLightstatusBrakeStateNo2Name[crr_state.lightstatus_brake.state]);
-    HMI_DEBUG("wm:pm", "car state               (is_changed:%d state:%d:%s)",
-              crr_state.car.is_changed,
-              crr_state.car.state,
-              stm::gStmCarStateNo2Name[crr_state.car.state]);
-    HMI_DEBUG("wm:pm", "lamp state              (is_changed:%d state:%d:%s)",
-              crr_state.lamp.is_changed,
-              crr_state.lamp.state,
-              stm::gStmLampStateNo2Name[crr_state.lamp.state]);
-    HMI_DEBUG("wm:pm", "restriction mode state  (is_changed:%d state:%d:%s)",
-              crr_state.restriction_mode.is_changed,
-              crr_state.restriction_mode.state,
-              stm::gStmRestrictionModeStateNo2Name[crr_state.restriction_mode.state]);
-    HMI_DEBUG("wm:pm", "homescreen state        (is_changed:%d state:%d:%s)",
-              crr_state.layer[stm::gStmLayerNoHomescreen].is_changed,
-              crr_state.layer[stm::gStmLayerNoHomescreen].state,
-              stm::gStmLayoutNo2Name[crr_state.layer[stm::gStmLayerNoHomescreen].state]);
-    HMI_DEBUG("wm:pm", "apps state              (is_changed:%d state:%d:%s)",
-              crr_state.layer[stm::gStmLayerNoApps].is_changed,
-              crr_state.layer[stm::gStmLayerNoApps].state,
-              stm::gStmLayoutNo2Name[crr_state.layer[stm::gStmLayerNoApps].state]);
-    HMI_DEBUG("wm:pm", "restriction state       (is_changed:%d state:%d:%s)",
-              crr_state.layer[stm::gStmLayerNoRestriction].is_changed,
-              crr_state.layer[stm::gStmLayerNoRestriction].state,
-              stm::gStmLayoutNo2Name[crr_state.layer[stm::gStmLayerNoRestriction].state]);
-    HMI_DEBUG("wm:pm", "on_screen state         (is_changed:%d state:%d:%s)",
-              crr_state.layer[stm::gStmLayerNoOnScreen].is_changed,
-              crr_state.layer[stm::gStmLayerNoOnScreen].state,
-              stm::gStmLayoutNo2Name[crr_state.layer[stm::gStmLayerNoOnScreen].state]);
 
     // Update state which is managed by PolicyManager
     updateLocalState(event_data, crr_state);
