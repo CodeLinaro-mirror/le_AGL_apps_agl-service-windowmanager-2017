@@ -132,7 +132,7 @@ typedef struct CarInfo {
     bool parking_brake_stt;
     bool accel_pedal_stt;
     double accel_pedal_pos;
-    const char *car_stt;
+    bool running_stt;
     bool headlamp_stt;
     bool lightstatus_brake_stt;
 } CarInfo;

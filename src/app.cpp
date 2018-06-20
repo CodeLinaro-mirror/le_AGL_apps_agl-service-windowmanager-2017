@@ -168,11 +168,11 @@ void App::updateCarElements(json_object* json_out) {
             }
             else if ("running" == car_ele_name) {
                 if ("stop" == state) {
-                    this->crr_car_info.car_stt = "stop";
+                    this->crr_car_info.running_stt = false;
                     this->emitCarStop();
                 }
                 else if ("run" == state) {
-                    this->crr_car_info.car_stt = "run";
+                    this->crr_car_info.running_stt = true;
                     this->emitCarRun();
                 }
                 else {
@@ -321,7 +321,7 @@ App::App(wl::display *d)
    this->crr_car_info.parking_brake_stt = true;
    this->crr_car_info.accel_pedal_stt = false;
    this->crr_car_info.accel_pedal_pos = 0;
-   this->crr_car_info.car_stt = "stop";
+   this->crr_car_info.running_stt = false;
    this->crr_car_info.headlamp_stt = false;
 }
 
