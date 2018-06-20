@@ -45,7 +45,7 @@ public:
         SignalNoMax = SignalNum - 1,
     };
 
-    const std::vector<const char*> kSignalName_{
+    const std::vector<const char*> kSignalName{
         "vehicle.speed",
         "transmission_gear_position",
         "headlamp_status",
@@ -86,7 +86,7 @@ private:
         TransGearPosValN,
     };
 
-    const std::vector<const char*> kFilterValue_{
+    const std::vector<const char*> kFilterValue{
         "", // vehicle.speed
         "", // transmission_gear_position
         "", // headlamp_status
@@ -95,15 +95,15 @@ private:
         "", // lightstatus.brake
     };
 
-    int vehicle_speed_;
-    int trans_gear_pos_;
-    json_bool headlamp_status_;
-    json_bool parking_brake_status_;
-    double accel_pedal_pos_;
-    bool accel_pedal_stt_;
-    json_bool lightstatus_brake_status_;
+    int vehicle_speed;
+    int trans_gear_pos;
+    json_bool headlamp_status;
+    json_bool parking_brake_status;
+    double accel_pedal_pos;
+    bool accel_pedal_stt;
+    json_bool lightstatus_brake_status;
 
-    bool is_changed_accel_pedal_stt_;
+    bool is_changed_accel_pedal_stt;
 };
 
 } // namespace wm

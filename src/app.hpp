@@ -253,12 +253,12 @@ struct App {
 private:
    typedef std::map<std::string, std::string> RoleState;
 
-   PolicyManager pm_;
-   LayoutManager lm_;
-   std::unordered_map<std::string, std::string> drawingname2role_;
-   std::unordered_map<std::string, std::string> role2drawingname_;
-   std::unordered_map<int, int> appid2role_;
-   CarInfo crr_car_info_;
+   PolicyManager pm;
+   LayoutManager lm;
+   std::unordered_map<std::string, std::string> drawingname2role;
+   std::unordered_map<std::string, std::string> role2drawingname;
+   std::unordered_map<int, int> appid2role;
+   CarInfo crr_car_info;
    std::map<std::string, RoleState> crr_layer_state;
 
    void updateCarStates(json_object* json_out);
@@ -268,8 +268,8 @@ private:
    const char* convertDrawingNameToRole(char const *drawing_name);
 
 #if 0
-   struct id_allocator app_id_alloc_;
-   std::unordered_map<std::string, int> appname2appid_;
+   struct id_allocator app_id_alloc;
+   std::unordered_map<std::string, int> appname2appid;
 #endif
 
    optional<int> lookup_id(char const *name);

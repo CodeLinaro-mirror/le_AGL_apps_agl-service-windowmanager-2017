@@ -41,7 +41,7 @@ int LayoutManager::initialize() {
 }
 
 compositor::rect LayoutManager::getAreaSize(const char* area) {
-    return this->area2size_[area];
+    return this->area2size[area];
 }
 
 extern const char* kDefaultLayoutDb;
@@ -106,12 +106,12 @@ int LayoutManager::loadLayoutDb() {
         area_size.w = jh::getIntFromJson(json_rect, "w");
         area_size.h = jh::getIntFromJson(json_rect, "h");
 
-        this->area2size_[area] = area_size;
+        this->area2size[area] = area_size;
     }
 
     // Check
-    for(auto itr = this->area2size_.begin();
-      itr != this->area2size_.end(); ++itr) {
+    for(auto itr = this->area2size.begin();
+      itr != this->area2size.end(); ++itr) {
         HMI_DEBUG("wm:lm", "area:%s x:%d y:%d w:%d h:%d",
                   itr->first.c_str(), itr->second.x, itr->second.y,
                   itr->second.w, itr->second.h);

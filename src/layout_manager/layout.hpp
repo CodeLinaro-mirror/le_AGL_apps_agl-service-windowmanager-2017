@@ -55,7 +55,7 @@ private:
     LayoutManager(LayoutManager &&) = delete;
     LayoutManager &operator=(LayoutManager &&) = delete;
 
-    std::unordered_map<std::string, compositor::rect> area2size_;
+    std::unordered_map<std::string, compositor::rect> area2size;
 
     int loadLayoutDb();
 };

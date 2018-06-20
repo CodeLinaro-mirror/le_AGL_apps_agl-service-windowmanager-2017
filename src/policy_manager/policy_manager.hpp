@@ -53,13 +53,13 @@ private:
     PolicyManager &operator=(PolicyManager &&) = delete;
 
     // Convert map
-    std::unordered_map<std::string, int> eventname2no_;
-    std::unordered_map<std::string, int> categoryname2no_;
-    std::unordered_map<std::string, int> areaname2no_;
+    std::unordered_map<std::string, int> eventname2no;
+    std::unordered_map<std::string, int> categoryname2no;
+    std::unordered_map<std::string, int> areaname2no;
 
-    std::unordered_map<std::string, std::string> role2category_;
-    std::unordered_map<std::string, std::string> category2role_;
-    std::unordered_map<std::string, std::string> role2defaultarea_;
+    std::unordered_map<std::string, std::string> role2category;
+    std::unordered_map<std::string, std::string> category2role;
+    std::unordered_map<std::string, std::string> role2defaultarea;
 
     void initializeLocalState();
     int initializeSdEventLoop();
