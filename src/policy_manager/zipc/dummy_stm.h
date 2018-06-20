@@ -24,21 +24,22 @@
 #define STM_FALSE 0
 
 // Event number
-#define STM_EVT_NO_ACTIVATE              0x01
-#define STM_EVT_NO_DEACTIVATE            0x02
-#define STM_EVT_NO_TRANS_GEAR_N          0x03
-#define STM_EVT_NO_TRANS_GEAR_NOT_N      0x04
-#define STM_EVT_NO_PARKING_BRAKE_OFF     0x05
-#define STM_EVT_NO_PARKING_BRAKE_ON      0x06
-#define STM_EVT_NO_ACCEL_PEDAL_OFF       0x07
-#define STM_EVT_NO_ACCEL_PEDAL_ON        0x08
-#define STM_EVT_NO_TIMER_EXPIRED         0x09
-#define STM_EVT_NO_LAMP_OFF              0x0A
-#define STM_EVT_NO_LAMP_ON               0x0B
-#define STM_EVT_NO_LIGHTSTATUS_BRAKE_OFF 0x0C
-#define STM_EVT_NO_LIGHTSTATUS_BRAKE_ON  0x0D
-#define STM_EVT_NO_RESTRICTION_MODE_OFF  0x0E
-#define STM_EVT_NO_RESTRICTION_MODE_ON   0x0F
+#define STM_EVT_NO_NONE                  0x01
+#define STM_EVT_NO_ACTIVATE              0x02
+#define STM_EVT_NO_DEACTIVATE            0x03
+#define STM_EVT_NO_TRANS_GEAR_N          0x04
+#define STM_EVT_NO_TRANS_GEAR_NOT_N      0x05
+#define STM_EVT_NO_PARKING_BRAKE_OFF     0x06
+#define STM_EVT_NO_PARKING_BRAKE_ON      0x07
+#define STM_EVT_NO_ACCEL_PEDAL_OFF       0x08
+#define STM_EVT_NO_ACCEL_PEDAL_ON        0x09
+#define STM_EVT_NO_TIMER_EXPIRED         0x0A
+#define STM_EVT_NO_LAMP_OFF              0x0B
+#define STM_EVT_NO_LAMP_ON               0x0C
+#define STM_EVT_NO_LIGHTSTATUS_BRAKE_OFF 0x0D
+#define STM_EVT_NO_LIGHTSTATUS_BRAKE_ON  0x0E
+#define STM_EVT_NO_RESTRICTION_MODE_OFF  0x0F
+#define STM_EVT_NO_RESTRICTION_MODE_ON   0x10
 
 // Category number
 #define STM_CTG_NO_NONE         0x0100
@@ -52,24 +53,20 @@
 #define STM_CTG_NO_SYSTEM       0x0900
 
 // Area number
-#define STM_ARA_NO_FULL                   0x010000
-#define STM_ARA_NO_NORMAL                 0x020000
-#define STM_ARA_NO_SPLIT_MAIN             0x030000
-#define STM_ARA_NO_SPLIT_SUB              0x040000
-#define STM_ARA_NO_ON_SCREEN              0x050000
-#define STM_ARA_NO_RESTRICTION_NORMAL     0x060000
-#define STM_ARA_NO_RESTRICTION_SPLIT_MAIN 0x070000
-#define STM_ARA_NO_RESTRICTION_SPLIT_SUB  0x080000
+#define STM_ARA_NO_NONE                   0x010000
+#define STM_ARA_NO_FULL                   0x020000
+#define STM_ARA_NO_NORMAL                 0x030000
+#define STM_ARA_NO_SPLIT_MAIN             0x040000
+#define STM_ARA_NO_SPLIT_SUB              0x050000
+#define STM_ARA_NO_ON_SCREEN              0x060000
+#define STM_ARA_NO_RESTRICTION_NORMAL     0x070000
+#define STM_ARA_NO_RESTRICTION_SPLIT_MAIN 0x080000
+#define STM_ARA_NO_RESTRICTION_SPLIT_SUB  0x090000
 
 // Mask
 #define STM_MSK_EVT_NO 0x0000FF
 #define STM_MSK_CTG_NO 0x00FF00
 #define STM_MSK_ARA_NO 0xFF0000
-
-// Number of events, categories and areas
-#define STM_NUM_EVT 15
-//#define STM_NUM_CTG  9
-#define STM_NUM_ARA  8
 
 // Enum for state
 enum stm_trans_gear_state_ {
@@ -124,6 +121,30 @@ enum stm_layout_ {
     gStmLayoutNoSystem,
 };
 
+enum stm_event_ {
+    gStmEventNoNone = 0,
+    gStmEventNoActive,
+    gStmEventNoDeactive,
+    gStmEventNoTransGearN,
+    gStmEventNoTransGearNotN,
+    gStmEventNoParkingBrakeOff,
+    gStmEventNoParkingBrakeOn,
+    gStmEventNoAccelPedalOff,
+    gStmEventNoAccelPedalOn,
+    gStmEventNoTimerExpired,
+    gStmEventNoLampOff,
+    gStmEventNoLampOn,
+    gStmEventNoLightstatusBrakeOff,
+    gStmEventNoLightstatusBrakeOn,
+    gStmEventNoRestrictionModeOff,
+    gStmEventNoRestrictionModeOn,
+
+    gStmEventNoNum,
+
+    gStmEventNoMin = gStmEventNoNone,
+    gStmEventNoMax = gStmEventNoNum - 1,
+};
+
 enum stm_category_ {
     gStmCategoryNoNone = 0,
     gStmCategoryNoHomescreen,
@@ -138,6 +159,23 @@ enum stm_category_ {
 
     gStmCategoryNoMin = gStmCategoryNoNone,
     gStmCategoryNoMax = gStmCategoryNoNum - 1,
+};
+
+enum stm_area_ {
+    gStmAreaNoNone = 0,
+    gStmAreaNoFullscreen,
+    gStmAreaNoNormal,
+    gStmAreaNoSplitMain,
+    gStmAreaNoSplitSub,
+    gStmAreaNoOnScreen,
+    gStmAreaNoRestrictionNormal,
+    gStmAreaNoRestrictionSplitMain,
+    gStmAreaNoRestrictionSplitSub,
+
+    gStmAreaNoNum,
+
+    gStmAreaNoMin = gStmAreaNoNone,
+    gStmAreaNoMax = gStmAreaNoNum - 1,
 };
 
 enum stm_layer_ {
