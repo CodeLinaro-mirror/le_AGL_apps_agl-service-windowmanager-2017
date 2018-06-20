@@ -248,7 +248,7 @@ struct App {
    void surface_removed(uint32_t surface_id);
 
    void setAccelPedalPos(double val);
-   void updateWindowResource(json_object* json_out);
+   void updateWindowResources(json_object* json_out);
 
 private:
    typedef std::map<std::string, std::string> RoleState;
@@ -261,6 +261,8 @@ private:
    CarInfo crr_car_info_;
    std::map<std::string, RoleState> crr_layer_state;
 
+   void updateCarStates(json_object* json_out);
+   void updateLayers(json_object* json_out);
    void setSurfaceSize(const char* role, const char* area);
    int loadAppDb();
    const char* convertDrawingNameToRole(char const *drawing_name);
