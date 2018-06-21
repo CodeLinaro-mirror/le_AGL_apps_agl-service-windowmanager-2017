@@ -338,10 +338,10 @@ int App::init() {
    // Store my context for calling callback for PolicyManager
    rm::context = this;
 
-#if 1 // @@@@@
+   // TODO: This process is necessary for checking right of requested role.
+   //       If other module check it, this process will be removed.
    // Load app.db
    this->loadAppDb();
-#endif
 
    // Initialize PolicyManager
    this->pm.initialize();
@@ -536,10 +536,6 @@ void App::allocateWindowResource(char const *event, char const *drawing_name,
 
     // TODO:
     // Check role
-
-    // TODO:
-    // If event is "activate" and area is not specifid,
-    // get default value by using role
 
     // Input event to PolicyManager
     json_object* json_in = json_object_new_object();
