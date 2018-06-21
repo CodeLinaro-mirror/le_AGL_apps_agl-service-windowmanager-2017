@@ -41,9 +41,6 @@ add_library(${TARGETS_WM} MODULE
    layers.cpp
    layers.hpp
    controller_hooks.hpp
-   config.cpp
-   config.hpp
-   policy.hpp
    wm_client.cpp
    wm_error.cpp
    applist.cpp

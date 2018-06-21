@@ -24,11 +24,9 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <experimental/optional>
-#include "config.hpp"
 #include "controller_hooks.hpp"
 #include "layers.hpp"
 #include "layout.hpp"
-#include "policy.hpp"
 #include "result.hpp"
 #include "wayland_ivi_wm.hpp"
 #include "hmi-debug.h"
@@ -179,8 +177,6 @@ struct App
     std::unique_ptr<struct compositor::controller> controller;
     std::vector<std::unique_ptr<struct wl::output>> outputs;
 
-    struct config config;
-
     // track current layouts separately
     layer_map layers;
 
@@ -189,8 +185,6 @@ struct App
 
     // Set by AFB API when wayland events need to be dispatched
     std::atomic<bool> pending_events;
-
-    Policy policy;
 
     std::map<const char *, struct afb_event> map_afb_event;
 
