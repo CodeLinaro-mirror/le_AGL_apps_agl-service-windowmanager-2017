@@ -67,6 +67,10 @@
         {
             "name": "Restriction",
             "role": "restriction"
+        },
+        {
+            "name": "^OnScreen.*",
+            "role": "pop_up"
         }
     ]
 }

@@ -35,6 +35,7 @@
 #include <regex>
 #include <thread>
 #include <string>
+#include <regex>
 
 
 namespace wm {
@@ -476,16 +477,22 @@ void App::layout_commit() {
 }
 
 const char* App::convertDrawingNameToRole(char const *drawing_name) {
-    const char* role;
+    const char* role = nullptr;
 
-    if (this->drawingname2role.find(drawing_name) != this->drawingname2role.end()) {
-        // drawing_name is old role. So convert to new role.
-        role = this->drawingname2role[drawing_name].c_str();
+    for (auto const &dr : this->drawingname2role) {
+        std::regex regex = std::regex(dr.first);
+        if (std::regex_match(drawing_name, regex)) {
+            // drawing_name is old role. So convert to new role.
+            role = dr.second.c_str();
+            break;
+        }
     }
-    else {
+
+    if (nullptr == role) {
         // drawing_name is new role.
         role = drawing_name;
     }
+
     HMI_DEBUG("wm", "drawing_name:%s -> role: %s", drawing_name, role);
 
     return role;
@@ -499,6 +506,7 @@ void App::allocateWindowResource(char const *event, char const *drawing_name,
     // Convert old role to new role
     if ((nullptr != drawing_name) && (0 != strcmp("", drawing_name))) {
         new_role = this->convertDrawingNameToRole(drawing_name);
+        HMI_DEBUG("wm", "new_role: %s", new_role);
     }
 
     if (0 == strcmp("activate", event)) {

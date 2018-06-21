@@ -33,8 +33,8 @@
         "description": "For ALS, role:video is included here",
     },
     {
-        "category": "popup",
-        "role": "popup",
+        "category": "pop_up",
+        "role": "pop_up",
         "area": "on_screen",
     },
     {
