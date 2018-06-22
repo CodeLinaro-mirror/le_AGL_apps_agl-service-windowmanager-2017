@@ -1,27 +1,17 @@
 {
     "layouts": [
         {
-            "name": "pu",
-            "layer": "on_screen",
+            "name": "homescreen",
+            "layer": "far_homescreen",
             "areas": [
                 {
-                    "name": "pop_up",
-                    "category": "pop_up"
+                    "name": "fullscreen",
+                    "category": "homescreen"
                 }
             ]
         },
         {
-            "name": "sa",
-            "layer": "on_screen",
-            "areas": [
-                {
-                    "name": "system_alert",
-                    "category": "system_alert"
-                }
-            ]
-        },
-        {
-            "name": "m1",
+            "name": "map.normal",
             "layer": "apps",
             "areas": [
                 {
@@ -31,7 +21,7 @@
             ]
         },
         {
-            "name": "m2",
+            "name": "map.split",
             "layer": "apps",
             "areas": [
                 {
@@ -45,7 +35,7 @@
             ]
         },
         {
-            "name": "mf",
+            "name": "map.fullscreen",
             "layer": "apps",
             "areas": [
                 {
@@ -55,7 +45,7 @@
             ]
         },
         {
-            "name": "s1",
+            "name": "splitable.normal",
             "layer": "apps",
             "areas": [
                 {
@@ -65,7 +55,7 @@
             ]
         },
         {
-            "name": "s2",
+            "name": "splitable.split",
             "layer": "apps",
             "areas": [
                 {
@@ -79,7 +69,7 @@
             ]
         },
         {
-            "name": "g",
+            "name": "general.normal",
             "layer": "apps",
             "areas": [
                 {
@@ -89,7 +79,7 @@
             ]
         },
         {
-            "name": "system",
+            "name": "system.normal",
             "layer": "apps",
             "areas": [
                 {
@@ -99,27 +89,17 @@
             ]
         },
         {
-            "name": "hs",
-            "layer": "homescreen",
+            "name": "software_keyboard",
+            "layer": "near_homescreen",
             "areas": [
                 {
-                    "name": "fullscreen",
-                    "category": "homescreen"
+                    "name": "software_keyboard",
+                    "category": "software_keyboard"
                 }
             ]
         },
         {
-            "name": "system_alert",
-            "layer": "on_screen",
-            "areas": [
-                {
-                    "name": "system_alert",
-                    "category": "system_alert"
-                }
-            ]
-        },
-        {
-            "name": "restriction",
+            "name": "restriction.normal",
             "layer": "restriction",
             "areas": [
                 {
@@ -149,56 +129,22 @@
             ]
         },
         {
-            "name": "software_keyboard",
-            "layer": "near_homescreen",
+            "name": "pop_up",
+            "layer": "on_screen",
             "areas": [
                 {
-                    "name": "software_keyboard",
-                    "category": "software_keyboard"
+                    "name": "pop_up",
+                    "category": "pop_up"
                 }
             ]
         },
         {
-            "name": "applications.map",
-            "layer": "apps",
+            "name": "system_alert",
+            "layer": "on_screen",
             "areas": [
                 {
-                    "name": "normal",
-                    "category": "map"
-                }
-            ]
-        },
-        {
-            "name": "applications.map_split",
-            "layer": "apps",
-            "areas": [
-                {
-                    "name": "split.main",
-                    "category": "map"
-                },
-                {
-                    "name": "split.sub",
-                    "category": "general"
-                }
-            ]
-        },
-        {
-            "name": "general",
-            "layer": "apps",
-            "areas": [
-                {
-                    "name": "normal",
-                    "category": "general"
-                }
-            ]
-        },
-        {
-            "name": "far_homescreen",
-            "layer": "far_homescreen",
-            "areas": [
-                {
-                    "name": "fullscreen",
-                    "category": "homescreen"
+                    "name": "system_alert",
+                    "category": "system_alert"
                 }
             ]
         }
