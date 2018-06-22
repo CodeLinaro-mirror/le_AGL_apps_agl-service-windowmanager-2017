@@ -24,7 +24,7 @@
 namespace wm
 {
 
-struct WindowManager;
+class WindowManager;
 
 struct controller_hooks
 {
