@@ -3,6 +3,7 @@
 #include "hmi-debug.h"
 
 const char* gStmEventName[] = {
+    "none",
     "activate",
     "deactivate",
     "trans_gear_neutral",
@@ -21,6 +22,7 @@ const char* gStmEventName[] = {
 };
 
 const int gStmEventNo[] = {
+    STM_EVT_NO_NONE,
     STM_EVT_NO_ACTIVATE,
     STM_EVT_NO_DEACTIVATE,
     STM_EVT_NO_TRANS_GEAR_N,
@@ -39,6 +41,7 @@ const int gStmEventNo[] = {
 };
 
 const char* gStmCategoryName[] = {
+    "none",
     "homescreen",
     "map",
     "general",
@@ -50,6 +53,7 @@ const char* gStmCategoryName[] = {
 };
 
 const int gStmCategoryNo[] = {
+    STM_CTG_NO_NONE,
     STM_CTG_NO_HOMESCREEN,
     STM_CTG_NO_MAP,
     STM_CTG_NO_GENERAL,

@@ -24,31 +24,33 @@
 #define STM_FALSE 0
 
 // Event number
-#define STM_EVT_NO_ACTIVATE              0x01
-#define STM_EVT_NO_DEACTIVATE            0x02
-#define STM_EVT_NO_TRANS_GEAR_N          0x03
-#define STM_EVT_NO_TRANS_GEAR_NOT_N      0x04
-#define STM_EVT_NO_PARKING_BRAKE_OFF     0x05
-#define STM_EVT_NO_PARKING_BRAKE_ON      0x06
-#define STM_EVT_NO_ACCEL_PEDAL_OFF       0x07
-#define STM_EVT_NO_ACCEL_PEDAL_ON        0x08
-#define STM_EVT_NO_TIMER_EXPIRED         0x09
-#define STM_EVT_NO_LAMP_OFF              0x0A
-#define STM_EVT_NO_LAMP_ON               0x0B
-#define STM_EVT_NO_LIGHTSTATUS_BRAKE_OFF 0x0C
-#define STM_EVT_NO_LIGHTSTATUS_BRAKE_ON  0x0D
-#define STM_EVT_NO_RESTRICTION_MODE_OFF  0x0E
-#define STM_EVT_NO_RESTRICTION_MODE_ON   0x0F
+#define STM_EVT_NO_NONE                  0x01
+#define STM_EVT_NO_ACTIVATE              0x02
+#define STM_EVT_NO_DEACTIVATE            0x03
+#define STM_EVT_NO_TRANS_GEAR_N          0x04
+#define STM_EVT_NO_TRANS_GEAR_NOT_N      0x05
+#define STM_EVT_NO_PARKING_BRAKE_OFF     0x06
+#define STM_EVT_NO_PARKING_BRAKE_ON      0x07
+#define STM_EVT_NO_ACCEL_PEDAL_OFF       0x08
+#define STM_EVT_NO_ACCEL_PEDAL_ON        0x09
+#define STM_EVT_NO_TIMER_EXPIRED         0x0A
+#define STM_EVT_NO_LAMP_OFF              0x0B
+#define STM_EVT_NO_LAMP_ON               0x0C
+#define STM_EVT_NO_LIGHTSTATUS_BRAKE_OFF 0x0D
+#define STM_EVT_NO_LIGHTSTATUS_BRAKE_ON  0x0E
+#define STM_EVT_NO_RESTRICTION_MODE_OFF  0x0F
+#define STM_EVT_NO_RESTRICTION_MODE_ON   0x10
 
 // Category number
-#define STM_CTG_NO_HOMESCREEN   0x0100
-#define STM_CTG_NO_MAP          0x0200
-#define STM_CTG_NO_GENERAL      0x0300
-#define STM_CTG_NO_SPLITABLE    0x0400
-#define STM_CTG_NO_POPUP        0x0500
-#define STM_CTG_NO_SYSTEM_ALERT 0x0600
-#define STM_CTG_NO_RESTRICTION  0x0700
-#define STM_CTG_NO_SYSTEM       0x0800
+#define STM_CTG_NO_NONE         0x0100
+#define STM_CTG_NO_HOMESCREEN   0x0200
+#define STM_CTG_NO_MAP          0x0300
+#define STM_CTG_NO_GENERAL      0x0400
+#define STM_CTG_NO_SPLITABLE    0x0500
+#define STM_CTG_NO_POPUP        0x0600
+#define STM_CTG_NO_SYSTEM_ALERT 0x0700
+#define STM_CTG_NO_RESTRICTION  0x0800
+#define STM_CTG_NO_SYSTEM       0x0900
 
 // Area number
 #define STM_ARA_NO_NONE                   0x010000
@@ -125,7 +127,8 @@ enum stm_layout_ {
 };
 
 enum stm_event_ {
-    gStmEventNoActive = 0,
+    gStmEventNoNone = 0,
+    gStmEventNoActive,
     gStmEventNoDeactive,
     gStmEventNoTransGearN,
     gStmEventNoTransGearNotN,
@@ -143,12 +146,13 @@ enum stm_event_ {
 
     gStmEventNoNum,
 
-    gStmEventNoMin = gStmEventNoActive,
+    gStmEventNoMin = gStmEventNoNone,
     gStmEventNoMax = gStmEventNoNum - 1,
 };
 
 enum stm_category_ {
-    gStmCategoryNoHomescreen = 0,
+    gStmCategoryNoNone = 0,
+    gStmCategoryNoHomescreen,
     gStmCategoryNoMap,
     gStmCategoryNoGeneral,
     gStmCategoryNoSplitable,
@@ -158,7 +162,7 @@ enum stm_category_ {
 
     gStmCategoryNoNum,
 
-    gStmCategoryNoMin = gStmCategoryNoHomescreen,
+    gStmCategoryNoMin = gStmCategoryNoNone,
     gStmCategoryNoMax = gStmCategoryNoNum - 1,
 };
 
