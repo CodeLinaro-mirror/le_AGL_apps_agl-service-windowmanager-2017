@@ -17,7 +17,7 @@
 #include <fstream>
 #include <regex>
 
-#include "app.hpp"
+#include "window_manager.hpp"
 #include "../include/json.hpp"
 #include "applist.hpp"
 
