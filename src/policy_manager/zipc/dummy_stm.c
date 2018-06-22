@@ -605,6 +605,10 @@ int stmTransitionState(int event, stm_state_t* state) {
                             g_crr_state.layer[gStmLayerNoRestriction].state = gStmLayoutNoRstNml;
                             g_crr_state.layer[gStmLayerNoRestriction].changed = STM_TRUE;
                         }
+                        else if (g_crr_state.layer[gStmLayerNoApps].state == gStmLayoutNoMapSpl) {
+                            g_crr_state.layer[gStmLayerNoRestriction].state = gStmLayoutNoRstSplSub;
+                            g_crr_state.layer[gStmLayerNoRestriction].changed = STM_TRUE;
+                        }
                         break;
                     default:
                         // nop
