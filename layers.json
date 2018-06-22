@@ -15,14 +15,14 @@
          "comment": "Single BackGround layer map for the Navigation, Radio and MediaPlayer"
       },
       {
-         "role": "^HomeScreen$|homescreen",
+         "role": "homescreen",
          "name": "FarHomeScreen",
          "layer_id": 1000,
          "area": { "type": "full" },
          "comment": "FarHomeScreen is the part of HomeScreen, and lawer layer of z order for HomeScreen"
       },
       {
-         "role": "Music|Video|WebBrowser|MediaPlayer|Radio|Phone|Navigation|HVAC|Settings|Dashboard|POI|Mixer|Fallback|launcher|music|video|browser|radio|phone|map|hvac|settings|dashboard|poi|mixer|sdl|fallback",
+         "role": "launcher|music|video|browser|radio|phone|map|hvac|settings|dashboard|poi|mixer|sdl|fallback",
          "name": "apps",
          "layer_id": 1001,
          "area": { "type": "rect", "rect": { "x": 0, "y": 218, "width": -1, "height": -433 } },
@@ -36,14 +36,14 @@
         "comment": "NearHomeScreen is the part of HomeScreen, and upper layer of z order for HomeScreen"
       },
       {
-        "role": "Restriction|restriction",
+        "role": "restriction",
         "name": "Restriction",
         "layer_id": 1003,
         "area": { "type": "rect", "rect": { "x": 0, "y": 218, "width": -1, "height": -433 } },
         "comment": "This layer is for restriction notification. This is used by restriction role"
       },
       {
-         "role": "^OnScreen.*|on_screen.*|pop_up|system_alert",
+         "role": "pop_up|system_alert",
          "name": "popups",
          "layer_id": 9999,
          "area": { "type": "rect", "rect": { "x": 0, "y": 760, "width": -1, "height": 400 } },

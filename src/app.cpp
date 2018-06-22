@@ -768,7 +768,7 @@ result<int> App::api_request_surface(char const *drawing_name) {
       /**
        * register drawing_name as fallback and make it displayed.
        */
-      lid = this->layers.get_layer_id(std::string("Fallback"));
+      lid = this->layers.get_layer_id(std::string("fallback"));
       HMI_DEBUG("wm", "%s is not registered in layers.json, then fallback as normal app", drawing_name);
       if(!lid){
           return Err<int>("Drawing name does not match any role, Fallback is disabled");
@@ -811,7 +811,7 @@ char const *App::api_request_surface(char const *drawing_name,
       /**
        * register drawing_name as fallback and make it displayed.
        */
-      lid = this->layers.get_layer_id(std::string("Fallback"));
+      lid = this->layers.get_layer_id(std::string("fallback"));
       HMI_DEBUG("wm", "%s is not registered in layers.json, then fallback as normal app", drawing_name);
       if(!lid){
           return "Drawing name does not match any role, Fallback is disabled";
