@@ -134,9 +134,9 @@ struct id_allocator
     }
 };
 
-struct WindowManager
+class WindowManager
 {
-
+  public:
     typedef std::unordered_map<uint32_t, struct compositor::rect> rect_map;
     typedef std::function<void(const char *err_msg)> reply_func;
 

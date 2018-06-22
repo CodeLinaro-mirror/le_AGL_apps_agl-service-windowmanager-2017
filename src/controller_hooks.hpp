@@ -28,7 +28,7 @@ struct WindowManager;
 
 struct controller_hooks
 {
-    struct WindowManager *app;
+    WindowManager *app;
 
     void surface_created(uint32_t surface_id);
 
