@@ -2,13 +2,8 @@
     "roles":[
     {
         "category": "homescreen",
-        "role": "homescreen | software_keyboard",
-        "area": "full | software_keyboard",
-    },
-    {
-        "category": "restriction",
-        "role": "restriction",
-        "area": "restriction.normal | restriction.split.main | restriction.split.sub",
+        "role": "homescreen",
+        "area": "fullscreen",
     },
     {
         "category": "map",
@@ -31,6 +26,16 @@
         "role": "splitable1 | splitable2 | video",
         "area": "normal | split.main | split.sub",
         "description": "For ALS, role:video is included here",
+    },
+    {
+        "category": "software_keyboard",
+        "role": "software_keyboard",
+        "area": "software_keyboard",
+    },
+    {
+        "category": "restriction",
+        "role": "restriction",
+        "area": "restriction.normal | restriction.split.main | restriction.split.sub",
     },
     {
         "category": "pop_up",
