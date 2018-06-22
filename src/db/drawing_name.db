@@ -1,5 +1,5 @@
 {
-    "apps": [
+    "drawing_names": [
         {
             "name": "HomeScreen",
             "role": "homescreen"

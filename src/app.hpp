@@ -264,13 +264,8 @@ private:
    void updateCarElements(json_object* json_out);
    void updateLayers(json_object* json_out);
    void setSurfaceSize(const char* role, const char* area);
-   int loadAppDb();
+   int loadDrawingNameDb();
    const char* convertDrawingNameToRole(char const *drawing_name);
-
-#if 0
-   struct id_allocator app_id_alloc;
-   std::unordered_map<std::string, int> appname2appid;
-#endif
 
    optional<int> lookup_id(char const *name);
    optional<std::string> lookup_name(int id);
