@@ -57,9 +57,8 @@ private:
 
     std::unordered_map<std::string, compositor::rect> area2size;
 
-    int loadLayoutDb();
+    int loadAreaDb();
 };
-
 
 
 #endif  // TMCAGLWM_LAYOUT_HPP
