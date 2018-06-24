@@ -222,7 +222,7 @@ class WindowManager
     void surface_removed(uint32_t surface_id);
 
     void removeClient(const std::string &appid);
-    void exeptionProcessForTransition();
+    void exceptionProcessForTransition();
     bool subscribeEventForApp(const std::string &appid, afb_req req, const std::string &evname);
     // Do not use this function
     //static int processTimerHandler(sd_event_source *s, uint64_t usec, void *userdata);
