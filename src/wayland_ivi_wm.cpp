@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-#include <utility>
 #include "wayland_ivi_wm.hpp"
 #include "hmi-debug.h"
 
