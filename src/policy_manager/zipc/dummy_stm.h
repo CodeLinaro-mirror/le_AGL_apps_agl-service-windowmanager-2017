@@ -67,7 +67,7 @@ enum StmCtgNo {
     StmCtgNoPopUp,
     StmCtgNoSystemAlert,
     StmCtgNoRestriction,
-    StmCtgNoSYSTEM,
+    StmCtgNoSystem,
 
     StmCtgNoNum,
 

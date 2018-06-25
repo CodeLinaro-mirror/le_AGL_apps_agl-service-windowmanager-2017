@@ -411,7 +411,7 @@ int stmTransitionState(int event, StmState* state) {
                     break;
                 }
                 break;
-            case StmCtgNoSYSTEM:
+            case StmCtgNoSystem:
                 switch (area_no) {
                 case StmAreaNoNormal:
                     // Apps layer
@@ -519,7 +519,7 @@ int stmTransitionState(int event, StmState* state) {
                     break;
                 }
                 break;
-            case StmCtgNoSYSTEM:
+            case StmCtgNoSystem:
                 switch (area_no) {
                 case StmAreaNoNormal:
                     // Apps layer
