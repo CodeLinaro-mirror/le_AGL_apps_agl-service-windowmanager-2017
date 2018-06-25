@@ -95,9 +95,9 @@ struct result<layer_map> load_layer_map(char const *filename) {
 
 
 namespace rm {
-App *context;
+App *g_context;
 static void onStateTransitioned(json_object* json_out) {
-    context->updateWindowResources(json_out);
+    g_context->updateWindowResources(json_out);
 }
 
 static void onError(json_object* json_out) {
@@ -337,7 +337,7 @@ int App::init() {
    }
 
    // Store my context for calling callback for PolicyManager
-   rm::context = this;
+   rm::g_context = this;
 
    // TODO: This process is necessary for checking right of requested role.
    //       If other module check it, this process will be removed.
