@@ -83,10 +83,10 @@ int display_event_callback(sd_event_source *evs, int /*fd*/, uint32_t events,
             // the API context
             STN(winman_ping_api_call);
             afb_service_call("windowmanager", "ping", json_object_new_object(),
-                             [](void *c, int st, json_object *j) {
-                                 STN(winman_ping_api_call_return);
-                             },
-                             nullptr);
+                            [](void *c, int st, json_object *j) {
+                                STN(winman_ping_api_call_return);
+                            },
+                            nullptr);
         }
     }
 
