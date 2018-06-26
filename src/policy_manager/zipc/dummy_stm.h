@@ -201,13 +201,6 @@ typedef struct StmState {
     StmBaseState layer[StmLayerNoNum];
 } StmState;
 
-#if 0
-struct stm_state_t {
-    stm_base_state car_element[gStmCarElementNoNum];
-    stm_base_state layer[gStmLayerNoNum];
-};
-typedef struct stm_state_t stm_state_t;
-#endif
 
 // API
 void stmInitialize();
