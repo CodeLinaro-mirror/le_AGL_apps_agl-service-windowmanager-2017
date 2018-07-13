@@ -33,6 +33,7 @@ using std::experimental::optional; */
 
 struct FloatingSurface
 {
+    std::string appid;
     unsigned surface_id;
     unsigned pid;
 };
@@ -60,7 +61,7 @@ class AppList
 
     // Floating surface
     void addFloatingClient(const std::string &appid, unsigned layer, const std::string &role);
-    void addFloatingSurface(unsigned surface, unsigned pid);
+    void addFloatingSurface(const std::string &appid, unsigned surface, unsigned pid);
     WMError popFloatingSurface(unsigned pid, unsigned *surface);
     WMError popFloatingSurface(const std::string &appid, unsigned *surface);
     void removeFloatingSurface(unsigned surface);
