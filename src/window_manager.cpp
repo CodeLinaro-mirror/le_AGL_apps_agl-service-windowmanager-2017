@@ -694,18 +694,26 @@ void WindowManager::surface_created(uint32_t surface_id)
 
     this->controller->layers[*layer_id]->add_surface(surface_id);
     this->layout_commit();
-
-    // search pid from surfaceID
-
-    // pick up appid from pid from application manager
-
-    // check appid then add it to the client
 }
 
 void WindowManager::surface_removed(uint32_t surface_id)
 {
     HMI_DEBUG("wm", "surface_id is %u", surface_id);
     g_app_list.removeSurface(surface_id);
+}
+
+void WindowManager::surface_properties(unsigned surface_id, unsigned pid)
+{
+    HMI_DEBUG("wm", "get surface properties");
+    // search pid from surfaceID
+    json_object *response;
+    afb_service_call_sync("afm-main", "runners", nullptr, &response);
+
+    // pick up appid from pid from application manager
+    std::string appid;
+
+    // check appid then add it to the client
+    g_app_list.addFloatingSurface(appid, surface_id, pid);
 }
 
 void WindowManager::removeClient(const std::string &appid)

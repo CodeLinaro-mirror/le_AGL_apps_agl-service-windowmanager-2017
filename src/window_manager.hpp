@@ -224,8 +224,10 @@ class WindowManager
     // Events from the compositor we are interested in
     void surface_created(uint32_t surface_id);
     void surface_removed(uint32_t surface_id);
+    void surface_properties(uint32_t surface_id, uint32_t pid);
 
-    void removeClient(const std::string &appid);
+    void
+    removeClient(const std::string &appid);
     void exceptionProcessForTransition();
 
     // Do not use these functions
