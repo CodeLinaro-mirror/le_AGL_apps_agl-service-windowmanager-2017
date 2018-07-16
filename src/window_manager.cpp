@@ -708,6 +708,8 @@ void WindowManager::surface_removed(uint32_t surface_id)
 void WindowManager::surface_properties(unsigned surface_id, unsigned pid)
 {
     HMI_DEBUG("wm", "get surface properties");
+    // TODO: I would like to call "afm-main" using afb-binder but I can't now
+    /*
     // search pid from surfaceID
     json_object *response;
     afb_service_call_sync("afm-main", "runners", nullptr, &response);
@@ -722,6 +724,13 @@ void WindowManager::surface_properties(unsigned surface_id, unsigned pid)
     {
         HMI_INFO("wm", "Runners:%s", json_object_get_string(response));
     }
+    */
+   std::string appid = appfw_clt.queryAppID(pid);
+   if(appid.length() == 0)
+   {
+       HMI_ERROR("wm", "Unknown surface. Ignore");
+       return;
+   }
 
     // check appid then add it to the client
     g_app_list.addFloatingSurface(appid, surface_id, pid);
