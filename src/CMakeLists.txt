@@ -39,7 +39,6 @@ add_library(${TARGETS_WM} MODULE
    wm_config.cpp
    applist.cpp
    request.cpp
-   appfw_client.cpp
    pm_wrapper.cpp)
 
 target_include_directories(${TARGETS_WM}
