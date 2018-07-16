@@ -711,6 +711,14 @@ void WindowManager::surface_properties(unsigned surface_id, unsigned pid)
 
     // pick up appid from pid from application manager
     std::string appid;
+    if(response == nullptr)
+    {
+        HMI_ERROR("wm", "No runners");
+    }
+    else
+    {
+        HMI_INFO("wm", "Runners:%s", json_object_get_string(response));
+    }
 
     // check appid then add it to the client
     g_app_list.addFloatingSurface(appid, surface_id, pid);
