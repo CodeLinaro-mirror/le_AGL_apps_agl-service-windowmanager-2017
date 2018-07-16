@@ -183,6 +183,9 @@ int WindowManager::init()
     // Register callback to PolicyManager
     this->pmw.registerCallback(onStateTransitioned, onError);
 
+    // Initialize appfw client
+    this->appfw_clt.connect("org.AGL.afm.user");
+
     // Make afb event
     for (int i = Event_Val_Min; i <= Event_Val_Max; i++)
     {
@@ -1644,5 +1647,10 @@ void controller_hooks::surface_destination_rectangle(uint32_t /*surface_id*/,
                                                      uint32_t /*y*/,
                                                      uint32_t /*w*/,
                                                      uint32_t /*h*/) {}
+
+void controller_hooks::surface_properties(uint32_t surface_id, uint32_t pid)
+{
+    this->app->surface_properties(surface_id, pid);
+}
 
 } // namespace wm

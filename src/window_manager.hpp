@@ -29,6 +29,7 @@
 #include "hmi-debug.h"
 #include "request.hpp"
 #include "wm_error.hpp"
+#include "appfw_client.hpp"
 
 struct json_object;
 
@@ -282,6 +283,7 @@ class WindowManager
     std::unordered_map<std::string, std::string> rolenew2old;
 
     PMWrapper pmw;
+    AppFWClient appfw_clt;
 
     static const char* kDefaultOldRoleDb;
 };
