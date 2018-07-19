@@ -749,7 +749,19 @@ int WindowManager::init_layers()
     auto &c = this->controller;
 
     auto &o = this->outputs.front();
-    auto &s = c->screens.begin()->second;
+    //auto &s = c->screens.begin()->second; compositor::screen
+    auto &s = c->screens.at(0);
+
+/*     if(c->screens.find(0) != c->screens.end())
+    {
+        HMI_DEBUG("wm", "set display 0");
+        &s = c->screens.at(0)->second;
+    }
+    else
+    {
+        HMI_DEBUG("wm", "set first display");
+        &s = c->screens.begin()->second; // kill me if 0 doesn't exist
+    } */
     auto &layers = c->layers;
 
     this->layers.loadAreaDb();
