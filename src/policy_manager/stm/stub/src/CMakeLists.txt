@@ -19,9 +19,9 @@ include(FindPkgConfig)
 # We do not want a prefix for our module
 set(CMAKE_SHARED_MODULE_PREFIX "")
 
-set(TARGETS_STM libstm)
+set(TARGETS_STM stm)
 
-add_library(${TARGETS_STM} MODULE
+add_library(${TARGETS_STM} SHARED
    stm.c
 )
 

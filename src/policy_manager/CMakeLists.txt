@@ -19,9 +19,9 @@ include(FindPkgConfig)
 # We do not want a prefix for our module
 set(CMAKE_SHARED_MODULE_PREFIX "")
 
-set(TARGETS_PM lib${PLUGIN_PM})
+set(TARGETS_PM ${PLUGIN_PM})
 
-add_library(${TARGETS_PM} MODULE
+add_library(${TARGETS_PM} SHARED
    policy_manager.cpp
 )
 
@@ -35,7 +35,7 @@ target_include_directories(${TARGETS_PM}
 
 target_link_libraries(${TARGETS_PM}
     PRIVATE
-        ${CMAKE_BINARY_DIR}/src/${PLUGIN_PM}/stm/${USE_STM_NAME}/src/libstm.so
+        stm
 )
 
 target_compile_definitions(${TARGETS_PM}
