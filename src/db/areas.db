@@ -37,12 +37,12 @@
             }
         },
         {
-            "name": "software_keyboard",
+            "name": "fsbtn",
             "rect": {
                 "x": 0,
-                "y": 962,
+                "y": 0,
                 "w": 1080,
-                "h": 744
+                "h": 1920
             }
         },
         {

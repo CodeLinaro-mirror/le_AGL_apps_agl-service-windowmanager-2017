@@ -363,7 +363,7 @@ const char* layer_map::kDefaultAreaDb = "{ \
             } \
         }, \
         { \
-            \"name\": \"software_keyboard\", \
+            \"name\": \"fsbtn\", \
             \"rect\": { \
                 \"x\": 0, \
                 \"y\": 962, \

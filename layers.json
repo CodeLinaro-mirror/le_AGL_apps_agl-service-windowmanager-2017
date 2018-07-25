@@ -26,7 +26,7 @@
          "comment": "Range of IDs that will always be placed on layer 1001"
       },
       {
-        "role": "software_keyboard",
+        "role": "fsbtn",
         "name": "NearHomeScreen",
         "layer_id": 1002,
         "comment": "NearHomeScreen is the part of HomeScreen. The z order of this layer is upper than FarHomeScreen"
