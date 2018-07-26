@@ -1165,86 +1165,84 @@ WMError WindowManager::setInvisibleTask(const std::string &role, bool split)
     // change current state here, but this is hack
     auto layer = this->layers.get_layer(*layer_id);
 
-    if (state.main == -1)
+
+    if (0 != strcmp(drawing_name, "homescreen"))
     {
-        HMI_DEBUG("wm", "Layout: %s", kNameLayoutNormal);
-    }
-    else
-    {
-        if (0 != strcmp(drawing_name, "HomeScreen"))
+        if (split)
         {
-            if (split)
+            if (state.sub != *surface_id)
+            {
+                if (state.sub != -1)
+                {
+                    //this->deactivate(state.sub);
+                    WMAction deact_sub;
+                    deact_sub.role =
+                        std::move(*this->id_alloc.lookup(state.sub));
+                    deact_sub.area = add_area;
+                    deact_sub.appid = g_app_list.getAppID(state.sub, deact_sub.role, &found);
+                    if (!found)
+                    {
+                        HMI_SEQ_ERROR(req_num, "App doesn't exist for role : %s",
+                                        deact_sub.role.c_str());
+                        return WMError::NOT_REGISTERED;
+                    }
+                    deact_sub.visible = task_visible;
+                    deact_sub.end_draw_finished = end_draw_finished;
+                    HMI_SEQ_DEBUG(req_num, "Set invisible task for %s", deact_sub.appid.c_str());
+                    g_app_list.setAction(req_num, deact_sub);
+                }
+            }
+            //state = LayoutState{state.main, *surface_id};
+        }
+        else
+        {
+            HMI_DEBUG("wm", "Layout: %s", kNameLayoutNormal);
+
+            //this->surface_set_layout(*surface_id);
+            if(state.main == -1)
+            {
+                HMI_SEQ_INFO(req_num, "This is empty HomeScreen, change new screen");
+            }
+            else if (state.main != *surface_id)
+            {
+                // this->deactivate(state.main);
+                WMAction deact_main;
+                deact_main.role = std::move(*this->id_alloc.lookup(state.main));
+                deact_main.area = add_area;
+                deact_main.appid = g_app_list.getAppID(state.main, deact_main.role, &found);
+                if (!found)
+                {
+                    HMI_SEQ_DEBUG(req_num, "sub surface ddoesn't exist");
+                    return WMError::NOT_REGISTERED;
+                }
+                deact_main.visible = task_visible;
+                deact_main.end_draw_finished = end_draw_finished;
+                HMI_SEQ_DEBUG(req_num, "sub surface doesn't exist");
+                g_app_list.setAction(req_num, deact_main);
+            }
+            if (state.sub != -1)
             {
                 if (state.sub != *surface_id)
                 {
-                    if (state.sub != -1)
-                    {
-                        //this->deactivate(state.sub);
-                        WMAction deact_sub;
-                        deact_sub.role =
-                            std::move(*this->id_alloc.lookup(state.sub));
-                        deact_sub.area = add_area;
-                        deact_sub.appid = g_app_list.getAppID(state.sub, deact_sub.role, &found);
-                        if (!found)
-                        {
-                            HMI_SEQ_ERROR(req_num, "App doesn't exist for role : %s",
-                                            deact_sub.role.c_str());
-                            return WMError::NOT_REGISTERED;
-                        }
-                        deact_sub.visible = task_visible;
-                        deact_sub.end_draw_finished = end_draw_finished;
-                        HMI_SEQ_DEBUG(req_num, "Set invisible task for %s", deact_sub.appid.c_str());
-                        g_app_list.setAction(req_num, deact_sub);
-                    }
-                }
-                //state = LayoutState{state.main, *surface_id};
-            }
-            else
-            {
-                HMI_DEBUG("wm", "Layout: %s", kNameLayoutNormal);
-
-                //this->surface_set_layout(*surface_id);
-                if (state.main != *surface_id)
-                {
-                    // this->deactivate(state.main);
-                    WMAction deact_main;
-                    deact_main.role = std::move(*this->id_alloc.lookup(state.main));
+                    //this->deactivate(state.sub);
+                    WMAction deact_sub;
+                    deact_sub.role = std::move(*this->id_alloc.lookup(state.sub));
                     ;
-                    deact_main.area = add_area;
-                    deact_main.appid = g_app_list.getAppID(state.main, deact_main.role, &found);
+                    deact_sub.area = add_area;
+                    deact_sub.appid = g_app_list.getAppID(state.sub, deact_sub.role, &found);
                     if (!found)
                     {
                         HMI_SEQ_DEBUG(req_num, "sub surface ddoesn't exist");
                         return WMError::NOT_REGISTERED;
                     }
-                    deact_main.visible = task_visible;
-                    deact_main.end_draw_finished = end_draw_finished;
+                    deact_sub.visible = task_visible;
+                    deact_sub.end_draw_finished = end_draw_finished;
                     HMI_SEQ_DEBUG(req_num, "sub surface doesn't exist");
-                    g_app_list.setAction(req_num, deact_main);
+                    g_app_list.setAction(req_num, deact_sub);
                 }
-                if (state.sub != -1)
-                {
-                    if (state.sub != *surface_id)
-                    {
-                        //this->deactivate(state.sub);
-                        WMAction deact_sub;
-                        deact_sub.role = std::move(*this->id_alloc.lookup(state.sub));
-                        ;
-                        deact_sub.area = add_area;
-                        deact_sub.appid = g_app_list.getAppID(state.sub, deact_sub.role, &found);
-                        if (!found)
-                        {
-                            HMI_SEQ_DEBUG(req_num, "sub surface ddoesn't exist");
-                            return WMError::NOT_REGISTERED;
-                        }
-                        deact_sub.visible = task_visible;
-                        deact_sub.end_draw_finished = end_draw_finished;
-                        HMI_SEQ_DEBUG(req_num, "sub surface doesn't exist");
-                        g_app_list.setAction(req_num, deact_sub);
-                    }
-                }
-                //state = LayoutState{*surface_id};
             }
+            else{}
+            //state = LayoutState{*surface_id};
         }
     }
     return WMError::SUCCESS;
