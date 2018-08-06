@@ -14,7 +14,7 @@
          "comment": "Single BackGround layer map for the map, radio, music and video"
       },
       {
-         "role": "homescreen",
+         "role": "",
          "name": "FarHomeScreen",
          "layer_id": 1000,
          "comment": "FarHomeScreen is the part of HomeScreen. The z order of this layer is lower than NearHomeScreen"
@@ -26,7 +26,7 @@
          "comment": "Range of IDs that will always be placed on layer 1001"
       },
       {
-        "role": "software_keyboard",
+        "role": "homescreen",
         "name": "NearHomeScreen",
         "layer_id": 1002,
         "comment": "NearHomeScreen is the part of HomeScreen. The z order of this layer is upper than FarHomeScreen"
