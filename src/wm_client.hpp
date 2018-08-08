@@ -46,6 +46,7 @@ class WMClient
 
     std::string appID() const;
     unsigned layerID() const;
+    const std::string& getWMLayerName();
     unsigned surfaceID() const;
     std::vector<unsigned> renderOrder() const;
     const std::vector<std::string> &roles() const;
@@ -71,6 +72,7 @@ class WMClient
   private:
     std::string id;
     unsigned layer;
+    std::string wm_layer_name;
     std::string area;
     unsigned surface; // currently, main application has only one surface.
     std::vector<std::string> role_list;
