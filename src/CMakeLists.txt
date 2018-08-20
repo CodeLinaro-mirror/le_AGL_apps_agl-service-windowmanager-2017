@@ -38,7 +38,9 @@ add_library(${TARGETS_WM} MODULE
    wm_error.cpp
    applist.cpp
    request.cpp
-   pm_wrapper.cpp)
+   pm_wrapper.cpp
+   wm_layer.cpp
+   layout_manager.cpp)
 
 target_include_directories(${TARGETS_WM}
     PRIVATE
