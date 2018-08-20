@@ -610,6 +610,7 @@ void controller::surface_stats_received(uint32_t surface_id,
 {
     HMI_DEBUG("wm", "compositor::surface %s @ %d f %u pid %u",
               __func__, surface_id, frame_count, pid);
+    this->sprops[surface_id].pid = pid;
 }
 
 void controller::surface_created(uint32_t id)
