@@ -17,17 +17,23 @@
 #include <string>
 #include <memory>
 #include <vector>
-
+#include <ilm/ilm_control.h>
 #include "wm_error.hpp"
+#include "util.hpp"
 
 namespace wm {
+
+class Screen : public rectangle {
+
+};
 
 class WMLayer;
 class LayerControl
 {
   public:
-    explicit LayerControl(const std::string& path);
-    ~LayerControl();
+    explicit LayerControl(const std::string& root);
+    ~LayerControl() = default;
+    WMError init();
     unsigned getNewLayerID(const std::string& role);
     // void setRenderOrder(const std::vector<unsigned> layer_render_order);
     // std::vector<unsigned> getAllRenderOrder();
@@ -36,9 +42,14 @@ class LayerControl
     WMError updateLayer(WMLayer& wm_layer);
     void commitChange();
     void undoUpdate();
+
+    // Don't use this function.
+    void dispatchILMEvent(ilmObjectType object, t_ilm_uint id, t_ilm_bool created);
   private:
     WMError load(const std::string& path);
     std::vector<std::shared_ptr<WMLayer>> wm_layers;
+    unsigned screenID;
+    struct ilmScreenProperties screen_prop;
 };
 
 } // namespace wm
