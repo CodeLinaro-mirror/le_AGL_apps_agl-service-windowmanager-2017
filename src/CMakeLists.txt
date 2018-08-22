@@ -40,7 +40,7 @@ add_library(${TARGETS_WM} MODULE
    request.cpp
    pm_wrapper.cpp
    wm_layer.cpp
-   layout_manager.cpp)
+   wm_layer_control.cpp)
 
 target_include_directories(${TARGETS_WM}
     PRIVATE

@@ -23,11 +23,11 @@
 
 namespace wm {
 
-class LayoutManager
+class LayerControl
 {
   public:
-    explicit LayoutManager(const std::string& path);
-    ~LayoutManager();
+    explicit LayerControl(const std::string& path);
+    ~LayerControl();
     unsigned getNewLayerID(const std::string& role);
     // void setRenderOrder(const std::vector<unsigned> layer_render_order);
     // std::vector<unsigned> getAllRenderOrder();

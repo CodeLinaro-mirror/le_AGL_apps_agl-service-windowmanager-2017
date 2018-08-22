@@ -16,22 +16,22 @@
 
 #include <assert.h>
 #include "layers.hpp"
-#include "layout_manager.hpp"
+#include "wm_layer_control.hpp"
 
 using std::string;
 
 namespace wm {
 
-LayoutManager::LayoutManager(const string& path) : wm_layers()
+LayerControl::LayerControl(const string& path) : wm_layers()
 {
     WMError ret = this->load(path);
     assert(ret == WMError::SUCCESS);
 }
 
-LayoutManager::~LayoutManager()
+LayerControl::~LayerControl()
 {}
 
-unsigned LayoutManager::getNewLayerID(const string& role)
+unsigned LayerControl::getNewLayerID(const string& role)
 {
     unsigned ret = 0;
     for(const auto& l: this->wm_layers)
@@ -45,16 +45,16 @@ unsigned LayoutManager::getNewLayerID(const string& role)
     return ret;
 }
 
-WMError LayoutManager::updateLayer(WMLayer& wm_layer)
+WMError LayerControl::updateLayer(WMLayer& wm_layer)
 {
     return WMError::SUCCESS;
 }
 
-void LayoutManager::commitChange() {}
+void LayerControl::commitChange() {}
 
-void LayoutManager::undoUpdate() {}
+void LayerControl::undoUpdate() {}
 
-WMError LayoutManager::load(const string &path)
+WMError LayerControl::load(const string &path)
 {
     return WMError::SUCCESS;
 }
