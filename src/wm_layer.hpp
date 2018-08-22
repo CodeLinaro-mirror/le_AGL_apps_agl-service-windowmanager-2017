@@ -23,6 +23,8 @@
 #include <memory>
 #include "wm_error.hpp"
 
+struct json_object;
+
 namespace wm
 {
 
@@ -79,6 +81,7 @@ class WMLayer
 {
   public:
     WMLayer();
+    WMLayer(json_object* j);
     ~WMLayer() = default;
     unsigned getNewLayerID(const std::string& role);
     LayerState getLayerState() const { return before_state; }
