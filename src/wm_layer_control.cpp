@@ -17,6 +17,7 @@
 #include <unistd.h>
 #include "wm_layer_control.hpp"
 #include "wm_layer.hpp"
+#include "json_helper.hpp"
 
 #define LC_AREA_PATH "/etc/area.db"
 #define LC_LAYER_SETTING_PATH "/etc/layer_setting.json"
@@ -38,7 +39,11 @@ LayerControl::LayerControl(const std::string& root)
     string area_path = root + LC_AREA_PATH;
     string layer_path= root + LC_LAYER_SETTING_PATH;
     // load layers.setting.json
+    WMError ret = this->loadLayerSetting(layer_path);
+    assert(ret == WMError::SUCCESS);
     // load area.db
+    ret = this->loadAreaDb(area_path);
+    assert(ret == WMError::SUCCESS);
 }
 
 WMError LayerControl::init()
@@ -111,8 +116,77 @@ void LayerControl::commitChange() {}
 
 void LayerControl::undoUpdate() {}
 
-WMError LayerControl::load(const string &path)
+WMError LayerControl::loadLayerSetting(const string &path)
 {
+    return WMError::SUCCESS;
+}
+
+WMError LayerControl::loadAreaDb(const std::string& path)
+{
+    // Load area.db
+    json_object *json_obj;
+    int ret = jh::inputJsonFilie(path.c_str(), &json_obj);
+    if (0 > ret)
+    {
+        HMI_DEBUG("Could not open area.db, so use default area information");
+        return WMError::FAIL;
+    }
+    HMI_INFO("json_obj dump:%s", json_object_get_string(json_obj));
+
+    // Perse areas
+    json_object *json_cfg;
+    if (!json_object_object_get_ex(json_obj, "areas", &json_cfg))
+    {
+        HMI_ERROR("Parse Error!!");
+        return WMError::FAIL;
+    }
+
+    int len = json_object_array_length(json_cfg);
+    HMI_DEBUG("json_cfg len:%d", len);
+    HMI_DEBUG("json_cfg dump:%s", json_object_get_string(json_cfg));
+
+    const char *area;
+    for (int i = 0; i < len; i++)
+    {
+        json_object *json_tmp = json_object_array_get_idx(json_cfg, i);
+        HMI_DEBUG("> json_tmp dump:%s", json_object_get_string(json_tmp));
+
+        area = jh::getStringFromJson(json_tmp, "name");
+        if (nullptr == area)
+        {
+            HMI_ERROR("Parse Error!!");
+            return WMError::FAIL;
+        }
+        HMI_DEBUG("> area:%s", area);
+
+        json_object *json_rect;
+        if (!json_object_object_get_ex(json_tmp, "rect", &json_rect))
+        {
+            HMI_ERROR("Parse Error!!");
+            return WMError::FAIL;
+        }
+        HMI_DEBUG("> json_rect dump:%s", json_object_get_string(json_rect));
+
+        struct rect area_size;
+        area_size.x = jh::getIntFromJson(json_rect, "x");
+        area_size.y = jh::getIntFromJson(json_rect, "y");
+        area_size.w = jh::getIntFromJson(json_rect, "w");
+        area_size.h = jh::getIntFromJson(json_rect, "h");
+
+        this->area2size[area] = area_size;
+    }
+
+    // Check
+    for (const auto& itr : this->area2size)
+    {
+        HMI_DEBUG("area:%s x:%d y:%d w:%d h:%d",
+                  itr.first.c_str(), itr.second.x, itr.second.y,
+                  itr.second.w, itr.second.h);
+    }
+
+    // Release json_object
+    json_object_put(json_obj);
+
     return WMError::SUCCESS;
 }
 
