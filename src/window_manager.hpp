@@ -26,13 +26,13 @@
 #include "layout.hpp"
 #include "wayland_ivi_wm.hpp"
 #include "pm_wrapper.hpp"
-#include "hmi-debug.h"
+#include "util.hpp"
 #include "request.hpp"
 #include "wm_error.hpp"
 #include "wm_layer_control.hpp"
 
 struct json_object;
-
+struct afb_event;
 namespace wl
 {
 struct display;

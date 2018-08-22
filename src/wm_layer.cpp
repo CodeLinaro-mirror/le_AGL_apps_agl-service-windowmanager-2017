@@ -19,7 +19,7 @@
 #include "wm_layer.hpp"
 #include "wayland_ivi_wm.hpp"
 #include "json_helper.hpp"
-#include "hmi-debug.h"
+#include "util.hpp"
 
 using std::string;
 using std::vector;

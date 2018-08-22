@@ -15,7 +15,7 @@
  */
 
 #include "json_helper.hpp"
-#include "hmi-debug.h"
+#include "util.hpp"
 
 #include <json.h>
 
