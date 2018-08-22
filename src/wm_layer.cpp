@@ -125,6 +125,7 @@ WMLayer::WMLayer(json_object* j) : before_state(), state()
     string str_type = type;
     t = (type == "tile") ? LayerSetting::TILE : LayerSetting::STACK;
     this->setting = std::make_unique<LayerSetting>(name, t, begin, end);
+    this->setting->appendRole(role);
 }
 
 unsigned WMLayer::getNewLayerID(const std::string& role)
