@@ -19,10 +19,10 @@
 #include <vector>
 
 #include "wm_error.hpp"
-#include "wm_layer.hpp"
 
 namespace wm {
 
+class WMLayer;
 class LayerControl
 {
   public:

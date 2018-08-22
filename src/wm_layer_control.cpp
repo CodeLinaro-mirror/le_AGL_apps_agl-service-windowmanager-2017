@@ -16,6 +16,7 @@
 
 #include <assert.h>
 #include "layers.hpp"
+#include "wm_layer.hpp"
 #include "wm_layer_control.hpp"
 
 using std::string;
