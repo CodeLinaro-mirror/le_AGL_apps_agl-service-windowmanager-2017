@@ -114,7 +114,7 @@ WMLayer::WMLayer(json_object* j) : before_state(), state()
     int end = jh::getIntFromJson(j, "id_range_end");
     string name = layer_name;
 
-    if (layer_name || type || begin >=0 || end >=0)
+    if (layer_name || type || !begin < 0 || end < 0)
     {
         HMI_ERROR("Parse Error!!");
     }
