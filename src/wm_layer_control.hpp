@@ -18,6 +18,7 @@
 #include <memory>
 #include <vector>
 #include <unordered_map>
+#include <functional>
 #include <ilm/ilm_control.h>
 #include "wm_error.hpp"
 #include "util.hpp"
@@ -28,31 +29,50 @@ class Screen : public rectangle {
 
 };
 
+class LayerControlCallbacks {
+  public:
+    LayerControlCallbacks() {};
+    virtual ~LayerControlCallbacks() = default;
+    LayerControlCallbacks(const LayerControlCallbacks &obj) = default;
+
+    // callback functions
+    virtual void test(unsigned i) { HMI_DEBUG("test %d", i); }
+    std::function<void(unsigned)> surfaceCreated;
+    /* std::function<void(unsigned)> surfaceDestroyed;
+    std::function<void(unsigned)> layerCreated;
+    std::function<void(unsigned)> layerDestroyed; */
+};
+
 class WMLayer;
+class LayerState;
 class LayerControl
 {
   public:
     explicit LayerControl(const std::string& root);
     ~LayerControl() = default;
-    WMError init();
+    WMError init(const LayerControlCallbacks& cb);
     unsigned getNewLayerID(const std::string& role);
     // void setRenderOrder(const std::vector<unsigned> layer_render_order);
     // std::vector<unsigned> getAllRenderOrder();
     // std::vector<std::shared_ptr<WMLayer>>& getAllLayers();
     // std::vector<unsigned> getRenderOrder(const std::string& layer_name);
-    WMError updateLayer(WMLayer& wm_layer);
-    void commitChange();
+    WMError updateLayer(LayerState& layer_state);
+    WMError commitChange();
     void undoUpdate();
 
     // Don't use this function.
-    void dispatchILMEvent(ilmObjectType object, t_ilm_uint id, t_ilm_bool created);
+    void dispatchCreateEvent(ilmObjectType object, unsigned id, bool created);
+    void dispatchPropertyChangeEvent(unsigned id, struct ilmSurfaceProperties*, t_ilm_notification_mask);
+    void dispatchPropertyChangeEvent(unsigned id, struct ilmLayerProperties*, t_ilm_notification_mask);
   private:
     WMError loadLayerSetting(const std::string& path);
     WMError loadAreaDb(const std::string& path);
+
     std::vector<std::shared_ptr<WMLayer>> wm_layers;
     std::unordered_map<std::string, struct rect> area2size;
     unsigned screenID;
     struct ilmScreenProperties screen_prop;
+    LayerControlCallbacks cb;
 };
 
 } // namespace wm
