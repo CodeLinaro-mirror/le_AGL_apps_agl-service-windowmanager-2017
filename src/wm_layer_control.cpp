@@ -126,6 +126,36 @@ unsigned LayerControl::getNewLayerID(const string& role)
     return ret;
 }
 
+struct rect LayerControl::getAreaSize(const std::string& area)
+{
+    return area2size[area];
+}
+
+void LayerControl::setupArea(double scaling)
+{
+    struct rect rct;
+
+    rct = this->area2size["normal.full"];
+    this->area2size["normalfull"] = rct;
+    this->area2size["normal"] = rct;
+
+    for (auto &i : this->area2size)
+    {
+        i.second.x = static_cast<int>(scaling * i.second.x + 0.5);
+        i.second.y = static_cast<int>(scaling * i.second.y + 0.5);
+        i.second.w = static_cast<int>(scaling * i.second.w + 0.5);
+        i.second.h = static_cast<int>(scaling * i.second.h + 0.5);
+
+        HMI_DEBUG("wm:lm", "area:%s size(after) : x:%d y:%d w:%d h:%d",
+            i.first.c_str(), i.second.x, i.second.y, i.second.w, i.second.h);
+    }
+}
+
+Screen LayerControl::getScreenInfo()
+{
+    return Screen(this->screen_prop.screenWidth, this->screen_prop.screenHeight);
+}
+
 WMError LayerControl::updateLayer(LayerState& layer_state)
 {
     return WMError::SUCCESS;
