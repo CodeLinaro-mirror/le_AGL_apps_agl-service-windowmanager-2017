@@ -229,8 +229,6 @@ class WindowManager
     void processError(WMError error);
 
   private:
-    optional<int> lookup_id(char const *name);
-    optional<std::string> lookup_name(int id);
     int init_layers();
     void surface_set_layout(int surface_id, const std::string& area = "");
     void layout_commit();
