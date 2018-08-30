@@ -54,6 +54,9 @@ class LayerControlCallbacks {
 
 class WMLayer;
 class LayerState;
+class WMAction;
+class WMClient;
+
 class LayerControl
 {
   public:
@@ -73,12 +76,16 @@ class LayerControl
     WMError updateLayer(LayerState& layer_state);
     WMError commitChange();
     void undoUpdate();
+    WMError layoutChange(const WMAction& action);
+    WMError visibilityChange(const WMAction &action);
 
     // Don't use this function.
     void dispatchCreateEvent(ilmObjectType object, unsigned id, bool created);
     void dispatchPropertyChangeEvent(unsigned id, struct ilmSurfaceProperties*, t_ilm_notification_mask);
     void dispatchPropertyChangeEvent(unsigned id, struct ilmLayerProperties*, t_ilm_notification_mask);
   private:
+    WMError makeVisible(const WMClient* client);
+    WMError makeInvisible(const WMClient* client);
     WMError loadLayerSetting(const std::string& path);
     WMError loadAreaDb(const std::string& path);
 

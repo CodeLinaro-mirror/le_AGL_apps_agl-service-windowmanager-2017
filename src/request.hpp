@@ -19,6 +19,7 @@
 
 #include <string>
 #include <vector>
+#include <memory>
 
 namespace wm
 {
@@ -52,6 +53,8 @@ struct WMAction
     std::string area;
     TaskVisible visible;
     bool end_draw_finished;
+    std::shared_ptr<WMAction> client;
+    unsigned req_num;
 };
 
 struct WMRequest

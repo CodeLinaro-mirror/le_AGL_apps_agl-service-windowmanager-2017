@@ -2,7 +2,7 @@
     "description": "Layer mapping",
     "mappings": [
         {
-            "name": "EvacuationLayer",
+            "name": "BackGroundLayer",
             "role" : "",
             "type" : "stack",
             "id_range_begin": 0,
