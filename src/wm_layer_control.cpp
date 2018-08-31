@@ -22,7 +22,7 @@
 #include "json_helper.hpp"
 
 #define LC_AREA_PATH "/etc/areas.db"
-#define LC_LAYER_SETTING_PATH "/etc/layer_setting.json"
+#define LC_LAYER_SETTING_PATH "/etc/layers_setting.json"
 #define LC_DEFAULT_AREA "normal.full"
 
 using std::string;
@@ -122,7 +122,7 @@ void LayerControl::createNewLayer(unsigned id)
     struct rect rct = this->area2size[LC_DEFAULT_AREA];
     ilm_layerCreateWithDimension(&id, rct.w, rct.h);
     ilm_layerSetSourceRectangle(id, rct.x, rct.y, rct.w, rct.h);
-    ilm_layerSetDestinationRectangle(id, rct.x, rct.y, rct.w, rct.h);
+    //ilm_layerSetDestinationRectangle(id, rct.x, rct.y, rct.w, rct.h);
     ilm_layerSetOpacity(id, 1.0);
     ilm_layerSetVisibility(id, ILM_TRUE);
     ilm_commitChanges();
@@ -207,6 +207,7 @@ WMError LayerControl::commitChange()
     for(const auto& i : ivi_l_ids)
     {
         id_array[count] = i;
+        ++count;
     }
 
     ilmErrorTypes ret = ilm_displaySetRenderOrder(this->screenID, id_array, ivi_l_ids.size());
@@ -341,6 +342,14 @@ WMError LayerControl::layoutChange(const WMAction& action)
     // WMError ret = this->setLayerSize(layer, action.area);
     auto rect = this->getAreaSize(action.area);
     ilmErrorTypes err = ilm_layerSetDestinationRectangle(layer, rect.x, rect.y, rect.w, rect.h);
+    for(auto &wm_layer: this->wm_layers)
+    {
+        if(wm_layer->hasLayerID(layer))
+        {
+            LayerState ls = wm_layer->getLayerState();
+            ls.setArea(action.client->appID(), action.area);
+        }
+    }
     if(err == ILM_SUCCESS)
     {
         ret = WMError::SUCCESS;
@@ -528,40 +537,31 @@ void LayerControl::dispatchPropertyChangeEvent(unsigned id,
 
 WMError LayerControl::makeVisible(const shared_ptr<WMClient> client)
 {
-    WMError ret = WMError::FAIL;
+    WMError ret = WMError::SUCCESS;
     // Don't check here the client is not nullptr
     unsigned layer = client->layerID();
-    bool contains;// = this->checkBackGround(action.client->role());
-    if(contains)
+
+    for(auto& wm_layer : this->wm_layers)
     {
-        shared_ptr<WMLayer> l;
-        // Move background from back ground layer
-        for(const auto& wm_layer : this->wm_layers)
+        if(wm_layer->hasLayerID(layer))
         {
-            if(wm_layer->layerName() == "BackGroundLayer")
-            {
-                //wm_layer.removeLayer(layer);
-            }
-            else
-            {
-                if(wm_layer->checkIDBelongTo(layer))
-                {
-                    l = wm_layer;
-                }
-            }
-        }
-        if(l != nullptr)
-        {
-            // make invisible first
-            ilm_layerSetVisibility(layer, 0);
-            ilm_commitChanges();
-            //l->addLayer(layer);
+            LayerState ls = wm_layer->getLayerState();
+            ls.addLayer(layer);;
         }
     }
-    for(const auto& wm_layer : this->wm_layers)
+
+    // Move foreground from back ground layer
+    for(auto& wm_layer : this->wm_layers)
     {
-        // make visible
-        //l->makeVisible(layer);
+        if(wm_layer->layerName() == "BackGroundLayer")
+        {
+            if(wm_layer->hasRole(client->role()))
+            {
+                LayerState ls = wm_layer->getLayerState();
+                ls.removeLayer(layer);
+            }
+            break;
+        }
     }
 
     return ret;
@@ -569,18 +569,33 @@ WMError LayerControl::makeVisible(const shared_ptr<WMClient> client)
 
 WMError LayerControl::makeInvisible(const shared_ptr<WMClient> client)
 {
-    WMError ret = WMError::FAIL;
+    WMError ret = WMError::SUCCESS;
     // Don't check here the client is not nullptr
     unsigned layer = client->layerID();
-    bool contains;// = this->checkBackGround(client->role());
-    if(contains)
-    {
-        // Pop from background
-    }
-    else
-    {
 
+    for(auto& wm_layer : this->wm_layers)
+    {
+        if(wm_layer->hasLayerID(layer))
+        {
+            LayerState ls = wm_layer->getLayerState();
+            ls.removeLayer(layer);;
+        }
     }
+
+    // Move foreground from back ground layer
+    for(auto& wm_layer : this->wm_layers)
+    {
+        if(wm_layer->layerName() == "BackGroundLayer")
+        {
+            if(wm_layer->hasRole(client->role()))
+            {
+                LayerState ls = wm_layer->getLayerState();
+                ls.addLayer(layer);
+            }
+            break;
+        }
+    }
+
     return ret;
 }
 } // namespace wm

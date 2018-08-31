@@ -27,8 +27,7 @@ namespace wm {
 
 class Screen {
   public:
-    Screen(unsigned w, unsigned h);
-    ~Screen();
+    Screen(unsigned w, unsigned h) : _width(w), _height(h){}
     unsigned width() { return _width; }
     unsigned height() { return _height; }
   private:
