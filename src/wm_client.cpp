@@ -114,6 +114,11 @@ std::string WMClient::role(unsigned surface) const
     return std::string("");
 }
 
+string WMClient::role() const
+{
+    return this->main_role;
+}
+
 unsigned WMClient::layerID() const
 {
     return this->layer;
@@ -167,6 +172,11 @@ bool WMClient::addSurface(const string &role, unsigned surface)
 bool WMClient::removeSurfaceIfExist(unsigned surface)
 {
     bool ret = false;
+    if(surface == this->surface)
+    {
+        this->surface = INVALID_SURFACE_ID;
+        return true;
+    }
     for (auto &x : this->role2surface)
     {
         if (surface == x.second)
