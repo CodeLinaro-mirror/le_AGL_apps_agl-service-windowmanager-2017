@@ -380,7 +380,6 @@ WMError LayerControl::visibilityChange(const WMAction& action)
 
 void LayerControl::dispatchCreateEvent(ilmObjectType object, unsigned id, bool created)
 {
-    this->cb.test(id);
     if (ILM_SURFACE == object)
     {
         if (created)

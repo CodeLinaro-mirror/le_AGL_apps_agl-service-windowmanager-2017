@@ -44,7 +44,6 @@ class LayerControlCallbacks {
     LayerControlCallbacks(const LayerControlCallbacks &obj) = default;
 
     // callback functions
-    void test(unsigned i) { HMI_DEBUG("test %d", i); }
     std::function<void(unsigned, unsigned)> surfaceCreated;
     /* std::function<void(unsigned)> surfaceDestroyed;
     std::function<void(unsigned)> layerCreated;
