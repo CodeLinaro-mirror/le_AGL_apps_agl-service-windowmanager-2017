@@ -40,11 +40,11 @@ class Screen {
 class LayerControlCallbacks {
   public:
     LayerControlCallbacks() {};
-    virtual ~LayerControlCallbacks() = default;
+    ~LayerControlCallbacks() = default;
     LayerControlCallbacks(const LayerControlCallbacks &obj) = default;
 
     // callback functions
-    virtual void test(unsigned i) { HMI_DEBUG("test %d", i); }
+    void test(unsigned i) { HMI_DEBUG("test %d", i); }
     std::function<void(unsigned)> surfaceCreated;
     /* std::function<void(unsigned)> surfaceDestroyed;
     std::function<void(unsigned)> layerCreated;
