@@ -57,8 +57,10 @@ class AppList
     int  countClient() const;
     std::shared_ptr<WMClient> lookUpClient(const std::string &appid);
     void removeSurface(unsigned surface);
-    std::string getAppID(unsigned surface, const std::string &role, bool *found) const;
+    //std::string getAppID(unsigned surface, const std::string &role, bool *found) const;
+    std::string getAppID(unsigned surface, bool* found) const;
     WMError appendRole(const std::string &appid, const std::string &role);
+
 
     // Floating surface
     void addFloatingClient(const std::string &appid, unsigned layer, const std::string &role);
