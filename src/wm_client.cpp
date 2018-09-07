@@ -17,6 +17,7 @@
 #include <json-c/json.h>
 #include "wm_client.hpp"
 #include "util.hpp"
+#include <ilm/ilm_control.h>
 
 #define INVALID_SURFACE_ID 0
 
@@ -155,7 +156,7 @@ void WMClient::appendRole(const string& role)
  * @param     unsigned[in] surface
  * @return    true
  */
-bool WMClient::addSurface(const string &role, unsigned surface)
+/* bool WMClient::addSurface(const string &role, unsigned surface)
 {
     HMI_DEBUG("Add role %s with surface %d", role.c_str(), surface);
     if (0 != this->role2surface.count(role))
@@ -164,6 +165,18 @@ bool WMClient::addSurface(const string &role, unsigned surface)
     }
     this->role2surface[role] = surface;
     return true;
+} */
+
+bool WMClient::addSurface(unsigned surface)
+{
+    this->surface = surface;
+    ilmErrorTypes err = ilm_layerAddSurface(this->layer, surface);
+
+    if(err == ILM_SUCCESS)
+    {
+        err = ilm_commitChanges();
+    }
+    return (err == ILM_SUCCESS) ? true : false;
 }
 
 bool WMClient::removeSurfaceIfExist(unsigned surface)

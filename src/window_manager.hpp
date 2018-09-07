@@ -266,6 +266,7 @@ class WindowManager
     rect_map area_info;
     // FOR CES DEMO
     std::vector<int> surface_bg;
+    std::unordered_map<unsigned, std::string> tmp_surface2app;
 
     static const char* kDefaultOldRoleDb;
 };
