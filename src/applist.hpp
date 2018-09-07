@@ -51,8 +51,7 @@ class AppList
     */
     void addClient(const std::string &appid, unsigned layer,
                     unsigned surface, const std::string &role);
-    void addClient(const std::string &appid, unsigned layer,
-        const std::string& layer_name, unsigned surface, const std::string &role);
+    void addClient(const std::string &appid, unsigned layer, const std::string &role);
     void removeClient(const std::string &appid);
     bool contains(const std::string &appid) const;
     int  countClient() const;
