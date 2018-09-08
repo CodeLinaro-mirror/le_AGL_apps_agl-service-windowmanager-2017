@@ -172,6 +172,9 @@ int WindowManager::init()
     lmcb.surfaceCreated = [&](unsigned pid, unsigned surface){
         this->surface_created(surface);
         };
+    lmcb.surfaceDestroyed = [&](unsigned surface){
+        this->surface_removed(surface);
+    };
     this->lc->init(lmcb);
     this->loadOldRoleDb();
 
