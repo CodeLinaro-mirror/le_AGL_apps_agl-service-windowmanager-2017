@@ -261,7 +261,7 @@ result<int> WindowManager::api_request_surface(char const *appid, char const *dr
     const char *role = this->convertRoleOldToNew(drawing_name);
     string l_name;
     string s_appid = appid;
-    string s_role = drawing_name;
+    string s_role = role;
 
     if(!g_app_list.contains(s_appid))
     {
