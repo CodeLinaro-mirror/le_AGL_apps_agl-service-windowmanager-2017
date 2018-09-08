@@ -65,12 +65,12 @@ class WMLayer
     MANAGEMENT_TYPE    layerType() { return this->type; }
     void appendArea(const std::string& area);
     void removeLayerID(unsigned id);
-    LayerState& getLayerState() { return before_state; }
+    LayerState& getLayerState() { return tmp_state; }
     WMError setLayerState(const LayerState& l);
     bool hasLayerID(unsigned id);
     bool hasRole(const std::string& role);
   private:
-    LayerState before_state;
+    LayerState tmp_state;
     LayerState state;
     std::string name = ""; // Layer name
     MANAGEMENT_TYPE type;

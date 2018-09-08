@@ -82,7 +82,7 @@ void LayerState::setArea(const string& app, const string& area)
     this->area2appid[area] = app;
 }
 
-WMLayer::WMLayer(json_object* j) : before_state(), state()
+WMLayer::WMLayer(json_object* j) : tmp_state(), state()
 {
     this->name = jh::getStringFromJson(j, "name");
     this->role_list = jh::getStringFromJson(j, "role");
@@ -162,7 +162,7 @@ const string& WMLayer::layerName()
 
 WMError WMLayer::setLayerState(const LayerState& l)
 {
-    this->before_state = l;
+    this->tmp_state = l;
     return WMError::SUCCESS;
 }
 
@@ -205,12 +205,12 @@ bool WMLayer::hasRole(const string& role)
 
 /* WMError WMLayer::commitChange()
 {
-    this->state = this->before_state;
+    this->state = this->tmp_state;
 }
 
 void WMLayer::undo()
 {
-    this->before_state = this->state;
+    this->tmp_state = this->state;
 }
  */
 } // namespace wm
