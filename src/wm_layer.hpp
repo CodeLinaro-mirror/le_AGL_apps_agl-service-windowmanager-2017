@@ -42,6 +42,9 @@ class LayerState
     void removeLayer(unsigned layer);
     void setArea(const std::string& app, const std::string& area);
 
+    // Debug
+    void dump();
+
   private:
     std::vector<unsigned> render_order;
     std::unordered_map<std::string, std::string> area2appid;
@@ -67,15 +70,19 @@ class WMLayer
     const std::string& layerName();
     MANAGEMENT_TYPE    layerType() { return this->type; }
     void appendArea(const std::string& area);
-    void removeLayerID(unsigned id);
     LayerState& getLayerState() { return tmp_state; }
     WMError setLayerState(const LayerState& l);
     bool hasLayerID(unsigned id);
     bool hasRole(const std::string& role);
 
     // Manipulation
-    void addLayer(unsigned layer);
+    void addLayerToState(unsigned layer);
+    void removeLayerFromState(unsigned layer);
+    void terminateApp(unsigned layer);
     WMError commitChange();
+
+    // Debug
+    void dump();
 
   private:
     LayerState tmp_state;
