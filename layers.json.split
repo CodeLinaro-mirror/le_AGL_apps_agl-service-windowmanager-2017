@@ -29,13 +29,13 @@
             {
                "name": "map",
                "main_match": "map",
-               "sub_match": "hvac|music",
+               "sub_match": "video|music",
                "priority": 1000
             }
          ]
       },
       {
-        "role": "software_keyboard",
+        "role": "focusapp",
         "name": "NearHomeScreen",
         "layer_id": 1002,
         "comment": "NearHomeScreen is the part of HomeScreen. The z order of this layer is upper than FarHomeScreen"
