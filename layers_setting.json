@@ -3,7 +3,7 @@
     "mappings": [
         {
             "name": "BackGroundLayer",
-            "role" : "",
+            "role" : "map|radio|music|video",
             "type" : "stack",
             "id_range_begin": 0,
             "id_range_end": 0,
