@@ -75,7 +75,7 @@ class LayerControl
     // std::vector<std::shared_ptr<WMLayer>>& getAllLayers();
     // std::vector<unsigned> getRenderOrder(const std::string& layer_name);
     WMError updateLayer(LayerState& layer_state);
-    WMError commitChange();
+    WMError renderLayers();
     // WMError renderWMLayers();
     void undoUpdate();
     WMError layoutChange(const WMAction& action);

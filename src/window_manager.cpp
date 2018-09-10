@@ -1327,7 +1327,7 @@ WMError WindowManager::startTransition(unsigned req_num)
                 //this->deactivate(client->surfaceID(x.role));
             } */
         }
-        this->lc->commitChange();
+        this->lc->renderLayers();
         ret = WMError::NO_LAYOUT_CHANGE;
     }
     return ret;
@@ -1371,7 +1371,7 @@ WMError WindowManager::doEndDraw(unsigned req_num)
             //this->lc_enddraw(act.role.c_str());
         }
     }
-    this->lc->commitChange();
+    this->lc->renderLayers();
 
     HMI_SEQ_INFO(req_num, "emit flushDraw");
 
