@@ -78,6 +78,7 @@ class WMLayer
     // Manipulation
     void addLayerToState(unsigned layer);
     void removeLayerFromState(unsigned layer);
+    void setAreaToState(const std::string& app, const std::string& area);
     void terminateApp(unsigned layer);
     WMError commitChange();
 
