@@ -235,7 +235,6 @@ WMError LayerControl::renderLayers()
     for(const auto& i : ivi_l_ids)
     {
         id_array[count] = i;
-        HMI_DEBUG("check render order %d", i);
         ++count;
     }
 

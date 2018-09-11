@@ -744,7 +744,7 @@ void WindowManager::surface_created(uint32_t surface_id)
         {
             auto client = g_app_list.lookUpClient(appid);
             WMError ret = client->addSurface(surface_id);
-            HMI_INFO("Add surface %d to \"%s\"", appid.c_str());
+            HMI_INFO("Add surface %d to \"%s\"", surface_id, appid.c_str());
             if(ret != WMError::SUCCESS)
             {
                 HMI_ERROR("Failed to add surface to client %s", client->appID().c_str());
