@@ -241,10 +241,14 @@ bool WMLayer::hasRole(const string& role)
     return false;
 }
 
-WMError WMLayer::commitChange()
+void WMLayer::update()
 {
     this->state = this->tmp_state;
-    return WMError::SUCCESS;
+}
+
+void WMLayer::undo()
+{
+    this->tmp_state = this->state;
 }
 
 void WMLayer::dump()
