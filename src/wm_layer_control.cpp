@@ -46,14 +46,14 @@ static void surfaceCallback_static(t_ilm_surface surface,
             struct ilmSurfaceProperties* surface_prop,
             t_ilm_notification_mask mask)
 {
-    g_lc_ctxt->dispatchPropertyChangeEvent(surface, surface_prop, mask);
+    g_lc_ctxt->dispatchSurfacePropChangeEvent(surface, surface_prop, mask);
 }
 
 static void layerCallback_static(t_ilm_layer layer,
             struct ilmLayerProperties* layer_prop,
             t_ilm_notification_mask mask)
 {
-    g_lc_ctxt->dispatchPropertyChangeEvent(layer, layer_prop, mask);
+    g_lc_ctxt->dispatchLayerPropChangeEvent(layer, layer_prop, mask);
 }
 
 LayerControl::LayerControl(const std::string& root)
@@ -470,7 +470,7 @@ void LayerControl::dispatchCreateEvent(ilmObjectType object, unsigned id, bool c
     }
 }
 
-void LayerControl::dispatchPropertyChangeEvent(unsigned id,
+void LayerControl::dispatchSurfacePropChangeEvent(unsigned id,
         struct ilmSurfaceProperties* sprop,
         t_ilm_notification_mask mask)
 {
@@ -502,7 +502,7 @@ void LayerControl::dispatchPropertyChangeEvent(unsigned id,
     }
 }
 
-void LayerControl::dispatchPropertyChangeEvent(unsigned id,
+void LayerControl::dispatchLayerPropChangeEvent(unsigned id,
         struct ilmLayerProperties* lprop,
         t_ilm_notification_mask mask)
 {
