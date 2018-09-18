@@ -505,6 +505,12 @@ void WindowManager::api_enddraw(char const *appid, char const *drawing_name)
 bool WindowManager::api_client_set_render_order(char const* appid, const vector<string>& render_order)
 {
     bool ret = false;
+    string id = appid;
+    auto client = g_app_list.lookUpClient(id);
+    if(client)
+    {
+        client->setRenderOrder(render_order);
+    }
     return ret;
 }
 

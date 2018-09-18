@@ -58,6 +58,7 @@ class WMClient
     bool removeSurfaceIfExist(unsigned surface);
     // bool removeRole(const std::string& role);
     std::vector<unsigned> renderOrder() const;
+    WMError setRenderOrder(const std::vector<std::string>& order);
 
 #if GTEST_ENABLED
     bool subscribe(afb_req req, const std::string &event_name);
