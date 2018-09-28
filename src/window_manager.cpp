@@ -655,6 +655,7 @@ void WindowManager::storeSurface(const string& appid, unsigned ppid, unsigned su
                     return (ts.dest == appid );
                 });
 
+    this->lc->setXDGSurfaceOriginSize(surface);
     if(elem != this->tmp_services.end())
     {
         // attachApp
