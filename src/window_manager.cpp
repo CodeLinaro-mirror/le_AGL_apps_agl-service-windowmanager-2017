@@ -655,7 +655,7 @@ void WindowManager::storeSurface(const string& appid, unsigned ppid, unsigned su
                     return (ts.dest == appid );
                 });
 
-    if(elem == this->tmp_services.end())
+    if(elem != this->tmp_services.end())
     {
         // attachApp
         auto client = g_app_list.lookUpClient(elem->dest);
