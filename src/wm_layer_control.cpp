@@ -464,6 +464,7 @@ void LayerControl::dispatchCreateEvent(ilmObjectType object, unsigned id, bool c
             this->cb.surfaceCreated(sp.creatorPid, id);
             ilm_surfaceAddNotification(id, surfaceCallback_static);
             ilm_surfaceSetVisibility(id, ILM_TRUE);
+            ilm_surfaceSetType(id, ILM_SURFACETYPE_DESKTOP);
         }
         else
         {
