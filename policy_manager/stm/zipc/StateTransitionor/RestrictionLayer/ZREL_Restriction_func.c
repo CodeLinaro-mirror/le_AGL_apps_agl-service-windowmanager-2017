@@ -45,15 +45,15 @@ void stm_rel_start_activity_restriction_split_sub() {
  * @name stm_rel_event_restriction_mode_off
  */
 void stm_rel_event_restriction_mode_off() {
-	 g_stm_crr_state.layer[StmLayerNoRestriction].state = g_prv_restriction_state_rest_mode_1;
+	 g_stm_crr_state.layer[StmLayerNoRestriction].state = g_prv_restriction_state_car_stop;
 	 g_stm_crr_state.layer[StmLayerNoRestriction].changed = STM_TRUE;
 }
 
 /*
- * @name stm_rel_event_restriction_mode_2_on
+ * @name stm_rel_event_restriction_mode_on
  */
-void stm_rel_event_restriction_mode_2_on() {
-	g_prv_restriction_state_rest_mode_1 = g_stm_prv_state.layer[StmLayerNoRestriction].state;
+void stm_rel_event_restriction_mode_on() {
+	g_prv_restriction_state_car_stop = g_stm_prv_state.layer[StmLayerNoRestriction].state;
 }
 
 /*

@@ -9,7 +9,6 @@
 static uint8_t ZHSL_HomeScreenState[ZHSL_HOMESCREENSTATENOMAX];
 
 static void ZHSL_HomeScreens0e0( void );
-static void ZHSL_HomeScreens1e0( void );
 static void ZHSL_HomeScreens0Event( void );
 static void ZHSL_HomeScreens1Event( void );
 
@@ -22,17 +21,6 @@ static void ZHSL_HomeScreens1Event( void );
 static void ZHSL_HomeScreens0e0( void )
 {
     ZHSL_HomeScreenState[ZHSL_HOMESCREEN] = ( uint8_t )ZHSL_HOMESCREENS1;
-    stm_hsl_start_activity_homescreen();
-}
-
-/****************************************/
-/* Action function                      */
-/*   STM : HomeScreen                   */
-/*   State : homescreen( No 1 )         */
-/*   Event : ara_fullscreen( No 0 )     */
-/****************************************/
-static void ZHSL_HomeScreens1e0( void )
-{
     stm_hsl_start_activity_homescreen();
 }
 
@@ -80,34 +68,6 @@ static void ZHSL_HomeScreens0Event( void )
 /****************************************/
 static void ZHSL_HomeScreens1Event( void )
 {
-    /*evt_activate*/
-    if( g_stm_event == StmEvtNoActivate )
-    {
-        /*ctg_homescreen*/
-        if( g_stm_category == StmCtgNoHomescreen )
-        {
-            /*ara_fullscreen*/
-            if( g_stm_area == StmAreaNoFullscreen )
-            {
-                ZHSL_HomeScreens1e0();
-            }
-            else
-            {
-                /*Else and default design have not done.*/
-                /*Please confirm the STM and design else and default.*/
-            }
-        }
-        else
-        {
-            /*Else and default design have not done.*/
-            /*Please confirm the STM and design else and default.*/
-        }
-    }
-    else
-    {
-        /*Else and default design have not done.*/
-        /*Please confirm the STM and design else and default.*/
-    }
 }
 
 /****************************************/

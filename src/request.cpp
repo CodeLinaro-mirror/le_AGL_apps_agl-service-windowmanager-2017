@@ -30,6 +30,13 @@ WMRequest::WMRequest(string appid, string role, string area, Task task)
 {
 }
 
+WMRequest::WMRequest(Task task)
+    : req_num(0),
+      trigger{"", "", "", task},
+      sync_draw_req(0)
+{
+}
+
 WMRequest::~WMRequest()
 {
 }

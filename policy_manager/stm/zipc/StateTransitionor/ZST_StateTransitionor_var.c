@@ -36,21 +36,21 @@ int g_stm_area;
 int g_stm_map_is_activated;
 
 /**
- *  g_prv_apps_state_rest_mode_1
+ *  g_prv_apps_state_car_stop
  */
-int g_prv_apps_state_rest_mode_1;
+int g_prv_apps_state_car_stop;
 
 /**
- *  g_prv_near_homescreen_state_rest_mode_1
+ *  g_prv_near_homescreen_state_car_stop
  */
-int g_prv_near_homescreen_state_rest_mode_1;
+int g_prv_near_homescreen_state_car_stop;
 
 /**
- *  g_prv_restriction_state_rest_mode_1
+ *  g_prv_restriction_state_car_stop
  */
-int g_prv_restriction_state_rest_mode_1;
+int g_prv_restriction_state_car_stop;
 
 /**
- *  g_prv_on_screen_state_rest_mode_1
+ *  g_prv_on_screen_state_car_stop
  */
-int g_prv_on_screen_state_rest_mode_1;
+int g_prv_on_screen_state_car_stop;

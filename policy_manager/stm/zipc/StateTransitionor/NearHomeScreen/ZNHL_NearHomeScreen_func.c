@@ -29,15 +29,15 @@ void stm_nhl_start_activity_software_keyboard() {
  * @name stm_nhl_event_restriction_mode_off
  */
 void stm_nhl_event_restriction_mode_off() {
-	 g_stm_crr_state.layer[StmLayerNoNearHomescreen].state = g_prv_near_homescreen_state_rest_mode_1;
+	 g_stm_crr_state.layer[StmLayerNoNearHomescreen].state = g_prv_near_homescreen_state_car_stop;
 	 g_stm_crr_state.layer[StmLayerNoNearHomescreen].changed = STM_TRUE;
 }
 
 /*
- * @name stm_nhl_event_restriction_mode_2_on
+ * @name stm_nhl_event_restriction_mode_on
  */
 void stm_nhl_event_restriction_mode_on() {
-	g_prv_near_homescreen_state_rest_mode_1 = g_stm_prv_state.layer[StmLayerNoNearHomescreen].state;
+	g_prv_near_homescreen_state_car_stop = g_stm_prv_state.layer[StmLayerNoNearHomescreen].state;
 }
 
 /*

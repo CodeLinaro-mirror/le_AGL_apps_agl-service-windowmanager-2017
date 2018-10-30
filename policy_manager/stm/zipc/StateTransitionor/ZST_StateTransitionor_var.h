@@ -12,9 +12,9 @@ extern int      g_stm_event;
 extern int      g_stm_category;
 extern int      g_stm_area;
 extern int      g_stm_map_is_activated;
-extern int      g_prv_apps_state_rest_mode_1;
-extern int      g_prv_near_homescreen_state_rest_mode_1;
-extern int      g_prv_restriction_state_rest_mode_1;
-extern int      g_prv_on_screen_state_rest_mode_1;
+extern int      g_prv_apps_state_car_stop;
+extern int      g_prv_near_homescreen_state_car_stop;
+extern int      g_prv_restriction_state_car_stop;
+extern int      g_prv_on_screen_state_car_stop;
 
 #endif

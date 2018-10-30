@@ -11,7 +11,7 @@ extern void stm_rel_start_activity_restriction_normal();
 extern void stm_rel_start_activity_restriction_split_main();
 extern void stm_rel_start_activity_restriction_split_sub();
 extern void stm_rel_event_restriction_mode_off();
-extern void stm_rel_event_restriction_mode_2_on();
+extern void stm_rel_event_restriction_mode_on();
 extern void stm_rel_initialize_variable();
 extern void stm_rel_start_stm();
 

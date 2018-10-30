@@ -24,6 +24,13 @@ set(ST_DIR_NHS ${ST_DIR}/NearHomeScreen)
 set(ST_DIR_OS  ${ST_DIR}/OnScreenlayer)
 set(ST_DIR_RL  ${ST_DIR}/RestrictionLayer)
 set(ST_DIR_RM  ${ST_DIR}/RestrictionMode)
+set(ST_DIR_AP  ${ST_DIR}/AccelPedal)
+set(ST_DIR_CS  ${ST_DIR}/CarState)
+set(ST_DIR_LSB ${ST_DIR}/LightStatusBrake)
+
+set(ST_DIR_MST_AL  ${ST_DIR}/master/layer/apps)
+set(ST_DIR_MST_RMT ${ST_DIR}/master/layer/remote)
+
 
 add_library(${TARGETS_STM}
     STATIC
@@ -41,6 +48,16 @@ add_library(${TARGETS_STM}
         ${ST_DIR_RL}/ZREL_Restriction_func.c
         ${ST_DIR_RM}/ZREM_RestrictionMode.c
         ${ST_DIR_RM}/ZREM_RestrictionMode_func.c
+        ${ST_DIR_AP}/ZACCEL_AccelPedal.c
+        ${ST_DIR_AP}/ZACCEL_AccelPedalState_func.c
+        ${ST_DIR_CS}/ZCAR_CarState.c
+        ${ST_DIR_CS}/ZCAR_CarState_func.c
+        ${ST_DIR_LSB}/ZLIGHT_LightstatusBrake.c
+        ${ST_DIR_LSB}/ZLIGHT_LightstatusBrakeStatus_func.c
+        ./stm_master_apps.c
+        ./stm_master_remote.c
+        ${ST_DIR_MST_AL}/Zmaster_apps_apps_main.c
+        ${ST_DIR_MST_RMT}/Zmaster_remote_remote.c
 )
 
 target_include_directories(${TARGETS_STM}
@@ -53,6 +70,11 @@ target_include_directories(${TARGETS_STM}
         ./${ST_DIR_OS}
         ./${ST_DIR_RL}
         ./${ST_DIR_RM}
+        ./${ST_DIR_AP}
+        ./${ST_DIR_CS}
+        ./${ST_DIR_LSB}
+        ./${ST_DIR_MST_AL}
+        ./${ST_DIR_MST_RMT}
         ./${ST_DIR_CMN}
 )
 

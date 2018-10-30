@@ -10,7 +10,7 @@ extern void stm_osl_start_activity_none();
 extern void stm_osl_start_activity_pop_up();
 extern void stm_osl_start_activity_system_alert();
 extern void stm_osl_event_restriction_mode_off();
-extern void stm_osl_event_restriction_mode_2_on();
+extern void stm_osl_event_restriction_mode_on();
 extern void stm_osl_initialize_variable();
 extern void stm_osl_start_stm();
 

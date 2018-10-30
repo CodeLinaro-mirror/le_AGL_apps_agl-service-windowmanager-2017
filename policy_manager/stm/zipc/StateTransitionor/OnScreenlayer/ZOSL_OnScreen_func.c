@@ -37,15 +37,15 @@ void stm_osl_start_activity_system_alert() {
  * @name stm_osl_event_restriction_mode_off
  */
 void stm_osl_event_restriction_mode_off() {
-	 g_stm_crr_state.layer[StmLayerNoOnScreen].state = g_prv_on_screen_state_rest_mode_1;
+	 g_stm_crr_state.layer[StmLayerNoOnScreen].state = g_prv_on_screen_state_car_stop;
 	 g_stm_crr_state.layer[StmLayerNoOnScreen].changed = STM_TRUE;
 }
 
 /*
- * @name stm_osl_event_restriction_mode_2_on
+ * @name stm_osl_event_restriction_mode_on
  */
-void stm_osl_event_restriction_mode_2_on() {
-	g_prv_on_screen_state_rest_mode_1 = g_stm_prv_state.layer[StmLayerNoOnScreen].state;
+void stm_osl_event_restriction_mode_on() {
+	g_prv_on_screen_state_car_stop = g_stm_prv_state.layer[StmLayerNoOnScreen].state;
 }
 /*
  * @name stm_osl_initialize_variable

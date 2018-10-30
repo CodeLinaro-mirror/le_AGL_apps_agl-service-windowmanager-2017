@@ -95,6 +95,32 @@ int stmTransitionStateInner(int event, StmState* state) {
             g_stm_crr_state.layer[StmLayerNoOnScreen].state = StmLayoutNoSysAlt;
             g_stm_crr_state.layer[StmLayerNoOnScreen].changed = STM_TRUE;
         }
+        else if (StmCtgNoTbt == category_no)
+        {
+            if (StmAreaNoMasterSplitSub == area_no)
+            {
+                g_stm_crr_state.layer[StmLayerNoApps].state = StmLayoutNoRcvSpl;
+                g_stm_crr_state.layer[StmLayerNoApps].changed = STM_TRUE;
+
+                g_stm_crr_state.layer[StmLayerNoRemote].state = StmLayoutNoRmtTbt;
+                g_stm_crr_state.layer[StmLayerNoRemote].changed = STM_TRUE;
+            }
+            else if (StmAreaNoNormal == area_no)
+            {
+                g_stm_crr_state.layer[StmLayerNoRemote].state = StmLayoutNoTbt;
+                g_stm_crr_state.layer[StmLayerNoRemote].changed = STM_TRUE;
+            }
+        }
+        else if (StmCtgNoReceiver == category_no)
+        {
+            g_stm_crr_state.layer[StmLayerNoApps].state = StmLayoutNoRcvSpl;
+            g_stm_crr_state.layer[StmLayerNoApps].changed = STM_TRUE;
+        }
+        else if (StmCtgNoMeter == category_no)
+        {
+            g_stm_crr_state.layer[StmLayerNoApps].state = StmLayoutNoMtrNml;
+            g_stm_crr_state.layer[StmLayerNoApps].changed = STM_TRUE;
+        }
     }
     else if (StmEvtNoDeactivate == event_no)
     {
@@ -136,6 +162,14 @@ int stmTransitionStateInner(int event, StmState* state) {
             {
                 g_stm_crr_state.layer[StmLayerNoOnScreen].state = StmLayoutNoNone;
                 g_stm_crr_state.layer[StmLayerNoOnScreen].changed = STM_TRUE;
+            }
+        }
+        else if (StmCtgNoTbt == category_no)
+        {
+            if (StmLayoutNoRmtTbt == g_stm_prv_state.layer[StmLayerNoRemote].state)
+            {
+                g_stm_crr_state.layer[StmLayerNoRemote].state = StmLayoutNoNone;
+                g_stm_crr_state.layer[StmLayerNoRemote].changed = STM_TRUE;
             }
         }
     }

@@ -1,0 +1,371 @@
+{
+    "ecus": [
+        {
+            "name": "master",
+            "layouts": [
+                {
+                    "name": "homescreen",
+                    "areas": [
+                        {
+                            "name": "fullscreen",
+                            "category": "homescreen"
+                        }
+                    ]
+                },
+                {
+                    "name": "splitable.split",
+                    "areas": [
+                        {
+                            "name": "split.main",
+                            "category": "splitable_main"
+                        },
+                        {
+                            "name": "split.sub",
+                            "category": "splitable_sub"
+                        }
+                    ]
+                },
+                {
+                    "name": "general.normal",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "general"
+                        }
+                    ]
+                },
+                {
+                    "name": "software_keyboard",
+                    "areas": [
+                        {
+                            "name": "software_keyboard",
+                            "category": "software_keyboard"
+                        }
+                    ]
+                },
+                {
+                    "name": "pop_up",
+                    "areas": [
+                        {
+                            "name": "on_screen",
+                            "category": "pop_up"
+                        }
+                    ]
+                },
+                {
+                    "name": "system_alert",
+                    "areas": [
+                        {
+                            "name": "on_screen",
+                            "category": "system_alert"
+                        }
+                    ]
+                },
+                {
+                    "name": "tbt",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "tbt"
+                        }
+                    ]
+                },
+                {
+                    "name": "remote_tbt",
+                    "areas": [
+                        {
+                            "name": "master.split.sub",
+                            "category": "tbt"
+                        }
+                    ]
+                },
+                {
+                    "name": "meter.normal",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "meter"
+                        }
+                    ]
+                },
+                {
+                    "name": "meter_receiver",
+                    "areas": [
+                        {
+                            "name": "split.main",
+                            "category": "meter"
+                        },
+                        {
+                            "name": "split.sub",
+                            "category": "receiver"
+                        }
+                    ]
+                },
+                {
+                    "name": "meter_splitable",
+                    "areas": [
+                        {
+                            "name": "split.main",
+                            "category": "meter"
+                        },
+                        {
+                            "name": "split.sub",
+                            "category": "splitable_sub"
+                        }
+                    ]
+                },
+                {
+                    "name": "splitable_receiver",
+                    "areas": [
+                        {
+                            "name": "split.main",
+                            "category": "splitable_main"
+                        },
+                        {
+                            "name": "split.sub",
+                            "category": "receiver"
+                        }
+                    ]
+                },
+                {
+                    "name": "receiver.split",
+                    "areas": [
+                        {
+                            "name": "split.sub",
+                            "category": "receiver"
+                        }
+                    ]
+                },
+                {
+                    "name": "debug.normal",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "debug"
+                        }
+                    ]
+                },
+                {
+                    "name": "debug.split.main",
+                    "areas": [
+                        {
+                            "name": "split.main",
+                            "category": "debug"
+                        }
+                    ]
+                },
+                {
+                    "name": "debug.split.sub",
+                    "areas": [
+                        {
+                            "name": "split.sub",
+                            "category": "debug"
+                        }
+                    ]
+                },
+                {
+                    "name": "debug.fullscreen",
+                    "areas": [
+                        {
+                            "name": "fullscreen",
+                            "category": "debug"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "slave",
+            "layouts": [
+                {
+                    "name": "homescreen",
+                    "areas": [
+                        {
+                            "name": "fullscreen",
+                            "category": "homescreen"
+                        }
+                    ]
+                },
+                {
+                    "name": "map.normal",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "map"
+                        }
+                    ]
+                },
+                {
+                    "name": "map.split",
+                    "areas": [
+                        {
+                            "name": "split.main",
+                            "category": "map"
+                        },
+                        {
+                            "name": "split.sub",
+                            "category": "splitable"
+                        }
+                    ]
+                },
+                {
+                    "name": "map.fullscreen",
+                    "areas": [
+                        {
+                            "name": "fullscreen",
+                            "category": "map"
+                        }
+                    ]
+                },
+                {
+                    "name": "splitable.normal",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "splitable"
+                        }
+                    ]
+                },
+                {
+                    "name": "splitable.split",
+                    "areas": [
+                        {
+                            "name": "split.main",
+                            "category": "splitable"
+                        },
+                        {
+                            "name": "split.sub",
+                            "category": "splitable"
+                        }
+                    ]
+                },
+                {
+                    "name": "general.normal",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "general"
+                        }
+                    ]
+                },
+                {
+                    "name": "system.normal",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "system"
+                        }
+                    ]
+                },
+                {
+                    "name": "software_keyboard",
+                    "areas": [
+                        {
+                            "name": "software_keyboard",
+                            "category": "software_keyboard"
+                        }
+                    ]
+                },
+                {
+                    "name": "restriction.normal",
+                    "areas": [
+                        {
+                            "name": "restriction.normal",
+                            "category": "restriction"
+                        }
+                    ]
+                },
+                {
+                    "name": "restriction.split.main",
+                    "areas": [
+                        {
+                            "name": "restriction.split.main",
+                            "category": "restriction"
+                        }
+                    ]
+                },
+                {
+                    "name": "restriction.split.sub",
+                    "areas": [
+                        {
+                            "name": "restriction.split.sub",
+                            "category": "restriction"
+                        }
+                    ]
+                },
+                {
+                    "name": "pop_up",
+                    "areas": [
+                        {
+                            "name": "on_screen",
+                            "category": "pop_up"
+                        }
+                    ]
+                },
+                {
+                    "name": "system_alert",
+                    "areas": [
+                        {
+                            "name": "on_screen",
+                            "category": "system_alert"
+                        }
+                    ]
+                },
+                {
+                    "name": "tbt",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "tbt"
+                        }
+                    ]
+                },
+                {
+                    "name": "remote_tbt",
+                    "areas": [
+                        {
+                            "name": "master.split.sub",
+                            "category": "tbt"
+                        }
+                    ]
+                },
+                {
+                    "name": "debug.normal",
+                    "areas": [
+                        {
+                            "name": "normal.full",
+                            "category": "debug"
+                        }
+                    ]
+                },
+                {
+                    "name": "debug.split.main",
+                    "areas": [
+                        {
+                            "name": "split.main",
+                            "category": "debug"
+                        }
+                    ]
+                },
+                {
+                    "name": "debug.split.sub",
+                    "areas": [
+                        {
+                            "name": "split.sub",
+                            "category": "debug"
+                        }
+                    ]
+                },
+                {
+                    "name": "debug.fullscreen",
+                    "areas": [
+                        {
+                            "name": "fullscreen",
+                            "category": "debug"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
