@@ -189,7 +189,7 @@ class WindowManager
     void api_deactivate_surface(char const *appid, char const *role, const reply_func &reply);
     void api_enddraw(char const *appid, char const *role);
     bool api_client_set_render_order(const char *appid, const std::vector<std::string> &render_order);
-    std::string api_client_attach_service_surface(const char* appid, const char* dest, const char* service_surface);
+    result<json_object *> api_client_attach_service_surface(const char* appid, const char* dest, const char* service_surface, bool req_sid = false);
     result<json_object *> api_get_display_info();
     result<json_object *> api_get_area_info(char const *role);
     void send_event(char const *evname, char const *label);
