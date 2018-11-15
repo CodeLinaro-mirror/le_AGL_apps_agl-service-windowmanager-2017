@@ -10,7 +10,7 @@
         },
         {
             "name": "FarHomeScreen",
-            "role": "homescreen",
+            "role": "",
             "id_range_begin": 100,
             "id_range_end": 199,
             "comment": "FarHomeScreen is the part of HomeScreen. The z order of this layer is lower than NearHomeScreen"
@@ -24,7 +24,7 @@
         },
         {
             "name": "NearHomeScreen",
-            "role": "",
+            "role": "homescreen",
             "id_range_begin": 3000,
             "id_range_end": 3000,
             "comment": "TOYOTA special software keyboard"
